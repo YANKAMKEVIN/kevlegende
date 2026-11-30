@@ -1,0 +1,15 @@
+{
+  "appId": "dev.kevin.kevlegende",
+  "appName": "KEVLEGENDE",
+  "webDir": "dist",
+  "backgroundColor": "#1a1424",
+  "loggingBehavior": "debug",
+  "android": {
+    "backgroundColor": "#1a1424",
+    "allowMixedContent": false,
+    "captureInput": false
+  },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "disable", "hidden": true }
+  }
+}

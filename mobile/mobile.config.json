@@ -1,0 +1,8 @@
+{
+  "$comment": "Kit mobile : sources de l'icône (Aël et sa lanterne, de l'affiche du titre). appId et nom : capacitor.config.json.",
+  "icon": {
+    "background": "public/art/titre.webp",
+    "backgroundCrop": { "left": 110, "top": 300, "width": 500, "height": 500 },
+    "color": "#1a1424"
+  }
+}
