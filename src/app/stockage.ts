@@ -41,7 +41,9 @@ export function lireOptions(): Options {
     musique: 0.6,
     sons: 0.8,
     texte: 0.5,
-    tactile: typeof matchMedia === 'function' ? matchMedia('(pointer: coarse)').matches : false,
+    // Écran tactile : pointeur grossier, ou au moins un point de contact (certains Android,
+    // dont l'émulateur, annoncent un pointeur fin).
+    tactile: (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0),
   };
   try {
     const o = JSON.parse(window.localStorage.getItem(CLE) ?? 'null') as Partial<Options> | null;

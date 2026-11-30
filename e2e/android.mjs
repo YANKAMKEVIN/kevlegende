@@ -41,7 +41,8 @@ try {
     .waitForFunction(() => performance.getEntriesByType('resource').some((e) => /\/art\/titre\.webp$/.test(e.name)), null, { timeout: 30000 })
     .then(() => true, () => false);
   check(artOk, 'affiche peinte du titre embarquée et chargée');
-  await page.evaluate(() => document.fonts.ready);
+  // Charge la police depuis les fichiers de l'appli (elle n'est téléchargée qu'à son premier usage).
+  await page.evaluate(() => document.fonts.load('20px Fredoka').then(() => document.fonts.ready)).catch(() => {});
   check(await page.evaluate(() => document.fonts.check('20px Fredoka') && [...document.fonts].some((f) => f.family.includes('Fredoka') && f.status === 'loaded')), 'polices embarquées chargées (hors ligne)');
   check(await page.evaluate(() => window.Capacitor?.isNativePlatform() && document.documentElement.classList.contains('natif')), 'pont natif Capacitor actif');
   check((await sh('logcat -d -s Capacitor/Console:*')).includes(`KEVLEGENDE natif prêt v${VERSION}`), `plugin App branché (journal : « natif prêt v${VERSION} »)`);
