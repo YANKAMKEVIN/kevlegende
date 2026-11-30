@@ -182,7 +182,7 @@ export class App {
     if (!this.j) return false;
     return this.saves.ecrire(e, this.j.p);
   }
-  private autoSauver(): void {
+  autoSauver(): void {
     if (this.j && this.j.mode === 'exploration') this.sauver('auto');
   }
   private importer(texte: string): string | null {

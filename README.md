@@ -25,6 +25,31 @@ RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'ab
 - Format versionné avec somme de contrôle et migrations.
 - Export et import par code texte pour changer d'appareil.
 
+## L'appli Android
+
+**Installer sur le téléphone :** ouvrir https://github.com/yankamkevin/kevlegende/releases/latest/download/kevlegende.apk depuis le téléphone, puis ouvrir le fichier téléchargé et autoriser l'installation.
+
+- Plein écran (barres système masquées, un glissement depuis le bord les fait revenir), écran toujours allumé, portrait comme paysage.
+- Bouton retour du téléphone : ouvre le carnet de route en exploration, puis revient en arrière et le referme ; en combat, revient aux commandes ; ferme la boutique ; ne saute jamais un dialogue ; sortie depuis l'écran titre. Passer à une autre appli sauvegarde la partie.
+- Tout est embarqué (illustrations, polices Fredoka et Nunito, sons) : l'appli marche hors ligne.
+- Icône et écran de démarrage tirés de l'affiche du titre (`npm run mobile:icones`).
+
+| Fichier | Rôle |
+|---|---|
+| `capacitor.config.json`, `android/` | projet Android (Capacitor) ; `MainActivity.java` : plein écran et touche retour |
+| `src/native/` | bouton retour et mise en arrière-plan dans l'appli |
+| `mobile/` | icônes, contrôle du jeu construit (rien chargé depuis Internet), clé de signature |
+| `e2e/android.mjs` | parcours complet sur un vrai Android (émulateur de la CI ou téléphone en USB) |
+| `.github/workflows/android.yml` | construit l'APK, le joue sur émulateur, le publie à chaque fusion dans `main` |
+
+Signature : avec les secrets `ANDROID_KEYSTORE_BASE64` et `ANDROID_KEYSTORE_PASSWORD` (créés par `bash mobile/creer-cle.sh`, la même clé pour tous les jeux), chaque nouvel APK s'installe par-dessus le précédent ; sans eux, l'APK est signé avec une clé de debug jetable.
+
+```bash
+npm run mobile:sync   # construit le jeu et le copie dans le projet Android
+npm run mobile:apk    # APK de sortie (Android SDK requis)
+npm run mobile:test   # parcours sur un téléphone branché en USB ou un émulateur
+```
+
 ## Développement
 
 ```bash
