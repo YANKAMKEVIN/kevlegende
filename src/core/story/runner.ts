@@ -105,7 +105,7 @@ function executerCmd(j: Jeu, cmd: Cmd): void {
       j.effets.push({ type: 'quete', id: cmd.id, etat: cmd.etat });
       return;
     case 'titre':
-      j.attente = { type: 'titre', texte: cmd.texte, sous: cmd.sous ?? null };
+      j.attente = { type: 'titre', texte: cmd.texte, sous: cmd.sous ?? null, recit: cmd.recit ?? null };
       return;
     case 'acte':
       p.acte = cmd.n;

@@ -1,4 +1,5 @@
-// Écran titre : illustration, logo, Continuer / Nouvelle partie / Charger.
+// Écran titre : illustration, logo et un seul gros bouton sous le pouce (« Nouvelle partie » ou
+// « Continuer ») ; Nouvelle partie et Charger passent en boutons discrets quand une partie existe.
 import type { Dir } from '../core/types';
 import type { Bouton } from '../input/controles';
 import { art } from '../render/assets';
@@ -36,7 +37,7 @@ export class EcranTitre {
       this.fond,
       h('div', { class: 'titre-logo' }, h('h1', {}, 'Kevlegende'), h('p', {}, 'Les Fanaux de la Brume')),
       this.actions,
-      h('p', { class: 'titre-pied' }, 'Acte I et Acte II · Tapez ou appuyez sur Entrée'),
+      h('p', { class: 'titre-pied' }, 'Cinq actes · Hors connexion · Entrée pour jouer'),
     );
     this.nav = new ListeNav(this.actions);
   }
@@ -55,9 +56,15 @@ export class EcranTitre {
   private principal(): void {
     this.sousMenu = false;
     vider(this.actions);
-    if (this.r.continuer) this.actions.append(bouton('Continuer', () => this.r.continuer?.(), 'btn btn-principal'));
-    this.actions.append(bouton('Nouvelle partie', () => this.r.nouvelle(), this.r.continuer ? 'btn' : 'btn btn-principal'));
-    if (this.r.emplacements().some((e) => e.valide)) this.actions.append(bouton('Charger', () => this.charger(), 'btn'));
+    this.actions.classList.remove('sous-menu');
+    const geant = 'btn btn-principal btn-geant';
+    const nouvelle = () => this.r.nouvelle();
+    const continuer = this.r.continuer;
+    this.actions.append(continuer ? bouton('Continuer', () => continuer(), geant, { 'data-testid': 'principal' }) : bouton('Nouvelle partie', nouvelle, geant, { 'data-testid': 'principal' }));
+    const discrets = h('div', { class: 'titre-discrets' });
+    if (continuer) discrets.append(bouton('Nouvelle partie', nouvelle, 'btn btn-discret'));
+    if (this.r.emplacements().some((e) => e.valide)) discrets.append(bouton('Charger', () => this.charger(), 'btn btn-discret'));
+    if (discrets.childElementCount) this.actions.append(discrets);
     this.nav.i = 0;
     this.nav.maj();
   }
@@ -66,6 +73,7 @@ export class EcranTitre {
     this.sousMenu = true;
     this.r.son('menu');
     vider(this.actions);
+    this.actions.classList.add('sous-menu');
     for (const e of this.r.emplacements()) {
       const b = bouton('', () => this.r.charger(e.id), 'ligne-objet', { disabled: !e.valide });
       b.append(h('span', { class: 'lo-nom' }, e.titre), h('span', { class: 'lo-desc' }, e.detail));

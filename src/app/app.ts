@@ -2,7 +2,6 @@
 import { Audio } from '../audio/audio';
 import { Jeu, type Recompense } from '../core/game';
 import type { Attente, Effet } from '../core/story/script';
-import { hero } from '../data/heroes';
 import { MONDE } from '../data/monde';
 import { Controles, type Bouton } from '../input/controles';
 import { chargerArt, prechargerTout } from '../render/assets';
@@ -10,6 +9,8 @@ import { ENEMIES } from '../data/enemies';
 import { Scene } from '../render/scene';
 import { deballer } from '../save/schema';
 import { exporter, importer, Sauvegardes, type Emplacement } from '../save/store';
+import { Guidage } from './guidage';
+import { resumeEmplacement } from './resume';
 import { Boutique } from '../ui/boutique';
 import { Cartons } from '../ui/cartons';
 import { EcranCombat } from '../ui/combat/combat';
@@ -34,6 +35,7 @@ export class App {
   ecran: Ecran = 'titre';
   options: Options = lireOptions();
   private marche = new Marche();
+  private guidage = new Guidage();
   private hud: Hud;
   private dialogue: Dialogue;
   private boutique: Boutique;
@@ -168,13 +170,7 @@ export class App {
   }
 
   private resume(e: Emplacement): EmplacementResume {
-    const l = this.saves.lire(e);
-    const titre = e === 'auto' ? 'Sauvegarde automatique' : `Carnet ${e}`;
-    if (!l.ok) return { id: e, titre, detail: 'vide' in l ? 'Vide' : `Abîmée : ${l.erreur}`, valide: false };
-    const r = l.enveloppe.resume;
-    const lieu = MONDE.cartes[r.carte]?.nom ?? r.carte;
-    const equipe = r.equipe.map((id) => hero(id).nom).join(', ');
-    return { id: e, titre, detail: `Acte ${r.acte} · ${lieu} · Niv. ${r.niveau} · ${equipe} · ${formatTemps(r.tempsJeu)}${l.secours ? ' (copie de secours)' : ''}`, valide: true };
+    return resumeEmplacement(this.saves, e);
   }
 
   // ---------- Sauvegarde ----------
@@ -291,6 +287,7 @@ export class App {
       this.scene.dessiner(j, this.marche.position(j), this.t, dt);
       const c = j.carte();
       this.hud.maj(c.def.nom, j.objectif(), j.p.or, actionDevant(j));
+      this.guidage.maj(j, this.hud, this.menuOuvert || this.cartons.visible());
       this.audio.musique(c.def.musique);
     }
     this.dialogue.maj(dt);
@@ -303,7 +300,6 @@ export class App {
       this.autoSauver();
     }
   }
-
 
   private traiterEffets(effets: Effet[]): void {
     for (const e of effets) {
@@ -365,7 +361,7 @@ export class App {
         this.boutique.ouvrir(a.id);
         break;
       case 'titre':
-        this.cartons.titre(a.texte, a.sous, () => j.continuer());
+        this.cartons.titre(a.texte, a.sous, a.recit, () => j.continuer());
         break;
       case 'fin':
         this.sauver('auto');

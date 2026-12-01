@@ -29,6 +29,7 @@ export const REPOS: readonly PointRepos[] = [
 ];
 
 export const ACTE1: readonly Etape[] = [
+  { type: 'parler', carte: 'maison_ael', ancre: 'O', jusqua: 'intro_vue' },
   { type: 'parler', carte: 'mairie', ancre: 'M', jusqua: 'quete_mira' },
   { type: 'coffres', carte: 'mairie' },
   { type: 'parler', carte: 'clairval', ancre: 'J', jusqua: 'quete_poules' },

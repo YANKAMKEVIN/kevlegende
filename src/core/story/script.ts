@@ -17,7 +17,8 @@ export type Cmd =
   | { c: 'teleporte'; carte: string; ancre: string; dir?: Dir }
   | { c: 'boutique'; id: string }
   | { c: 'quete'; id: string; etat: QuestStatus }
-  | { c: 'titre'; texte: string; sous?: string }
+  /** Carton plein écran ; `recit` : quelques phrases de récit lues sur le même écran. */
+  | { c: 'titre'; texte: string; sous?: string; recit?: string }
   | { c: 'acte'; n: number }
   | { c: 'fin'; texte: string }
   | { c: 'son'; id: string }
@@ -34,7 +35,7 @@ export type Attente =
   | { type: 'choix'; texte: string; options: string[] }
   | { type: 'combat' }
   | { type: 'boutique'; id: string }
-  | { type: 'titre'; texte: string; sous: string | null }
+  | { type: 'titre'; texte: string; sous: string | null; recit: string | null }
   | { type: 'fin'; texte: string };
 
 /** Effets visuels/sonores ponctuels, consommés par l'interface. */

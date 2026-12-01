@@ -15,17 +15,19 @@ export class Cartons {
     this.fondu = h('div', { class: 'fondu' });
   }
 
-  titre(texte: string, sous: string | null, suite: () => void): void {
+  titre(texte: string, sous: string | null, recit: string | null, suite: () => void): void {
     vider(this.contenu);
     this.contenu.append(h('h2', {}, texte));
     if (sous) this.contenu.append(h('p', {}, sous));
-    this.contenu.append(h('span', { class: 'carton-suite' }, 'Toucher pour continuer'));
+    // Récit d'ouverture : quelques phrases sur le même écran, puis on joue.
+    if (recit) this.contenu.append(h('div', { class: 'carton-recit' }, recit.split('\n').map((l) => h('p', {}, l))));
+    this.contenu.append(h('span', { class: 'carton-suite' }, recit ? 'Toucher pour commencer' : 'Toucher pour continuer'));
     this.montrer(suite);
   }
 
   fin(texte: string, stats: string, suite: () => void): void {
     vider(this.contenu);
-    this.contenu.append(h('h2', {}, 'Fin de l’Acte II'), h('p', {}, texte), h('p', { class: 'carton-stats' }, stats), bouton('Retour au titre', () => this.valider(), 'btn btn-principal'));
+    this.contenu.append(h('h2', {}, 'Fin de l’aventure'), h('p', {}, texte), h('p', { class: 'carton-stats' }, stats), bouton('Retour au titre', () => this.valider(), 'btn btn-principal'));
     this.montrer(suite);
   }
 

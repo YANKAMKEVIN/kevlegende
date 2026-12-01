@@ -29,5 +29,5 @@ export const maison_ael: MapDef = {
   pnj: [
     { ancre: 'O', id: 'odile', nom: 'Odile', apparence: APP.odile, evenement: 'odile', dir: 'gauche' },
   ],
-  portes: [{ ancre: 'D', vers: 'clairval', arrivee: 'B', dir: 'bas' }],
+  portes: [{ ancre: 'D', vers: 'clairval', arrivee: 'B', dir: 'bas', si: ['intro_vue'], sinon: 'maison_appel' }],
 };
