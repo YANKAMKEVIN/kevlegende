@@ -18,6 +18,9 @@ export const COULEUR_ELEMENT: Record<Element, string> = {
   ombre: '#b78cff',
 };
 
+/** Initiale de chaque élément, posée sur sa pastille : la couleur ne porte jamais seule l'information. */
+export const SIGLE_ELEMENT: Record<Element, string> = { neutre: 'N', feu: 'F', eau: 'E', vent: 'V', terre: 'T', lumiere: 'L', ombre: 'O' };
+
 export interface EtatVisuel {
   pv: number;
   bouclier: number;
@@ -326,15 +329,13 @@ export class VueCombat {
       const connue = c.revelees.includes(el);
       ctx.fillStyle = connue ? COULEUR_ELEMENT[el] : 'rgba(255,255,255,0.25)';
       ctx.beginPath();
-      ctx.arc(fx - 6, y + 15, 5, 0, Math.PI * 2);
+      ctx.arc(fx - 7, y + 15, 6.5, 0, Math.PI * 2);
       ctx.fill();
-      if (!connue) {
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '700 9px Nunito, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('?', fx - 6, y + 18);
-      }
-      fx -= 13;
+      ctx.fillStyle = connue ? '#2b2233' : '#ffffff';
+      ctx.font = '800 9px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(connue ? SIGLE_ELEMENT[el] : '?', fx - 7, y + 18);
+      fx -= 15;
     }
   }
 }

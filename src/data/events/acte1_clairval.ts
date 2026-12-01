@@ -5,11 +5,17 @@ const O = 'Odile';
 const A = 'Aël';
 
 export const ACTE1_CLAIRVAL: Record<string, Script> = {
+  // Un seul écran avant de jouer : le titre de l'acte et le récit. Odile raconte la suite quand
+  // Aël vient lui parler (premier geste guidé par la main fantôme).
   intro: [
-    { c: 'titre', texte: 'Acte I', sous: 'Le Fanal qui vacille' },
-    { c: 'dit', texte: "Au-dessus d'une mer de nuages sans fond flottent les îles de l'archipel d'Aérys." },
-    { c: 'dit', texte: "Sur chacune veille un Fanal, une grande flamme qui les tient dans le ciel. Tant qu'ils brillent, rien ne tombe." },
-    { c: 'dit', texte: 'Cette nuit-là, sur l’île de Clairval, le Fanal a vacillé.' },
+    {
+      c: 'titre',
+      texte: 'Acte I',
+      sous: 'Le Fanal qui vacille',
+      recit: "Au-dessus d'une mer de nuages sans fond flottent les îles de l'archipel d'Aérys. Sur chacune veille un Fanal, une grande flamme qui les tient dans le ciel. Tant qu'ils brillent, rien ne tombe.\nCette nuit-là, sur l’île de Clairval, le Fanal a vacillé.",
+    },
+  ],
+  odile_reveil: [
     { c: 'dit', qui: O, portrait: 'odile', texte: 'Aël ! Debout, mon grand. Tu as senti la maison trembler cette nuit ?' },
     { c: 'dit', qui: A, portrait: 'ael', texte: "J'ai cru que c'était le vent… Grand-mère, tu es toute pâle." },
     { c: 'dit', qui: O, portrait: 'odile', texte: "Le Fanal de la colline faiblit. Et la Brume monte d'en bas, plus noire que je ne l'ai jamais vue." },
@@ -23,7 +29,9 @@ export const ACTE1_CLAIRVAL: Record<string, Script> = {
     { c: 'flag', nom: 'intro_vue' },
     { c: 'sauve' },
   ],
+  maison_appel: [{ c: 'dit', qui: O, portrait: 'odile', texte: 'Aël ? Viens par ici, mon grand, avant de filer dehors.' }],
   odile: [
+    { c: 'si', cond: ['!intro_vue'], alors: [{ c: 'appel', evenement: 'odile_reveil' }], sinon: [
     { c: 'si', cond: ['acte2'], alors: [{ c: 'dit', qui: O, portrait: 'odile', texte: 'Le Moineau t’attend au port. Je suis fière de toi, Aël.' }], sinon: [
       { c: 'si', cond: ['eclat_obtenu'], alors: [
         { c: 'dit', qui: O, portrait: 'odile', texte: "Cette lueur dans la lanterne… Tu l'as trouvée ! Vite, au Fanal, sur la colline à l'est." },
@@ -39,6 +47,7 @@ export const ACTE1_CLAIRVAL: Record<string, Script> = {
       { c: 'soin' },
       { c: 'son', id: 'soin' },
       { c: 'dit', texte: 'Le groupe a récupéré toutes ses forces.' },
+    ] },
     ] },
   ],
   maison_etagere: [

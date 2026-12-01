@@ -96,6 +96,7 @@ export const MONDE: Monde = {
     { si: ['mira_rejoint'], texte: 'Retourner voir le maire Fendril avec Mira.' },
     { si: ['quete_mira'], texte: "Retrouver Mira dans le Bois Murmurant, à l'ouest du village." },
     { si: ['intro_vue'], texte: 'Parler au maire Fendril, à la mairie au nord du village.' },
+    { si: [], texte: 'Parler à grand-mère Odile, de l’autre côté de la pièce.' },
   ],
   depart: { carte: 'maison_ael', ancre: '@', evenement: 'intro' },
 };

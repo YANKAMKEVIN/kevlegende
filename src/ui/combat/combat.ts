@@ -3,15 +3,15 @@ import { ordrePrevu, trouver } from '../../core/battle/battle';
 import type { Action, BattleEvent, BattleState, Combattant } from '../../core/battle/types';
 import type { Jeu, Recompense } from '../../core/game';
 import type { Dir, Target } from '../../core/types';
-import { hero } from '../../data/heroes';
 import { item } from '../../data/items';
 import { skill } from '../../data/skills';
+import { carteDefaite, carteSimple, carteVictoire, Compteurs, type ActionsResultat } from './resultat';
 import { choisirAction } from '../../bot/tactique';
 import type { Bouton } from '../../input/controles';
 import { bouton, h, jauge, vider } from '../dom';
 import { ListeNav } from '../listenav';
 import { DUREES, jouerEvenement, NOM_STATUT } from './lecture';
-import { COULEUR_ELEMENT, VueCombat } from './vue';
+import { COULEUR_ELEMENT, SIGLE_ELEMENT, VueCombat } from './vue';
 
 export interface RappelsCombat {
   jeu: () => Jeu;
@@ -37,6 +37,7 @@ export class EcranCombat {
   private nav: ListeNav;
   private enCours: { type: 'attaque' } | { type: 'competence'; id: string } | { type: 'objet'; id: string } | null = null;
   private cibles: string[] = [];
+  private compteurs = new Compteurs();
   vitesse = 1;
   auto = false;
   private boutonVitesse: HTMLButtonElement;
@@ -72,6 +73,7 @@ export class EcranCombat {
     this.vue.initialiser(this.b);
     this.file = [];
     this.attente = 0.6;
+    this.compteurs.reset();
     this.etape = 'lecture';
     this.commandes.classList.add('cache');
     this.annoncer(this.b.boss ? 'Un adversaire redoutable !' : 'Des créatures surgissent !');
@@ -142,6 +144,7 @@ export class EcranCombat {
   }
 
   private jouer(ev: BattleEvent): void {
+    this.compteurs.noter(ev, this.b);
     jouerEvenement(ev, this.b, this.vue, {
       son: this.r.son,
       annoncer: (t) => this.annoncer(t),
@@ -224,7 +227,7 @@ export class EcranCombat {
       const sk = skill(id);
       const b = bouton('', () => this.viser({ type: 'competence', id }, sk.cible), 'ligne-objet ligne-comp', { disabled: c.ps < sk.cout });
       b.append(
-        h('span', { class: 'lo-nom' }, h('i', { class: 'pastille', style: `background:${COULEUR_ELEMENT[sk.element]}` }), sk.nom),
+        h('span', { class: 'lo-nom' }, h('i', { class: 'pastille', style: `background:${COULEUR_ELEMENT[sk.element]}` }, SIGLE_ELEMENT[sk.element]), sk.nom),
         h('span', { class: 'lo-desc' }, sk.desc),
         h('span', { class: 'lo-prix' }, `${sk.cout} PS`),
       );
@@ -313,6 +316,7 @@ export class EcranCombat {
       this.ouvrirCommandes();
       return;
     }
+    this.compteurs.coups++;
     this.etape = 'lecture';
     this.attente = 0;
   }
@@ -327,35 +331,25 @@ export class EcranCombat {
     vider(this.resultat);
     this.resultat.classList.remove('cache');
     this.bandeau.classList.add('cache');
+    const a: ActionsResultat = {
+      continuer: () => this.r.termine(rec),
+      reessayer: () => {
+        j.reessayerCombat();
+        this.demarrer();
+      },
+      reprendre: () => this.r.termine(null),
+    };
     if (resultat === 'victoire' && rec) {
       this.r.son('victoire');
-      const lignes = [h('h2', {}, 'Victoire !'), h('p', {}, `+${rec.xp} XP · +${rec.or} ◈`)];
-      for (const o of rec.butin) lignes.push(h('p', { class: 'butin' }, `Butin : ${item(o).nom}`));
-      for (const n of rec.niveaux) {
-        lignes.push(h('p', { class: 'niveau' }, `${hero(n.hero).nom} passe au niveau ${n.a} !`));
-        for (const s of n.nouvellesCompetences) lignes.push(h('p', { class: 'nouvelle' }, `Nouvelle technique : ${skill(s).nom}`));
-      }
       if (rec.niveaux.length) setTimeout(() => this.r.son('niveau'), 700);
-      this.resultat.append(h('div', { class: 'res-carte' }, lignes, bouton('Continuer', () => this.r.termine(rec), 'btn btn-principal')));
+      this.resultat.append(carteVictoire(j, this.b, this.compteurs, rec, a));
     } else if (resultat === 'fuite') {
-      this.resultat.append(h('div', { class: 'res-carte' }, h('h2', {}, 'Fuite réussie'), bouton('Continuer', () => this.r.termine(rec), 'btn btn-principal')));
+      this.resultat.append(carteSimple('Fuite réussie', a));
     } else if (j.mode === 'defaite') {
       this.r.son('defaite');
-      this.resultat.append(
-        h(
-          'div',
-          { class: 'res-carte defaite' },
-          h('h2', {}, 'Le groupe est à terre…'),
-          h('p', {}, 'La Brume n’a pas le dernier mot. Réessayez ce combat avec une autre approche : visez les faiblesses pour ouvrir une Brèche.'),
-          bouton('Réessayer le combat', () => {
-            j.reessayerCombat();
-            this.demarrer();
-          }, 'btn btn-principal'),
-          bouton('Reprendre la dernière sauvegarde', () => this.r.termine(null), 'btn'),
-        ),
-      );
+      this.resultat.append(carteDefaite(this.b, a));
     } else {
-      this.resultat.append(h('div', { class: 'res-carte' }, h('h2', {}, 'Le combat prend fin'), bouton('Continuer', () => this.r.termine(rec), 'btn btn-principal')));
+      this.resultat.append(carteSimple('Le combat prend fin', a));
     }
     const nav = new ListeNav(this.resultat);
     this.navResultat = nav;
