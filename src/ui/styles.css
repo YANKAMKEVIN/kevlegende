@@ -257,6 +257,13 @@ body { font-family: var(--texte); color: var(--encre); user-select: none; -webki
 .main-guide[data-cible='a'] { --d: 26px; }
 @keyframes tape { 50% { transform: translateY(-7px) scale(0.94); } }
 
+/* ---------- Fin de combat : les lignes arrivent en file, une toutes les 300 ms ---------- */
+.res-carte .file { animation: file-entre 0.35s ease both; animation-delay: calc(var(--i, 0) * 0.3s); }
+@keyframes file-entre { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+.res-carte .exploit { color: var(--encre-douce); font-weight: 800; }
+.res-carte .prochaine { color: var(--sarcelle-encre); font: 700 15px var(--texte); border-top: 1.5px dashed rgba(43, 34, 51, 0.25); padding-top: 8px; }
+
 @media (prefers-reduced-motion: reduce) {
+  .res-carte .file { animation-duration: 0.01s; animation-delay: 0s; }
   .main-guide svg, .titre-logo h1, .btn-a.actif, .suite, .carton-suite { animation: none; }
 }

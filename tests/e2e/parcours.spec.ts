@@ -1,5 +1,6 @@
 // Parcours mobiles : titre, dialogues, déplacement, menu, sauvegarde, boutique, combat, aventure complète.
 import { expect, test } from '@playwright/test';
+import { TITRES_VICTOIRE } from '../../src/core/praise';
 import { etat, finirDialogues, nouvellePartie, surveillerErreurs } from './outils';
 
 test('nouvelle partie : intro, dialogues, puis exploration avec le HUD', async ({ page }) => {
@@ -73,7 +74,8 @@ test('combat joué au doigt jusqu’à la victoire', async ({ page }) => {
     if (await attaque.isVisible()) await attaque.click();
     await page.waitForTimeout(250);
   }
-  await expect(page.locator('.res-carte h2')).toHaveText('Victoire !');
+  // Le titre de victoire varie d'un combat à l'autre (voir src/core/praise.ts).
+  expect(TITRES_VICTOIRE).toContain(await page.locator('.res-carte h2').textContent());
   await page.getByRole('button', { name: 'Continuer' }).click();
   await expect(page.locator('.combat')).toBeHidden();
   await finirDialogues(page);
