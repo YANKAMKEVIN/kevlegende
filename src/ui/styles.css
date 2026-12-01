@@ -6,6 +6,9 @@
   --encre-douce: #5b4b6a;
   --ambre: #f2b84b;
   --ambre-fonce: #c9862a;
+  /* Ambre et sarcelle assez sombres pour un texte sur le parchemin (contraste ≥ 4,5:1). */
+  --ambre-encre: #8a5a12;
+  --sarcelle-encre: #256b78;
   --sarcelle: #2f7f8f;
   --ciel: #9fd3ec;
   --prune: #5b4b7a;
@@ -41,9 +44,9 @@ body { font-family: var(--texte); color: var(--encre); user-select: none; -webki
 .btn-principal { background: var(--ambre); }
 .btn-principal:hover, .btn-principal.focus { background: #ffc965; }
 .btn-danger { color: #8a2d24; }
-.btn-mini { min-height: 32px; padding: 4px 10px; font-size: 13px; }
+.btn-mini { min-height: 44px; min-width: 44px; padding: 4px 10px; font-size: 14px; }
 .btn-mini.actif { background: var(--ambre); }
-.btn-x { min-height: 36px; padding: 2px 12px; }
+.btn-x { min-height: 44px; min-width: 44px; padding: 2px 12px; }
 
 /* ---------- HUD ---------- */
 .hud { position: absolute; inset: 0; pointer-events: none; }
@@ -52,7 +55,7 @@ body { font-family: var(--texte); color: var(--encre); user-select: none; -webki
 .hud-gauche { display: flex; flex-direction: column; gap: 6px; max-width: min(70vw, 420px); pointer-events: none; }
 .hud-lieu { font: 700 15px var(--titre); color: var(--creme); background: rgba(43, 34, 51, 0.72); padding: 4px 12px; border-radius: 999px; align-self: flex-start; letter-spacing: 0.02em; }
 .hud-objectif { font: 700 13px var(--texte); color: var(--encre); background: rgba(255, 246, 229, 0.9); padding: 6px 12px 6px 28px; border-radius: 12px; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-.hud-objectif::before { content: '✦'; position: absolute; left: 10px; color: var(--ambre-fonce); }
+.hud-objectif::before { content: '✦'; position: absolute; left: 10px; color: var(--ambre-encre); }
 .hud-objectif:empty { display: none; }
 .hud-droite { display: flex; gap: 8px; align-items: flex-start; }
 .hud-or { white-space: nowrap; font: 800 14px var(--texte); color: var(--encre); background: rgba(255, 246, 229, 0.9); padding: 8px 12px; border-radius: 999px; }
@@ -90,9 +93,9 @@ body { font-family: var(--texte); color: var(--encre); user-select: none; -webki
 .portrait { flex: 0 0 auto; width: clamp(84px, 22vw, 132px); aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 3px solid var(--encre); background: var(--ciel); }
 .portrait img, .portrait canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dialogue-corps { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.nom { font: 700 17px var(--titre); color: var(--sarcelle); margin-bottom: 2px; }
+.nom { font: 700 17px var(--titre); color: var(--sarcelle-encre); margin-bottom: 2px; }
 .texte { margin: 0; font: 600 clamp(15px, 3.9vw, 18px)/1.45 var(--texte); white-space: pre-wrap; flex: 1; }
-.suite { align-self: flex-end; color: var(--ambre-fonce); animation: rebond 0.8s infinite; font-size: 14px; }
+.suite { align-self: flex-end; color: var(--ambre-encre); animation: rebond 0.8s infinite; font-size: 14px; }
 @keyframes rebond { 50% { transform: translateY(3px); } }
 .choix { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
 .choix-btn { min-width: min(320px, 80vw); text-align: left; }
@@ -104,7 +107,7 @@ body { font-family: var(--texte); color: var(--encre); user-select: none; -webki
 .panneau h2 { margin: 0; font: 700 22px var(--titre); color: var(--encre); }
 .panneau h3 { margin: 6px 0 2px; font: 700 16px var(--titre); color: var(--encre-douce); }
 .onglets { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 0 0 auto; }
-.onglet { flex: 1 0 auto; padding: 8px 12px; min-height: 40px; font-size: 14px; box-shadow: 0 2px 0 var(--encre); }
+.onglet { flex: 1 0 auto; padding: 8px 12px; min-height: 44px; font-size: 14px; box-shadow: 0 2px 0 var(--encre); }
 .onglet.actif { background: var(--encre); color: var(--creme); }
 .menu-corps, .liste { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px; touch-action: pan-y; flex: 1; min-height: 0; }
 .menu-infos { font: 700 13px var(--texte); color: var(--encre-douce); text-align: right; }
@@ -116,8 +119,8 @@ body { font-family: var(--texte); color: var(--encre); user-select: none; -webki
 .lo-nom { grid-area: nom; font: 700 15px var(--titre); display: flex; align-items: center; gap: 6px; }
 .lo-desc { grid-area: desc; color: var(--encre-douce); font-size: 13px; }
 .lo-qte { grid-area: qte; font-weight: 800; color: var(--encre-douce); align-self: end; justify-self: end; }
-.lo-prix { grid-area: prix; font-weight: 800; color: var(--ambre-fonce); justify-self: end; }
-.pastille { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--encre); }
+.lo-prix { grid-area: prix; font-weight: 800; color: var(--ambre-encre); justify-self: end; }
+.pastille { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--encre); font: 800 10px/1 var(--texte); font-style: normal; color: var(--encre); }
 .vide { color: var(--encre-douce); font-style: italic; text-align: center; }
 .carte-heros { display: flex; gap: 12px; background: #fffaf0; border: 2px solid rgba(43,34,51,0.2); border-radius: 16px; padding: 10px; }
 .mini-portrait { flex: 0 0 auto; width: 76px; height: 76px; border-radius: 12px; overflow: hidden; border: 2px solid var(--encre); background: var(--ciel); }
@@ -134,14 +137,14 @@ body { font-family: var(--texte); color: var(--encre); user-select: none; -webki
 .stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 600 13px var(--texte); color: var(--encre-douce); }
 .stats b { color: var(--encre); }
 .equip, .soins, .rang { display: flex; flex-wrap: wrap; gap: 6px; }
-.btn-equip, .btn-soin { min-height: 36px; padding: 6px 10px; font-size: 13px; box-shadow: 0 2px 0 var(--encre); }
+.btn-equip, .btn-soin { min-height: 44px; padding: 6px 10px; font-size: 13px; box-shadow: 0 2px 0 var(--encre); }
 .quete { background: #fffaf0; border-left: 5px solid var(--ambre); border-radius: 10px; padding: 8px 12px; }
 .quete.terminee { opacity: 0.6; border-color: var(--vert); }
 .q-nom { font: 700 15px var(--titre); display: flex; justify-content: space-between; gap: 8px; }
 .q-nom small { font: 700 12px var(--texte); color: var(--encre-douce); }
 .quete p { margin: 4px 0 0; font-size: 13px; color: var(--encre-douce); }
 .export { width: 100%; font: 12px monospace; border-radius: 10px; border: 2px solid rgba(43,34,51,0.3); padding: 8px; user-select: text; -webkit-user-select: text; }
-.msg { margin: 0; font-weight: 700; color: var(--sarcelle); min-height: 1em; }
+.msg { margin: 0; font-weight: 700; color: var(--sarcelle-encre); min-height: 1em; }
 .option { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; }
 .option input { flex: 1; max-width: 60%; accent-color: var(--ambre-fonce); }
 .btn-fermer { align-self: center; }
@@ -151,11 +154,12 @@ body { font-family: var(--texte); color: var(--encre); user-select: none; -webki
 .combat > * { pointer-events: auto; }
 .combat-haut { position: absolute; top: calc(8px + var(--sa-haut)); left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
 .combat-haut > * { pointer-events: auto; }
-.frise { display: flex; gap: 4px; background: rgba(43,34,51,0.7); padding: 5px 8px; border-radius: 999px; align-items: center; overflow: hidden; }
-.frise::before { content: 'Tours'; font: 700 11px var(--texte); color: var(--parchemin); margin-right: 4px; opacity: 0.8; }
+.frise { display: flex; gap: 4px; background: rgba(43,34,51,0.85); padding: 5px 8px; border-radius: 999px; align-items: center; overflow: hidden; }
+.frise::before { content: 'Tours'; font: 700 11px var(--texte); color: var(--parchemin); margin-right: 4px; }
 .jeton { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--titre); border: 2px solid var(--creme); flex: 0 0 auto; }
 .jeton.heros { background: var(--sarcelle); color: var(--creme); }
-.jeton.ennemis { background: #8a3a4a; color: var(--creme); }
+/* Camp porté par la forme autant que par la couleur : héros ronds, ennemis carrés. */
+.jeton.ennemis { background: #8a3a4a; color: var(--creme); border-radius: 6px; }
 .jeton.actuel { transform: scale(1.18); border-color: var(--ambre); box-shadow: 0 0 0 2px var(--ambre); }
 .combat-opts { display: flex; gap: 6px; align-items: flex-start; }
 .bandeau { position: absolute; top: calc(52px + var(--sa-haut)); left: 50%; transform: translateX(-50%); font: 700 16px var(--titre); color: var(--creme); background: rgba(43,34,51,0.82); padding: 6px 16px; border-radius: 12px; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
@@ -185,10 +189,10 @@ body { font-family: var(--texte); color: var(--encre); user-select: none; -webki
 .resultat { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(26, 20, 36, 0.45); animation: apparait2 0.3s ease; }
 @keyframes apparait2 { from { opacity: 0; } }
 .res-carte { background: var(--creme); border: 3px solid var(--encre); border-radius: 22px; padding: 18px 22px; min-width: min(380px, 90vw); max-width: 92vw; text-align: center; box-shadow: var(--ombre); display: flex; flex-direction: column; gap: 8px; }
-.res-carte h2 { margin: 0; font: 700 30px var(--titre); color: var(--ambre-fonce); }
+.res-carte h2 { margin: 0; font: 700 30px var(--titre); color: var(--ambre-encre); }
 .res-carte.defaite h2 { color: var(--prune); }
 .res-carte p { margin: 0; font-weight: 700; }
-.res-carte .niveau { color: var(--sarcelle); font: 700 17px var(--titre); }
+.res-carte .niveau { color: var(--sarcelle-encre); font: 700 17px var(--titre); }
 .res-carte .nouvelle { color: var(--prune); }
 
 /* ---------- Titre et cartons ---------- */

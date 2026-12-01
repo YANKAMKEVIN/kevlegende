@@ -11,7 +11,7 @@ import type { Bouton } from '../../input/controles';
 import { bouton, h, jauge, vider } from '../dom';
 import { ListeNav } from '../listenav';
 import { DUREES, jouerEvenement, NOM_STATUT } from './lecture';
-import { COULEUR_ELEMENT, VueCombat } from './vue';
+import { COULEUR_ELEMENT, SIGLE_ELEMENT, VueCombat } from './vue';
 
 export interface RappelsCombat {
   jeu: () => Jeu;
@@ -224,7 +224,7 @@ export class EcranCombat {
       const sk = skill(id);
       const b = bouton('', () => this.viser({ type: 'competence', id }, sk.cible), 'ligne-objet ligne-comp', { disabled: c.ps < sk.cout });
       b.append(
-        h('span', { class: 'lo-nom' }, h('i', { class: 'pastille', style: `background:${COULEUR_ELEMENT[sk.element]}` }), sk.nom),
+        h('span', { class: 'lo-nom' }, h('i', { class: 'pastille', style: `background:${COULEUR_ELEMENT[sk.element]}` }, SIGLE_ELEMENT[sk.element]), sk.nom),
         h('span', { class: 'lo-desc' }, sk.desc),
         h('span', { class: 'lo-prix' }, `${sk.cout} PS`),
       );
