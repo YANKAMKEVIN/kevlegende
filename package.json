@@ -1,6 +1,6 @@
 {
   "name": "kevlegende",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Kevlegende : un RPG d'aventure original dans un archipel d'îles flottantes.",
   "type": "module",
