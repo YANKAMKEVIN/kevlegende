@@ -5,7 +5,7 @@ import { etapeGuide, GUIDE_FINI } from '../../src/core/guide';
 import { MONDE } from '../../src/data/monde';
 import { deballer, emballer } from '../../src/save/schema';
 
-/** Nouvelle partie : un seul écran (le carton de l'Acte I et son récit) avant de jouer. */
+/** Nouvelle partie : l'Acte I s'ouvre sur son récit (affiché en bandeau par l'interface, sans attendre de toucher). */
 function reveil(graine = 3): Jeu {
   const j = Jeu.nouvelle(MONDE, graine);
   expect(j.attente?.type).toBe('titre');

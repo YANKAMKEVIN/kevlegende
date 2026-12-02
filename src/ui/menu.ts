@@ -3,6 +3,7 @@ import type { Jeu } from '../core/game';
 import { competencesConnues, xpPourNiveau } from '../core/progression';
 import { statsHeros } from '../core/state';
 import type { Dir, EquipSlot, HeroState } from '../core/types';
+import { RECIT_OUVERTURE } from '../data/events/acte1_clairval';
 import { hero } from '../data/heroes';
 import { item } from '../data/items';
 import { skill } from '../data/skills';
@@ -242,6 +243,8 @@ export class Menu {
   }
 
   private quetes(j: Jeu): void {
+    // Le récit d'ouverture, passé en bandeau au début de la partie, se relit ici.
+    this.corps.append(h('div', { class: 'prologue' }, h('div', { class: 'q-nom' }, 'Prologue'), RECIT_OUVERTURE.split('\n').map((l) => h('p', {}, l))));
     const q = Object.entries(j.p.quetes);
     if (q.length === 0) this.corps.append(h('p', { class: 'vide' }, 'Aucune quête pour l’instant.'));
     q.sort((a, b) => (a[1] === b[1] ? 0 : a[1] === 'active' ? -1 : 1));

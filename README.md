@@ -15,7 +15,7 @@ RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'ab
 ## Prise en main (grille top 10 mobile)
 
 - **Accueil à un seul gros bouton** sous le pouce (centré à 75 % de la hauteur, 320 × 64 px) : « Nouvelle partie », ou « Continuer » quand une partie existe. Nouvelle partie et Charger passent alors en boutons discrets.
-- **Un seul écran avant de jouer** : le carton de l'Acte I porte le récit d'ouverture, un toucher et l'on marche.
+- **On joue dès le premier toucher** : le titre de l'Acte I et son récit défilent en bandeau pendant qu'on marche, et se relisent dans le carnet (Quêtes).
 - **Premier geste guidé** : une main fantôme désigne la branche de la croix qui mène à Odile, puis le bouton A ; le reste du HUD s'assombrit. Odile raconte la suite, et la main ne revient jamais (drapeau `intro_vue` de la sauvegarde). Les anciennes parties ne voient rien changer.
 - **Fin de combat** : huit titres de victoire qui varient, une phrase qui nomme l'exploit (créatures, coups, Brèches), les gains, puis la prochaine récompense en dernier ; les lignes arrivent toutes les 300 ms (sans délai en mouvement réduit). La défaite dit qui tient encore debout et se relance en un toucher.
 - **Lisibilité** : textes à 4,5:1 au moins (ambre et sarcelle foncés pour le texte), cibles de 44 px au moins, éléments marqués d'une initiale en plus de leur couleur, jetons ennemis carrés et héros ronds.

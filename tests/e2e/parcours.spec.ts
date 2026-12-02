@@ -37,6 +37,9 @@ test('menu, sauvegarde dans un carnet, rechargement et reprise', async ({ page }
   await page.locator('.hud-menu').click();
   await expect(page.locator('.menu')).toBeVisible();
   await expect(page.locator('.carte-heros')).toHaveCount(1);
+  await page.locator('.onglet', { hasText: 'Quêtes' }).click();
+  // Le récit d'ouverture, passé en bandeau, se relit dans le carnet.
+  await expect(page.locator('.menu .prologue')).toContainText('le Fanal a vacillé');
   for (const o of ['Objets', 'Quêtes', 'Options']) await page.locator('.onglet', { hasText: o }).click();
   await page.locator('.onglet', { hasText: 'Sauver' }).click();
   await page.locator('.ligne-objet', { hasText: 'Carnet 1' }).click();

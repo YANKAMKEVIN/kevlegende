@@ -89,7 +89,7 @@ async function accueil(page: Page) {
   await page.reload();
 }
 
-test('grille : un gros bouton, un seul écran avant de jouer, premier geste guidé en moins de 10 s', async ({ page }) => {
+test('grille : un gros bouton, on joue dès le premier toucher, premier geste guidé en moins de 10 s', async ({ page }) => {
   const erreurs = await surveillerErreurs(page);
   await accueil(page);
   const t0 = Date.now();
@@ -120,22 +120,24 @@ test('grille : un gros bouton, un seul écran avant de jouer, premier geste guid
     await cibles44(page, '.titre');
   });
 
-  // Toucher 1 : « Nouvelle partie ». Un seul écran ensuite : le carton de l'Acte I et son récit.
+  // Toucher 1 : « Nouvelle partie », et on joue. Le titre de l'acte et le récit défilent en bandeau.
   await principal.tap();
-  const carton = page.locator('.carton');
-  await stable(page.locator('.carton-contenu'));
-  await mesure(async () => {
-    await expect(carton).toContainText('Acte I');
-    await expect(carton.locator('.carton-recit')).toContainText('le Fanal a vacillé');
-    await expect(page.locator('.dialogue-boite:visible')).toHaveCount(0);
-    await lisible(page, '.carton-recit p', [NOIR]);
-    await lisible(page, '.carton-suite', [NOIR]);
-  });
-  // Le carton n'accepte le toucher qu'une fois lu : on attend qu'il soit prêt (aucun toucher perdu).
-  await page.waitForTimeout(700);
-  await carton.tap();
   await expect.poll(async () => (await etat(page)).mode).toBe('exploration');
   expect((await etat(page)).attente).toBeNull();
+  const bandeau = page.locator('.bandeau-recit');
+  await mesure(async () => {
+    await expect(bandeau).toBeVisible();
+    await expect(bandeau).toContainText('Acte I · Le Fanal qui vacille');
+    await expect(bandeau.locator('.bandeau-texte')).toContainText('Au-dessus d');
+    await expect(bandeau).toHaveCSS('pointer-events', 'none');
+    await expect(page.locator('.carton:visible, .dialogue-boite:visible')).toHaveCount(0);
+    await lisible(page, '.bandeau-texte', [NOIR]);
+    await lisible(page, '.bandeau-titre', [NOIR]);
+    // Le bandeau ne cache ni l'objectif du HUD.
+    const bb = (await bandeau.boundingBox())!;
+    const ob = (await page.locator('.hud-objectif').boundingBox())!;
+    expect(bb.y >= ob.y + ob.height || bb.y + bb.height <= ob.y || bb.x >= ob.x + ob.width || bb.x + bb.width <= ob.x, 'bandeau et objectif se chevauchent').toBe(true);
+  });
 
   // On joue : la main fantôme désigne la croix (branche vers Odile), le reste du HUD s'assombrit.
   const main = page.getByTestId('main-guide');
@@ -212,9 +214,6 @@ test('grille : un gros bouton, un seul écran avant de jouer, premier geste guid
 async function partieEnCours(page: Page) {
   await accueil(page);
   await page.getByTestId('principal').tap();
-  await expect.poll(async () => (await etat(page)).attente).toBe('titre');
-  await page.waitForTimeout(700);
-  await page.locator('.carton').tap();
   await expect.poll(async () => (await etat(page)).mode).toBe('exploration');
   await page.evaluate(() => window.__kevlegende!.evenement('odile'));
   await finirDialogues(page);
