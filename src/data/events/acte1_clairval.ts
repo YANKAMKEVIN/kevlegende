@@ -1,18 +1,22 @@
 // Acte I, Clairval : le réveil, le village et ses habitants.
 import type { Script } from '../../core/story/script';
 
+/** Récit d'ouverture : il défile en bandeau au début de la partie et se relit dans le carnet (Quêtes). */
+export const RECIT_OUVERTURE =
+  "Au-dessus d'une mer de nuages sans fond flottent les îles de l'archipel d'Aérys. Sur chacune veille un Fanal, une grande flamme qui les tient dans le ciel. Tant qu'ils brillent, rien ne tombe.\nCette nuit-là, sur l’île de Clairval, le Fanal a vacillé.";
+
 const O = 'Odile';
 const A = 'Aël';
 
 export const ACTE1_CLAIRVAL: Record<string, Script> = {
-  // Un seul écran avant de jouer : le titre de l'acte et le récit. Odile raconte la suite quand
-  // Aël vient lui parler (premier geste guidé par la main fantôme).
+  // Jeu direct : le titre de l'acte et le récit passent en bandeau pendant qu'on joue. Odile raconte
+  // la suite quand Aël vient lui parler (premier geste guidé par la main fantôme).
   intro: [
     {
       c: 'titre',
       texte: 'Acte I',
       sous: 'Le Fanal qui vacille',
-      recit: "Au-dessus d'une mer de nuages sans fond flottent les îles de l'archipel d'Aérys. Sur chacune veille un Fanal, une grande flamme qui les tient dans le ciel. Tant qu'ils brillent, rien ne tombe.\nCette nuit-là, sur l’île de Clairval, le Fanal a vacillé.",
+      recit: RECIT_OUVERTURE,
     },
   ],
   odile_reveil: [

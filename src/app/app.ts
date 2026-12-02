@@ -13,6 +13,7 @@ import { Guidage } from './guidage';
 import { resumeEmplacement } from './resume';
 import { Boutique } from '../ui/boutique';
 import { Cartons } from '../ui/cartons';
+import { BandeauRecit, phrases } from '../ui/bandeau';
 import { EcranCombat } from '../ui/combat/combat';
 import { Dialogue } from '../ui/dialogue';
 import { formatTemps, h } from '../ui/dom';
@@ -43,6 +44,7 @@ export class App {
   private combat: EcranCombat;
   private titre: EcranTitre;
   private cartons: Cartons;
+  private readonly bandeau = new BandeauRecit();
   private attenteAffichee: Attente | null = null;
   private menuOuvert = false;
   private sauvegardeDemandee = false;
@@ -73,7 +75,7 @@ export class App {
       retourTitre: () => this.retourTitre(),
     });
     this.titre = new EcranTitre(this.rappelsTitre());
-    const ui = h('div', { class: 'ui' }, this.hud.el, this.combat.el, this.dialogue.el, this.boutique.el, this.menu.el, this.titre.el, this.cartons.el, this.cartons.fondu);
+    const ui = h('div', { class: 'ui' }, this.hud.el, this.combat.el, this.dialogue.el, this.boutique.el, this.menu.el, this.titre.el, this.bandeau.el, this.cartons.el, this.cartons.fondu);
     racine.append(this.canvas, ui);
     this.canvas.addEventListener('pointerdown', (e) => {
       this.audio.deverrouiller();
@@ -130,6 +132,7 @@ export class App {
   private allerTitre(): void {
     this.ecran = 'titre';
     this.j = null;
+    this.bandeau.arreter();
     this.hud.afficher(false);
     this.combat.masquer();
     this.dialogue.masquer();
@@ -146,6 +149,7 @@ export class App {
   private lancer(j: Jeu): void {
     this.j = j;
     this.ecran = 'jeu';
+    this.bandeau.arreter();
     this.attenteAffichee = null;
     this.marche.arreter();
     this.scene.reinitialiserTrace();
@@ -277,6 +281,7 @@ export class App {
       if (r === 'rencontre') this.audio.son('rencontre');
       this.derniereDir = this.ctl.direction();
     } else this.directionMenus();
+    this.bandeau.maj(dt, enExplo);
     j.ecouler(dt);
     this.traiterEffets(j.prendreEffets());
     this.router(j);
@@ -360,8 +365,8 @@ export class App {
       case 'boutique':
         this.boutique.ouvrir(a.id);
         break;
-      case 'titre':
-        this.cartons.titre(a.texte, a.sous, a.recit, () => j.continuer());
+      case 'titre': // Jeu direct : le récit d'ouverture défile en bandeau au lieu d'un carton qui attend un toucher.
+        if (a.recit) { this.bandeau.lancer([a.texte, a.sous].filter(Boolean).join(' · '), phrases(a.recit)); j.continuer(); } else this.cartons.titre(a.texte, a.sous, a.recit, () => j.continuer());
         break;
       case 'fin':
         this.sauver('auto');
