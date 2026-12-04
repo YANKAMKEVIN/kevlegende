@@ -32,6 +32,8 @@ export interface Options {
   sons: number;
   texte: number;
   tactile: boolean;
+  /** Vibrations aux grands coups (Android). */
+  vibrations: boolean;
 }
 
 const CLE = 'kevlegende:options';
@@ -41,6 +43,7 @@ export function lireOptions(): Options {
     musique: 0.6,
     sons: 0.8,
     texte: 0.5,
+    vibrations: true,
     // Écran tactile : pointeur grossier, ou au moins un point de contact (certains Android,
     // dont l'émulateur, annoncent un pointeur fin).
     tactile: (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0),
@@ -49,7 +52,7 @@ export function lireOptions(): Options {
     const o = JSON.parse(window.localStorage.getItem(CLE) ?? 'null') as Partial<Options> | null;
     if (!o || typeof o !== 'object') return defaut;
     const n = (v: unknown, d: number) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : d);
-    return { musique: n(o.musique, defaut.musique), sons: n(o.sons, defaut.sons), texte: n(o.texte, defaut.texte), tactile: typeof o.tactile === 'boolean' ? o.tactile : defaut.tactile };
+    return { musique: n(o.musique, defaut.musique), sons: n(o.sons, defaut.sons), texte: n(o.texte, defaut.texte), tactile: typeof o.tactile === 'boolean' ? o.tactile : defaut.tactile, vibrations: typeof o.vibrations === 'boolean' ? o.vibrations : true };
   } catch {
     return defaut;
   }

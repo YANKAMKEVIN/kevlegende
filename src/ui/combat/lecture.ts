@@ -1,7 +1,8 @@
 // Lecture d'un événement de combat : chiffres, éclats, secousses, sons, bandeau.
 import { trouver } from '../../core/battle/battle';
 import type { BattleEvent, BattleState } from '../../core/battle/types';
-import type { VueCombat } from './vue';
+import { arretCoup, mouvementReduit, vibrer } from './impact';
+import { COULEUR_ELEMENT, type VueCombat } from './vue';
 
 export interface RappelsLecture {
   son: (id: string) => void;
@@ -42,6 +43,11 @@ export function jouerEvenement(ev: BattleEvent, b: BattleState, vue: VueCombat, 
       else if (ev.critique) vue.popup(ev.cible, 'Critique !', '#ff9f5a');
       vue.eclat(ev.cible, ev.faible ? 'lumiere' : 'neutre', ev.faible ? 22 : 10);
       if (ev.faible || ev.critique) vue.secousse = 0.3;
+      // Le coup porte : taillade, image figée un instant, vibration selon ce qu'il vaut.
+      const ennemi = trouver(b, ev.cible).camp === 'ennemis';
+      vue.frapper(ev.cible, ev.faible ? COULEUR_ELEMENT.lumiere : ev.critique ? '#ff9f5a' : ennemi ? '#ffd27a' : '#ff6a6a', ev.faible || ev.critique);
+      vue.arret = Math.max(vue.arret, arretCoup(ev, mouvementReduit()));
+      vibrer(!ennemi ? 'blesse' : ev.critique ? 'critique' : ev.faible ? 'faible' : 'coup');
       r.son(ev.faible ? 'faible' : ev.critique ? 'critique' : 'coup');
       r.cartes();
       break;
@@ -66,9 +72,11 @@ export function jouerEvenement(ev: BattleEvent, b: BattleState, vue: VueCombat, 
     case 'brise':
       vue.e(ev.cible).brise = true;
       vue.e(ev.cible).bouclier = 0;
-      vue.popup(ev.cible, 'BRÈCHE !', '#ffe58a', true);
       vue.secousse = 0.5;
       vue.flashEcran = 1;
+      vue.breche(ev.cible, trouver(b, ev.cible).nom);
+      vue.arret = arretCoup({ breche: true }, mouvementReduit());
+      vibrer('breche');
       r.son('brise');
       break;
     case 'ko':
@@ -89,6 +97,7 @@ export function jouerEvenement(ev: BattleEvent, b: BattleState, vue: VueCombat, 
       r.annoncer(ev.texte);
       break;
     case 'fin':
+      if (ev.resultat === 'victoire') vibrer('victoire');
       break;
   }
 }

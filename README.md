@@ -20,6 +20,17 @@ RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'ab
 - **Fin de combat** : huit titres de victoire qui varient, une phrase qui nomme l'exploit (créatures, coups, Brèches), les gains, puis la prochaine récompense en dernier ; les lignes arrivent toutes les 300 ms (sans délai en mouvement réduit). La défaite dit qui tient encore debout et se relance en un toucher.
 - **Lisibilité** : textes à 4,5:1 au moins (ambre et sarcelle foncés pour le texte), cibles de 44 px au moins, éléments marqués d'une initiale en plus de leur couleur, jetons ennemis carrés et héros ronds.
 
+## Coups qui portent (0.4.0)
+
+- **Taillade** : chaque coup trace un trait sur la cible. Il est doré et double sur une faiblesse ou un critique, rouge quand un héros est touché.
+- **Arrêt sur coup** : l'image se fige un instant, 0,05 s pour un coup ordinaire, 0,09 s pour une faiblesse ou un critique, 0,16 s pour une Brèche.
+- **Chiffres qui jaillissent** : plus gros, ils montent en arc d'un côté puis de l'autre, et restent toujours dans l'écran. « FAIBLE ! » s'affiche au-dessus, sans les cacher.
+- **Brèche** : le bouclier vole en éclats, et une bannière dorée « BRÈCHE ! · *créature* est sans défense » traverse l'écran.
+- **Vibrations** : chaque type de coup, la Brèche et la victoire ont leur propre vibration. Un nouveau réglage, Options › Vibrations, permet de les couper.
+- En mouvement réduit, il n'y a pas d'arrêt sur coup, et la bannière reste en place au lieu de traverser l'écran. La logique est dans `src/ui/combat/impact.ts`, avec ses tests.
+
+![Avant / après](docs/captures/coups-avant-apres.webp)
+
 ## Commandes
 
 - **Mobile** : croix directionnelle à gauche, bouton **A** pour parler, ouvrir et valider, bouton ☰ pour le menu.

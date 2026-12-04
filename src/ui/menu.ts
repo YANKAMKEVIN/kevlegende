@@ -23,8 +23,8 @@ export interface RappelsMenu {
   resumeEmplacement: (e: '1' | '2' | '3') => string;
   exporter: () => string;
   importer: (texte: string) => string | null;
-  options: () => { musique: number; sons: number; texte: number; tactile: boolean };
-  changerOptions: (o: Partial<{ musique: number; sons: number; texte: number; tactile: boolean }>) => void;
+  options: () => { musique: number; sons: number; texte: number; tactile: boolean; vibrations: boolean };
+  changerOptions: (o: Partial<{ musique: number; sons: number; texte: number; tactile: boolean; vibrations: boolean }>) => void;
   retourTitre: () => void;
 }
 
@@ -304,6 +304,10 @@ export class Menu {
       curseur('Vitesse du texte', o.texte, (v) => this.r.changerOptions({ texte: v })),
       bouton(`Commandes tactiles : ${o.tactile ? 'affichées' : 'masquées'}`, () => {
         this.r.changerOptions({ tactile: !o.tactile });
+        this.rendre();
+      }, 'btn'),
+      bouton(`Vibrations : ${o.vibrations ? 'activées' : 'coupées'}`, () => {
+        this.r.changerOptions({ vibrations: !o.vibrations });
         this.rendre();
       }, 'btn'),
       bouton('Retour au titre', () => this.r.retourTitre(), 'btn btn-danger'),
