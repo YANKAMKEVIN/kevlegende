@@ -7,6 +7,8 @@ import { spriteEnnemi } from '../../render/enemies';
 import { PAL } from '../../render/palette';
 import { APP_HEROS, spritePerso } from '../../render/sprites';
 import { ellipse, rgba } from '../../render/util';
+import { EffetsCombat } from './effets';
+import { mouvementReduit, popNombre } from './impact';
 
 export const COULEUR_ELEMENT: Record<Element, string> = {
   neutre: '#fff6e5',
@@ -37,6 +39,7 @@ interface Popup {
   couleur: string;
   t: number;
   grand: boolean;
+  cote: 1 | -1;
 }
 
 interface Particule {
@@ -59,11 +62,18 @@ export class VueCombat {
   secousse = 0;
   flashEcran = 0;
   t = 0;
+  /** Arrêt sur coup restant (s) : l'animation se fige presque. */
+  arret = 0;
+  readonly effets = new EffetsCombat();
+  private reduit = mouvementReduit();
+  private nPopups = 0;
 
   initialiser(b: BattleState): void {
     this.aff.clear();
     this.popups = [];
     this.parts = [];
+    this.effets.vider();
+    this.arret = 0;
     for (const c of b.combattants) this.aff.set(c.uid, { pv: c.pv, bouclier: c.bouclier, brise: c.brise > 0, ko: c.pv <= 0 ? 1 : 0, flash: 0, elan: 0, secoue: 0 });
   }
 
@@ -77,7 +87,19 @@ export class VueCombat {
   }
 
   popup(uid: string, texte: string, couleur: string, grand = false): void {
-    this.popups.push({ uid, texte, couleur, t: 0, grand });
+    this.popups.push({ uid, texte, couleur, t: 0, grand, cote: this.nPopups++ % 2 ? 1 : -1 });
+  }
+
+  /** Taillade sur la cible touchée. */
+  frapper(uid: string, couleur: string, fort: boolean): void {
+    const p = this.pos.get(uid);
+    if (p) this.effets.frapper(p.x, p.y - p.s * 0.45, p.s, couleur, fort);
+  }
+
+  /** Brèche : le bouclier vole en éclats et la bannière traverse l'écran. */
+  breche(uid: string, nom: string): void {
+    const p = this.pos.get(uid);
+    if (p) this.effets.breche(p.x, p.y - p.s * 0.45, p.s, nom);
   }
 
   eclat(uid: string, el: Element, n = 18): void {
@@ -104,7 +126,12 @@ export class VueCombat {
     return best;
   }
 
-  dessiner(ctx: CanvasRenderingContext2D, b: BattleState, carte: string, w: number, h: number, dt: number): void {
+  dessiner(ctx: CanvasRenderingContext2D, b: BattleState, carte: string, w: number, h: number, dtReel: number): void {
+    let dt = dtReel;
+    if (this.arret > 0) {
+      this.arret = Math.max(0, this.arret - dtReel);
+      dt = dtReel * 0.04;
+    }
     this.t += dt;
     let sx = 0;
     if (this.secousse > 0) {
@@ -153,30 +180,35 @@ export class VueCombat {
     }
     ctx.globalAlpha = 1;
     this.parts = this.parts.filter((p) => p.t < 0.7);
-    // Chiffres flottants.
+    // Chiffres flottants : les nombres jaillissent en arc, les mots montent droit.
     for (const p of this.popups) {
       p.t += dt;
       const pos = this.pos.get(p.uid);
       if (!pos) continue;
-      const k = Math.min(1, p.t / 0.15);
-      const y = pos.y - pos.s * 0.95 - p.t * 40;
-      ctx.globalAlpha = Math.max(0, 1 - Math.max(0, p.t - 0.9) / 0.4);
-      ctx.font = `800 ${Math.round((p.grand ? 34 : 26) * (0.6 + 0.4 * k))}px Fredoka, Nunito, system-ui, sans-serif`;
+      const nombre = /^[+]?\d/.test(p.texte);
+      const pn = popNombre(p.t, p.cote);
+      const x = Math.max(36, Math.min(w - 36, pos.x + (nombre ? pn.dx : 0)));
+      const y = pos.y - pos.s * (nombre ? 0.7 : 1.3) + (nombre ? pn.dy : -p.t * 40);
+      ctx.globalAlpha = pn.alpha;
+      ctx.font = `800 ${Math.round((p.grand ? 42 : nombre ? 32 : 24) * pn.echelle)}px Fredoka, Nunito, system-ui, sans-serif`;
       ctx.textAlign = 'center';
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = 'rgba(30,20,40,0.85)';
-      ctx.strokeText(p.texte, pos.x, y);
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = p.grand ? 7 : 6;
+      ctx.strokeStyle = 'rgba(30,20,40,0.9)';
+      ctx.strokeText(p.texte, x, y);
       ctx.fillStyle = p.couleur;
-      ctx.fillText(p.texte, pos.x, y);
+      ctx.fillText(p.texte, x, y);
     }
     ctx.globalAlpha = 1;
     this.popups = this.popups.filter((p) => p.t < 1.3);
     ctx.restore();
+    this.effets.dessiner(ctx, dt);
     if (this.flashEcran > 0) {
       this.flashEcran = Math.max(0, this.flashEcran - dt * 2.5);
       ctx.fillStyle = rgba('#ffffff', this.flashEcran * 0.6);
       ctx.fillRect(0, 0, w, h);
     }
+    this.effets.dessinerBanniere(ctx, w, h, dt, this.reduit);
   }
 
   private fond(ctx: CanvasRenderingContext2D, carte: string, w: number, h: number): void {
