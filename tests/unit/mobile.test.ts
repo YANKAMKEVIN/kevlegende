@@ -64,7 +64,14 @@ describe('appli Android', () => {
 
   it('le jeu ne charge aucune police ni aucun script depuis Internet', () => {
     expect(read('index.html')).not.toMatch(/(src|href)="(https?:)?\/\//);
-    expect(read('src/ui/styles.css')).not.toMatch(/@import\s+url\(\s*['"]?https?:/);
+    const feuilles = ['src/ui/styles.css', ...readdirSync(join(ROOT, 'src/ui/styles')).map((f) => `src/ui/styles/${f}`)].map(read).join('\n');
+    expect(feuilles).not.toMatch(/@import\s+(url\(\s*)?['"]?(https?:)?\/\//);
+    expect(feuilles).not.toMatch(/url\(\s*['"]?(https?:)?\/\//);
+    // La police bitmap est dans le dépôt, avec sa licence (OFL), et rien ne vient d'un paquet de polices.
+    expect(feuilles).toMatch(/src:\s*url\('\.\/polices\/pixelify-sans-latin\.woff2'\)/);
+    expect(existsSync(join(ROOT, 'src/ui/polices/pixelify-sans-latin.woff2'))).toBe(true);
+    expect(read('src/ui/polices/OFL.txt')).toMatch(/SIL Open Font License, Version 1\.1/);
+    expect(read('package.json')).not.toMatch(/@fontsource/);
   });
 
   it("icônes et écran de démarrage présents pour toutes les densités", () => {
