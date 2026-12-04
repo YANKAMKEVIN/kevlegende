@@ -56,6 +56,10 @@ export class EcranTitre {
   masquer(): void {
     this.el.classList.add('cache');
   }
+  /** Sous-menu « Carnets » ouvert (le bouton retour y revient au menu au lieu de fermer l'appli). */
+  get enSousMenu(): boolean {
+    return this.sousMenu;
+  }
 
   private principal(): void {
     this.sousMenu = false;
