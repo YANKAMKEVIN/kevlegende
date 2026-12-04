@@ -2,6 +2,8 @@
 import { Bot } from '../bot/bot';
 import { AVENTURE } from '../bot/walkthrough';
 import { lancerEvenement } from '../core/story/runner';
+import type { BackAction } from '../native/back';
+import { actionRetour } from '../native/natif';
 import type { App } from './app';
 
 export interface Crochet {
@@ -11,6 +13,8 @@ export interface Crochet {
   /** Lance un événement scripté (comme si le joueur parlait à quelqu'un). */
   evenement: (id: string) => void;
   bot: (etapes?: number) => { etapes: number; combats: number; fini: boolean };
+  /** Ce que ferait le bouton retour du téléphone ici (l'appli Android suit la même décision). */
+  retour: () => BackAction;
 }
 
 declare global {
@@ -37,6 +41,7 @@ export function exposerCrochet(app: App): void {
       };
     },
     evenement: (id) => lancerEvenement(app.jeu(), id),
+    retour: () => actionRetour(app),
     bot: (etapes = AVENTURE.length) => {
       const j = app.jeu();
       const journal = new Bot(j).jouer(AVENTURE.slice(0, etapes));

@@ -106,7 +106,7 @@ test('grille : un gros bouton, on joue dès le premier toucher, premier geste gu
   const principal = page.getByTestId('principal');
   await stable(principal);
   await mesure(async () => {
-    await expect(principal).toHaveText('Nouvelle partie');
+    await expect(principal).toHaveText('Appareiller');
     await expect(page.locator('.titre .btn-principal')).toHaveCount(1);
     await expect(page.locator('.titre-actions button')).toHaveCount(1);
     const b = (await principal.boundingBox())!;
@@ -120,7 +120,7 @@ test('grille : un gros bouton, on joue dès le premier toucher, premier geste gu
     await cibles44(page, '.titre');
   });
 
-  // Toucher 1 : « Nouvelle partie », et on joue. Le titre de l'acte et le récit défilent en bandeau.
+  // Toucher 1 : « Appareiller », et on joue. Le titre de l'acte et le récit défilent en bandeau.
   await principal.tap();
   await expect.poll(async () => (await etat(page)).mode).toBe('exploration');
   expect((await etat(page)).attente).toBeNull();
@@ -199,7 +199,7 @@ test('grille : un gros bouton, on joue dès le premier toucher, premier geste gu
   await page.reload();
   const continuer = page.getByTestId('principal');
   await stable(continuer);
-  await expect(continuer).toHaveText('Continuer');
+  await expect(continuer).toHaveText('Reprendre le cap');
   await expect(page.locator('.titre .btn-principal')).toHaveCount(1);
   await cibles44(page, '.titre');
   await lisible(page, '.btn-discret');

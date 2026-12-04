@@ -1,0 +1,60 @@
+/* ---------- La matière : fenêtres, lignes de menu, touches, curseur en fanal ---------- */
+
+/* Fenêtre 16 bits : fond nuit, liseré bleu, filet pêche, contour cranté. */
+.panneau, .dialogue-boite, .choix, .commandes, .res-carte, .carte-c, .titre-actions, .titre-logo, .hud-objectif, .toast, .bandeau-recit {
+  background: var(--fenetre); color: var(--ecume); border: 2px solid var(--bleu-fanal); border-radius: 0; box-shadow: var(--cadre);
+}
+
+/* Ligne de menu : pas de bouton, une ligne que le fanal vient éclairer. */
+.btn, .ligne-objet {
+  position: relative; display: block; width: 100%; min-height: 48px; padding: 10px 12px 10px 40px; margin: 0;
+  font: 600 16px/1.25 var(--texte); text-align: left; color: var(--ecume); background: var(--pointille); border: 0; border-radius: 0; cursor: pointer;
+}
+.btn:disabled, .ligne-objet:disabled { color: #7f8bb3; cursor: default; }
+.btn.focus, .ligne-objet.focus, .btn-principal { background-color: var(--nuit-claire); }
+.btn.focus, .btn-principal, .ligne-objet.focus .lo-nom { color: var(--or); }
+.btn:active, .ligne-objet:active { background-color: var(--nuit-reflet); }
+.btn-danger { color: var(--alerte); }
+.btn-danger.focus { color: var(--alerte); }
+
+/* Le curseur : un fanal de bateau, allumé sur l'option active (au clavier comme au doigt). */
+.btn.focus::before, .ligne-objet.focus::before, .btn.focus::after, .ligne-objet.focus::after {
+  content: ''; position: absolute; left: 9px; top: 50%; width: 22px; height: 26px; margin-top: -14px; pointer-events: none;
+  background: var(--spr-fanal) center / 100% 100% no-repeat; image-rendering: pixelated; animation: fanal-berce 1.2s steps(1) infinite;
+}
+.btn.focus::after, .ligne-objet.focus::after { background-image: var(--spr-flamme); animation-name: fanal-berce, fanal-vacille; animation-duration: 1.2s, 0.9s; }
+/* La flamme vacille en deux images ; le fanal se balance d'un pixel d'écran. */
+@keyframes fanal-vacille { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes fanal-berce { 0% { transform: translateX(0); } 50% { transform: translateX(2px); } }
+
+/* Touches (HUD, options de combat, fermer) : petite plaque pêche à coins crantés. */
+.btn-mini, .btn-x, .hud-menu, .btn-a {
+  display: inline-grid; place-items: center; width: auto; min-width: 44px; min-height: 44px; padding: 2px 10px 6px; text-align: center;
+  font: 700 15px var(--titre); color: var(--nuit); background: var(--peche); border: 0; border-radius: 0;
+  box-shadow: inset 0 2px 0 0 var(--peche-claire), inset 0 -4px 0 0 var(--peche-ombre), var(--contour), 0 6px 0 -2px rgba(14, 18, 38, 0.45);
+}
+.btn-mini.focus, .btn-x.focus { color: var(--nuit); background: var(--or); }
+.btn-mini.focus::before, .btn-mini.focus::after, .btn-x.focus::before, .btn-x.focus::after { display: none; }
+.btn-mini.actif, .btn-a.actif { background: var(--or); box-shadow: inset 0 2px 0 0 var(--ecume), inset 0 -4px 0 0 var(--or-ombre), var(--contour), 0 6px 0 -2px rgba(14, 18, 38, 0.45); }
+.btn-mini:active, .btn-x:active, .hud-menu:active, .btn-a.presse { transform: translateY(2px); background-color: var(--peche); }
+.btn-mini:disabled { color: var(--nuit); opacity: 0.55; }
+
+/* Peintures (portraits) : encadrées dans la même matière. */
+.portrait, .mini-portrait { flex: 0 0 auto; overflow: hidden; border: 2px solid var(--bleu-fanal); box-shadow: var(--cadre); background: var(--nuit-claire); }
+.portrait img, .portrait canvas, .mini-portrait img, .mini-portrait canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Jauges en pixels : barre pleine, reflet d'un pixel, contour net. */
+.jauge { height: 10px; background: var(--nuit-profonde); border: 2px solid var(--nuit-profonde); box-shadow: 0 0 0 1px var(--nuit-reflet); overflow: hidden; }
+.jauge-plein { height: 100%; transition: width 0.35s steps(7); box-shadow: inset 0 2px 0 0 rgba(255, 255, 255, 0.45); }
+.jauge.pv .jauge-plein { background: var(--vert); }
+.jauge.ps .jauge-plein { background: var(--bleu); }
+.jauge.xp .jauge-plein { background: var(--or); }
+
+.pastille { display: inline-grid; place-items: center; width: 18px; height: 18px; box-shadow: var(--contour); font: 700 11px/1 var(--texte); font-style: normal; color: var(--nuit-profonde); }
+.vide { color: var(--ecume-douce); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.focus::before, .ligne-objet.focus::before { animation: none; }
+  .btn.focus::after, .ligne-objet.focus::after { animation: none; opacity: 0; }
+  .jauge-plein, .fondu { transition: none; }
+}

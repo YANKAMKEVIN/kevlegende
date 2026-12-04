@@ -1,9 +1,9 @@
 /**
  * Parcours complet de l'appli Android de KEVLEGENDE sur un vrai Android (émulateur de la CI ou
  * téléphone branché en USB) : installation, démarrage, visuels et polices embarqués, pont natif,
- * nouvelle partie et dialogues au doigt, marche à la croix tactile, bouton retour (menu, sortie
+ * « Appareiller » et dialogues au doigt, marche à la croix tactile, bouton retour (menu, sortie
  * du menu), arrière-plan (sauvegarde automatique), paysage, cadence d'images, retour au titre
- * (« Continuer » proposé) puis sortie de l'appli.
+ * (« Reprendre le cap » proposé) puis sortie de l'appli.
  *
  * Lancer : npm run mobile:test -- [chemin/vers/app.apk]
  * (APK de debug par défaut : il autorise l'inspection de la WebView par adb)
@@ -35,23 +35,24 @@ let error = null;
 try {
   const t0 = Date.now();
   const page = await launch(APK);
-  await until(page, 'le jeu démarre', () => window.__kevlegende?.etat().ecran === 'titre' && [...document.querySelectorAll('.titre-actions button')].some((b) => b.textContent === 'Nouvelle partie'), 30000);
+  await until(page, 'le jeu démarre', () => window.__kevlegende?.etat().ecran === 'titre' && [...document.querySelectorAll('.titre-actions button')].some((b) => b.textContent === 'Appareiller'), 30000);
   check(true, `appli ouverte et écran titre affiché en ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   const artOk = await page
     .waitForFunction(() => performance.getEntriesByType('resource').some((e) => /\/art\/titre\.webp$/.test(e.name)), null, { timeout: 30000 })
     .then(() => true, () => false);
   check(artOk, 'affiche peinte du titre embarquée et chargée');
   // Charge la police depuis les fichiers de l'appli (elle n'est téléchargée qu'à son premier usage).
-  await page.evaluate(() => document.fonts.load('20px Fredoka').then(() => document.fonts.ready)).catch(() => {});
-  check(await page.evaluate(() => document.fonts.check('20px Fredoka') && [...document.fonts].some((f) => f.family.includes('Fredoka') && f.status === 'loaded')), 'polices embarquées chargées (hors ligne)');
+  await page.evaluate(() => document.fonts.load("20px 'Pixelify Sans'").then(() => document.fonts.ready)).catch(() => {});
+  check(await page.evaluate(() => document.fonts.check("20px 'Pixelify Sans'") && [...document.fonts].some((f) => f.family.includes('Pixelify Sans') && f.status === 'loaded')), 'police bitmap embarquée chargée (hors ligne)');
+  check(await page.evaluate(() => getComputedStyle(document.querySelector('.titre-actions .focus'), '::before').backgroundImage.startsWith('url("data:image/svg+xml')), 'curseur en fanal posé sur la première ligne du menu');
   check(await page.evaluate(() => window.Capacitor?.isNativePlatform() && document.documentElement.classList.contains('natif')), 'pont natif Capacitor actif');
   check((await sh('logcat -d -s Capacitor/Console:*')).includes(`KEVLEGENDE natif prêt v${VERSION}`), `plugin App branché (journal : « natif prêt v${VERSION} »)`);
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'portrait : aucun débordement horizontal');
   await shot('1-titre');
 
-  // Nouvelle partie au doigt, intro et dialogues jusqu'à l'exploration
-  await tapOn(page, 'text=Nouvelle partie');
-  await until(page, 'la partie commence au toucher de « Nouvelle partie »', () => window.__kevlegende.etat().ecran === 'jeu', 20000);
+  // « Appareiller » au doigt (nouvelle partie), intro et dialogues jusqu'à l'exploration
+  await tapOn(page, 'text=Appareiller');
+  await until(page, 'la partie commence au toucher de « Appareiller »', () => window.__kevlegende.etat().ecran === 'jeu', 20000);
   await shot('2-intro');
   if (!(await jusquExploration(page))) throw new Error('l’exploration ne commence pas après l’intro');
   check(await page.evaluate(() => !!document.querySelector('.croix')?.offsetParent && !!document.querySelector('.hud-menu')?.offsetParent), 'croix tactile et bouton menu affichés');
@@ -100,13 +101,13 @@ try {
   await shot('5-paysage');
   await rotate(page, 0);
 
-  // Retour au titre depuis le menu, « Continuer » proposé, puis sortie par le bouton retour
+  // Retour au titre depuis le menu, « Reprendre le cap » proposé, puis sortie par le bouton retour
   if (!(await menuOuvert(page))) await tapOn(page, '.hud-menu');
   await until(page, 'menu ouvert', () => !!document.querySelector('.menu:not(.cache)'), 8000);
   await tapOn(page, '[data-o=options]');
   await tapOn(page, 'text=Retour au titre');
   await until(page, 'retour au titre depuis le menu', () => window.__kevlegende.etat().ecran === 'titre', 15000);
-  check(await page.evaluate(() => [...document.querySelectorAll('.titre-actions button')].some((b) => b.textContent === 'Continuer')), 'au titre : « Continuer » reprend la partie sauvegardée');
+  check(await page.evaluate(() => [...document.querySelectorAll('.titre-actions button')].some((b) => b.textContent === 'Reprendre le cap')), 'au titre : « Reprendre le cap » reprend la partie sauvegardée');
   await sleep(800);
   await back();
   await sleep(2500);

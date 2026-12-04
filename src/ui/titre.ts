@@ -1,10 +1,14 @@
-// Écran titre : illustration, logo et un seul gros bouton sous le pouce (« Nouvelle partie » ou
-// « Continuer ») ; Nouvelle partie et Charger passent en boutons discrets quand une partie existe.
+// Écran titre : trois fenêtres en pixels (plaque du titre, peinture encadrée, menu). Le menu n'a
+// qu'une grande ligne sous le pouce, « Appareiller » ou « Reprendre le cap » ; « Nouveau départ » et
+// « Carnets » la suivent en lignes discrètes quand une partie existe.
 import type { Dir } from '../core/types';
 import type { Bouton } from '../input/controles';
 import { art } from '../render/assets';
 import { bouton, h, vider } from './dom';
 import { ListeNav } from './listenav';
+
+/** Le vocabulaire du jeu : on ne « joue » pas, on appareille. */
+export const VERBE = { nouvelle: 'Appareiller', continuer: 'Reprendre le cap', recommencer: 'Nouveau départ', charger: 'Carnets' } as const;
 
 export interface EmplacementResume {
   id: string;
@@ -35,9 +39,9 @@ export class EcranTitre {
       'div',
       { class: 'titre cache' },
       this.fond,
-      h('div', { class: 'titre-logo' }, h('h1', {}, 'Kevlegende'), h('p', {}, 'Les Fanaux de la Brume')),
+      h('div', { class: 'titre-logo' }, h('h1', {}, 'Kevlegende'), h('p', {}, 'Les Fanaux de la Brume'), h('i', { class: 'titre-fanal', 'aria-hidden': 'true' })),
       this.actions,
-      h('p', { class: 'titre-pied' }, 'Cinq actes · Hors connexion · Entrée pour jouer'),
+      h('p', { class: 'titre-pied' }, 'Cinq actes · Hors connexion · Entrée pour appareiller'),
     );
     this.nav = new ListeNav(this.actions);
   }
@@ -52,6 +56,10 @@ export class EcranTitre {
   masquer(): void {
     this.el.classList.add('cache');
   }
+  /** Sous-menu « Carnets » ouvert (le bouton retour y revient au menu au lieu de fermer l'appli). */
+  get enSousMenu(): boolean {
+    return this.sousMenu;
+  }
 
   private principal(): void {
     this.sousMenu = false;
@@ -60,11 +68,12 @@ export class EcranTitre {
     const geant = 'btn btn-principal btn-geant';
     const nouvelle = () => this.r.nouvelle();
     const continuer = this.r.continuer;
-    this.actions.append(continuer ? bouton('Continuer', () => continuer(), geant, { 'data-testid': 'principal' }) : bouton('Nouvelle partie', nouvelle, geant, { 'data-testid': 'principal' }));
+    this.actions.append(continuer ? bouton(VERBE.continuer, () => continuer(), geant, { 'data-testid': 'principal' }) : bouton(VERBE.nouvelle, nouvelle, geant, { 'data-testid': 'principal' }));
     const discrets = h('div', { class: 'titre-discrets' });
-    if (continuer) discrets.append(bouton('Nouvelle partie', nouvelle, 'btn btn-discret'));
-    if (this.r.emplacements().some((e) => e.valide)) discrets.append(bouton('Charger', () => this.charger(), 'btn btn-discret'));
+    if (continuer) discrets.append(bouton(VERBE.recommencer, nouvelle, 'btn btn-discret'));
+    if (this.r.emplacements().some((e) => e.valide)) discrets.append(bouton(VERBE.charger, () => this.charger(), 'btn btn-discret'));
     if (discrets.childElementCount) this.actions.append(discrets);
+    else this.actions.append(h('p', { class: 'titre-note' }, 'Acte I · Cinq Fanaux à rallumer'));
     this.nav.i = 0;
     this.nav.maj();
   }
