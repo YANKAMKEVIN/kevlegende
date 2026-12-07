@@ -62,7 +62,7 @@ export class EcranTitre {
 
   ouvrir(r?: RappelsTitre): void {
     if (r) this.r = r;
-    this.el.classList.remove('cache');
+    this.el.classList.remove('cache', 'titre-part');
     const img = art('titre');
     this.peinture.style.backgroundImage = img ? `url("${img.src}")` : '';
     this.principal();
@@ -82,11 +82,11 @@ export class EcranTitre {
     this.el.classList.remove('titre-sous-menu');
     const continuer = this.r.continuer;
     const sous = continuer && this.r.reprise ? `${VERBE.reprendre} · ${lieuReprise(this.r.reprise)}` : ACTE_UN;
-    const flamme = bouton('', continuer ? () => continuer() : () => this.r.nouvelle(), 'btn-flamme', { 'data-testid': 'principal', 'aria-describedby': 'titre-sous', 'data-mode': continuer ? 'reprendre' : 'nouvelle' });
+    const flamme = bouton('', () => this.partir(continuer ?? (() => this.r.nouvelle())), 'btn-flamme', { 'data-testid': 'principal', 'aria-describedby': 'titre-sous', 'data-mode': continuer ? 'reprendre' : 'nouvelle' });
     flamme.append(h('span', { class: 'mot mot-g' }, VERBE.suivre), ' ', h('span', { class: 'mot mot-d' }, VERBE.lueur));
     this.actions.append(flamme, h('p', { class: 'titre-sous', id: 'titre-sous' }, sous));
     const discrets: HTMLElement[] = [];
-    if (continuer) discrets.push(bouton(VERBE.nouvelle, () => this.r.nouvelle(), 'btn-brume'));
+    if (continuer) discrets.push(bouton(VERBE.nouvelle, () => this.partir(() => this.r.nouvelle()), 'btn-brume'));
     if (this.r.emplacements().some((e) => e.valide)) discrets.push(bouton(VERBE.charger, () => this.charger(), 'btn-brume'));
     if (discrets.length) this.actions.append(h('nav', { class: 'titre-discrets', 'aria-label': 'Menu' }, discrets.flatMap((b, i) => (i ? [h('i', { 'aria-hidden': 'true' }), b] : [b]))));
     this.nav.i = 0;
@@ -101,13 +101,19 @@ export class EcranTitre {
     this.el.classList.add('titre-sous-menu');
     this.actions.append(h('h2', {}, 'Charger une partie'));
     for (const e of this.r.emplacements()) {
-      const b = bouton('', () => this.r.charger(e.id), 'ligne-objet', { disabled: !e.valide });
+      const b = bouton('', () => this.partir(() => this.r.charger(e.id)), 'ligne-objet', { disabled: !e.valide });
       b.append(h('span', { class: 'lo-nom' }, e.titre), h('span', { class: 'lo-desc' }, e.detail));
       this.actions.append(b);
     }
     this.actions.append(bouton('Retour', () => this.principal(), 'btn'));
     this.nav.i = 0;
     this.nav.maj();
+  }
+
+  /** On quitte le titre : le halo et la brume s'arrêtent pendant le fondu (moins à composer). */
+  private partir(action: () => void): void {
+    this.el.classList.add('titre-part');
+    action();
   }
 
   bouton(b: Bouton): void {

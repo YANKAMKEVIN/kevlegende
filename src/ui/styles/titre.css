@@ -71,6 +71,8 @@
   .titre-discrets { left: auto; right: 16px; bottom: 12px; }
   .titre-actions.sous-menu { left: 46%; max-height: calc(100dvh - 24px); bottom: 12px; }
 }
+/* On quitte le titre : plus rien ne s'anime pendant le fondu vers la partie. */
+.titre-part .brume, .titre-part .halo, .titre-part .braise { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .brume, .halo, .braise { animation: none; }
 }

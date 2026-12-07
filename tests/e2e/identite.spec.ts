@@ -275,6 +275,9 @@ test.describe('identité : la lumière du fanal', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const sel of ['.halo-grand', '.halo-coeur', '.titre-voile', '.titre-brume-bas', '.braise']) expect(await anim(sel)).toBe('none');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+    // On quitte le titre : halo, braises et brume s'arrêtent pendant le fondu vers la partie.
+    await page.getByTestId('principal').tap();
+    for (const sel of ['.halo-grand', '.titre-voile', '.braise']) expect(await anim(sel)).toBe('none');
     // Le mouvement ne touche que transform et opacity.
     const proprietes = await page.evaluate(() => [...document.styleSheets].flatMap((f) => [...f.cssRules]).filter((r): r is CSSKeyframesRule => r instanceof CSSKeyframesRule).flatMap((k) => [...k.cssRules].flatMap((r) => [...(r as CSSKeyframeRule).style])));
     expect([...new Set(proprietes)].sort()).toEqual(['opacity', 'transform']);
