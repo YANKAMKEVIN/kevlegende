@@ -16,9 +16,9 @@
     linear-gradient(180deg, rgba(242, 232, 240, 0), rgba(242, 232, 240, 0) 22%, rgba(242, 232, 240, 0.9) 60%, rgba(244, 236, 242, 0.97)); }
 /* Le titre, écrit dans la brume rose du ciel, calé à gauche. */
 .titre-logo { position: absolute; left: 22px; top: calc(38px + var(--sa-haut)); max-width: calc(100% - 30px); pointer-events: none; }
-.titre-logo h1 { margin: 0; font: 400 clamp(40px, 14.4vw, 60px) / 1 var(--titre); color: var(--nuit); letter-spacing: 0.3px; text-shadow: 0 0 14px rgba(255, 248, 236, 0.9), 0 1px 0 rgba(255, 250, 240, 0.8); }
-.titre-logo p { margin: 4px 0 0 6px; font: italic 400 21px var(--texte); color: var(--nuit); text-shadow: 0 0 10px #fff8ec, 0 0 3px #fff8ec; }
-.titre-logo small { display: block; margin: 6px 0 0 7px; font: 400 12.5px var(--texte); letter-spacing: 2.6px; text-transform: uppercase; color: var(--nuit-douce); text-shadow: 0 0 8px #fff8ec, 0 0 3px #fff8ec; }
+.titre-logo h1 { margin: 0; font: 400 clamp(40px, 14.4vw, 60px) / 1 var(--titre); color: var(--nuit); letter-spacing: 0.3px; text-shadow: none; }
+.titre-logo p { margin: 4px 0 0 6px; font: italic 400 21px var(--texte); color: var(--nuit); text-shadow: none; }
+.titre-logo small { display: block; margin: 6px 0 0 7px; font: 400 12.5px var(--texte); letter-spacing: 2.6px; text-transform: uppercase; color: var(--nuit-douce); text-shadow: none; }
 /* Le halo de la lampe : dégradés précalculés (aucun mélange de calques), il respire. */
 .titre-lampe { position: absolute; left: var(--lx); top: var(--ly); width: 0; height: 0; pointer-events: none; }
 .halo { position: absolute; border-radius: 50%; pointer-events: none; animation: souffle 3.6s ease-in-out infinite; }
@@ -36,7 +36,7 @@
 .titre-actions { position: absolute; inset: 0; pointer-events: none; }
 .titre-actions > * { pointer-events: auto; }
 .btn-flamme { position: absolute; left: calc(var(--lx) - 150px); top: calc(var(--ly) - 47px); width: 300px; height: 76px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--encre); font: inherit; }
-.btn-flamme .mot { position: absolute; top: 8px; padding: 10px 30px; background: radial-gradient(closest-side, rgba(255, 243, 210, 0.92), rgba(255, 238, 190, 0.8) 60%, rgba(255, 236, 180, 0.45) 82%, rgba(255, 236, 180, 0)); border-radius: 50%; font: 400 31px / 1.1 var(--titre); color: #2b1606; white-space: nowrap; text-shadow: 0 0 4px #fff3d2, 0 0 10px #ffe6a8, 0 0 18px #ffe6a8; pointer-events: none; }
+.btn-flamme .mot { position: absolute; top: 8px; padding: 10px 30px; background: radial-gradient(closest-side, rgba(255, 243, 210, 0.92), rgba(255, 238, 190, 0.8) 60%, rgba(255, 236, 180, 0.45) 82%, rgba(255, 236, 180, 0)); border-radius: 50%; font: 400 31px / 1.1 var(--titre); color: #2b1606; white-space: nowrap; text-shadow: none; pointer-events: none; }
 .btn-flamme .mot-g { right: 152px; }
 .btn-flamme .mot-d { left: 153px; }
 /* Deux traits de lumière sous les mots : ils s'allument quand le bouton est visé. */
@@ -45,7 +45,7 @@
 .btn-flamme::after { left: 178px; background: linear-gradient(90deg, rgba(255, 236, 180, 0.95), rgba(255, 236, 180, 0)); }
 .btn-flamme.focus::before, .btn-flamme.focus::after { opacity: 1; }
 .btn-flamme:active .mot { transform: translateY(1px); }
-.titre-sous { position: absolute; left: calc(var(--lx) - 170px); width: 340px; top: calc(var(--ly) + 47px); margin: 0; text-align: center; font: italic 400 15px var(--texte); color: #3a2208; text-shadow: 0 0 6px #fff0c8, 0 0 12px #fff0c8; pointer-events: none; }
+.titre-sous { position: absolute; left: calc(var(--lx) - 170px); width: 340px; top: calc(var(--ly) + 47px); margin: 0; text-align: center; font: italic 400 15px var(--texte); color: #3a2208; text-shadow: none; pointer-events: none; }
 .titre-discrets { position: absolute; left: 0; right: 0; bottom: calc(40px + var(--sa-bas)); display: flex; justify-content: center; align-items: center; pointer-events: none; }
 .titre-discrets > * { pointer-events: auto; }
 .titre-discrets i { width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #f2b347, rgba(242, 179, 71, 0.2)); pointer-events: none; }
@@ -54,7 +54,7 @@
 .titre-pied { position: absolute; left: 0; right: 0; bottom: calc(12px + var(--sa-bas)); margin: 0; text-align: center; font: italic 400 13.5px var(--texte); color: var(--nuit-douce); pointer-events: none; }
 
 /* Sous-menu « Charger » : la brume monte en une feuille, les parties y sont écrites. */
-.titre-actions.sous-menu { inset: auto 12px calc(18px + var(--sa-bas)) 12px; max-height: 66dvh; overflow-y: auto; padding: 12px 10px 8px; pointer-events: auto; background: var(--voile-brume); border-radius: 6px 6px 18px 18px; box-shadow: 0 2px 0 rgba(30, 47, 85, 0.22); }
+.titre-actions.sous-menu { inset: auto 12px calc(18px + var(--sa-bas)) 12px; max-height: 66dvh; overflow-y: auto; padding: 12px 10px 8px; pointer-events: auto; background: var(--voile-brume); border-radius: 6px 6px 18px 18px; box-shadow: none; }
 .titre-actions.sous-menu h2 { margin: 0 6px 4px; font: 400 24px var(--titre); color: var(--nuit); }
 .titre-sous-menu .titre-pied { display: none; }
 

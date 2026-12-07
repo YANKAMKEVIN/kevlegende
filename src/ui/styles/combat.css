@@ -10,7 +10,7 @@
 /* Camp porté par la forme autant que par la couleur : héros ronds, ennemis en carré bordé. */
 .jeton.heros { background: var(--camp-heros); border-radius: 50%; }
 .jeton.ennemis { background: var(--camp-ennemis); border-radius: 0; border: 2px solid var(--ecume); outline: 1px solid var(--camp-ennemis); }
-.jeton.actuel { transform: translateY(-2px); box-shadow: 0 0 0 3px var(--lueur); }
+.jeton.actuel { transform: translateY(-2px); box-shadow: none; }
 .combat-opts { display: flex; gap: 8px; align-items: flex-start; padding: 2px; }
 .bandeau { position: absolute; top: calc(66px + var(--sa-haut)); left: 50%; transform: translateX(-50%); font: 400 19px var(--titre); color: var(--nuit); background: rgba(248, 242, 244, 0.95); border-radius: 22px; padding: 5px 18px 7px; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .combat-bas { position: absolute; left: 0; right: 0; bottom: calc(12px + var(--sa-bas)); display: flex; flex-direction: column; gap: 18px; padding: 0 12px; pointer-events: none; }

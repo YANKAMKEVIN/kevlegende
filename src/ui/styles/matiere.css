@@ -3,7 +3,7 @@
 /* Feuille de brume : voile clair à bord de nuage (le liseré du haut est un feston de brume), sans cadre. */
 .panneau, .dialogue-boite, .choix, .commandes, .res-carte, .carte-c, .toast, .bandeau-recit {
   position: relative; background: var(--voile-brume); color: var(--nuit); border: 0; border-radius: 6px 6px 18px 18px;
-  box-shadow: 0 2px 0 rgba(30, 47, 85, 0.22), 0 5px 0 rgba(20, 31, 59, 0.12);
+  box-shadow: none;
 }
 /* Le feston : des bosses de nuage posées sur le bord haut (un dessin à plat, aucun dégradé). */
 .panneau::before, .dialogue-boite::before, .commandes::before, .res-carte::before, .bandeau-recit::before {
@@ -40,7 +40,7 @@
 .btn-mini:disabled { opacity: 0.55; }
 
 /* Peintures (portraits) : une vignette ronde cernée de lueur. */
-.portrait, .mini-portrait { flex: 0 0 auto; overflow: hidden; border-radius: 50%; border: 2px solid var(--lueur); box-shadow: 0 0 0 3px rgba(255, 243, 210, 0.85); background: var(--lavande); }
+.portrait, .mini-portrait { flex: 0 0 auto; overflow: hidden; border-radius: 50%; border: 2px solid var(--lueur); box-shadow: none; background: var(--lavande); }
 .portrait img, .portrait canvas, .mini-portrait img, .mini-portrait canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Jauges : un fil clair, rempli de couleur. */

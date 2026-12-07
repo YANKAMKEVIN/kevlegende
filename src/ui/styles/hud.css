@@ -24,7 +24,7 @@
 .halte-lanterne { width: 26px; height: 34px; background: var(--des-halte) center / 100% 100% no-repeat; pointer-events: none; }
 .halte-mot { font: italic 400 13px var(--texte); pointer-events: none; }
 .hud-menu:active .halte-lanterne { transform: translateY(1px); }
-.banniere { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); font: 400 clamp(32px, 9vw, 48px) var(--titre); color: var(--nuit); text-shadow: 0 1px 0 var(--lueur-claire), 0 -1px 0 var(--lueur-claire), 1px 0 0 var(--lueur-claire), -1px 0 0 var(--lueur-claire); opacity: 0; pointer-events: none; white-space: nowrap; }
+.banniere { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); font: 400 clamp(32px, 9vw, 48px) var(--titre); color: var(--nuit); text-shadow: none; opacity: 0; pointer-events: none; white-space: nowrap; }
 .banniere.anim { animation: banniere 2.6s ease forwards; }
 @keyframes banniere { 0% { opacity: 0; transform: translate(-50%, 8px); } 15%, 70% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
 .toasts { position: absolute; top: calc(196px + var(--sa-haut)); right: 12px; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; pointer-events: none; }
@@ -49,7 +49,7 @@
 .btn-a > * { position: absolute; pointer-events: none; }
 .a-halo { inset: 0; border-radius: 50%; opacity: 0.8; background: radial-gradient(closest-side, rgba(255, 246, 214, 1), rgba(255, 228, 156, 0.95) 45%, rgba(255, 216, 134, 0.75) 68%, rgba(255, 200, 110, 0)); }
 .a-lanterne { left: 50%; top: 10px; width: 44px; height: 64px; margin-left: -22px; background: var(--des-lanterne) center / 100% 100% no-repeat; }
-.btn-a b { left: 0; right: 0; bottom: 16px; text-align: center; font: 400 18px var(--titre); text-shadow: 0 1px 0 var(--lueur-claire), 0 -1px 0 var(--lueur-claire), 1px 0 0 var(--lueur-claire), -1px 0 0 var(--lueur-claire); }
+.btn-a b { left: 0; right: 0; bottom: 16px; text-align: center; font: 400 18px var(--titre); text-shadow: none; }
 /* Action possible : la lanterne brille pleinement (aucune animation, un simple changement d'opacité). */
 .btn-a.actif .a-halo { opacity: 1; }
 .btn-a.presse .a-lanterne { transform: translateY(3px); }
@@ -67,7 +67,7 @@
 .croix.guide-cible::before { background: radial-gradient(closest-side, rgba(40, 30, 60, 0.3), rgba(40, 30, 60, 0.2) 55%, rgba(255, 220, 130, 1) 71%, rgba(255, 230, 160, 0.5) 84%, rgba(255, 236, 180, 0)); }
 .croix[data-guide='haut'] .c-haut, .croix[data-guide='bas'] .c-bas, .croix[data-guide='gauche'] .c-gauche, .croix[data-guide='droite'] .c-droite { background-image: var(--des-fleche-vive); }
 .btn-a.guide-cible .a-halo { opacity: 1; }
-.btn-a.guide-cible { box-shadow: 0 0 0 3px rgba(255, 217, 138, 0.9); }
+.btn-a.guide-cible { box-shadow: none; }
 .hud .main-guide, .hud .main-guide * { pointer-events: none; }
 .main-guide { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; z-index: 2; transform: rotate(var(--r, 0deg)) translateY(var(--d, 0px)); }
 /* La main est posée, immobile : rien ne s'anime au-dessus du canvas pendant la partie. */
