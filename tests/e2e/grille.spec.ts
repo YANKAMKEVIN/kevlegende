@@ -1,51 +1,9 @@
 // Grille du top 10 mobile, mesurée au doigt sur le téléphone : un seul gros bouton à l'accueil,
 // un seul écran avant de jouer, premier geste guidé par la main fantôme en moins de 10 s, cibles
-// de 44 px, contrastes, et fin de combat qui arrive en file puis se relance en un toucher.
+// de 44 px, contrastes mesurés sur l'image, et fin de combat qui arrive en file puis se relance en un toucher.
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { TITRE_BOSS, TITRES_VICTOIRE } from '../../src/core/praise';
-import { etat, finirDialogues, surveillerErreurs } from './outils';
-
-type Rgb = [number, number, number];
-const BLANC: Rgb = [255, 255, 255];
-const NOIR: Rgb = [0, 0, 0];
-
-const lum = (c: number[]) => {
-  const f = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
-  return 0.2126 * f(c[0]!) + 0.7152 * f(c[1]!) + 0.0722 * f(c[2]!);
-};
-const rgba = (css: string) => {
-  const [r, g, b, a = 1] = css.match(/[\d.]+/g)!.map(Number) as [number, number, number, number?];
-  return { c: [r, g, b] as Rgb, a };
-};
-/** Pose une couleur CSS (éventuellement transparente) sur un fond opaque. */
-const poser = (css: string, fond: Rgb): Rgb => {
-  const { c, a } = rgba(css);
-  return c.map((v, k) => v * a + fond[k]! * (1 - a)) as Rgb;
-};
-const contraste = (a: Rgb, b: Rgb) => {
-  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x) as [number, number];
-  return (hi + 0.05) / (lo + 0.05);
-};
-
-/** Contraste du texte d'un élément sur son propre fond (composé sur le pire fond derrière lui). */
-async function lisible(page: Page, sel: string, derriere: Rgb[] = [BLANC, NOIR]) {
-  const { color, bg } = await page.locator(sel).first().evaluate((el) => {
-    let e: Element | null = el;
-    let bg = 'rgba(0, 0, 0, 0)';
-    while (e && rgbaVide(bg)) {
-      bg = getComputedStyle(e).backgroundColor;
-      e = e.parentElement;
-    }
-    return { color: getComputedStyle(el).color, bg };
-    function rgbaVide(c: string) {
-      return c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c);
-    }
-  });
-  for (const d of derriere) {
-    const fond = poser(bg, d);
-    expect(contraste(poser(color, fond), fond), `contraste de « ${sel} »`).toBeGreaterThanOrEqual(4.5);
-  }
-}
+import { etat, finirDialogues, lisibleAA, surveillerErreurs } from './outils';
 
 /** Attend qu'un élément soit visible et immobile (animations d'entrée finies). */
 async function stable(loc: Locator) {
@@ -106,21 +64,22 @@ test('grille : un gros bouton, on joue dès le premier toucher, premier geste gu
   const principal = page.getByTestId('principal');
   await stable(principal);
   await mesure(async () => {
-    await expect(principal).toHaveText('Appareiller');
-    await expect(page.locator('.titre .btn-principal')).toHaveCount(1);
+    await expect(principal).toHaveText('Suivre la lueur');
+    await expect(principal).toHaveAttribute('data-mode', 'nouvelle');
+    await expect(page.locator('.titre .btn-flamme')).toHaveCount(1);
     await expect(page.locator('.titre-actions button')).toHaveCount(1);
     const b = (await principal.boundingBox())!;
     expect((b.y + b.height / 2) / h).toBeGreaterThanOrEqual(0.72);
     expect((b.y + b.height / 2) / h).toBeLessThanOrEqual(0.79);
     expect(b.width).toBeGreaterThanOrEqual(240);
     expect(b.height).toBeGreaterThanOrEqual(52);
-    await lisible(page, '.titre-pied');
-    await lisible(page, '.titre-logo p');
-    await lisible(page, '[data-testid=principal]');
+    await lisibleAA(page, '.titre-pied');
+    await lisibleAA(page, '.titre-logo p');
+    await lisibleAA(page, '[data-testid=principal]');
     await cibles44(page, '.titre');
   });
 
-  // Toucher 1 : « Appareiller », et on joue. Le titre de l'acte et le récit défilent en bandeau.
+  // Toucher 1 : « Suivre la lueur », et on joue. Le titre de l'acte et le récit défilent en bandeau.
   await principal.tap();
   await expect.poll(async () => (await etat(page)).mode).toBe('exploration');
   expect((await etat(page)).attente).toBeNull();
@@ -131,8 +90,8 @@ test('grille : un gros bouton, on joue dès le premier toucher, premier geste gu
     await expect(bandeau.locator('.bandeau-texte')).toContainText('Au-dessus d');
     await expect(bandeau).toHaveCSS('pointer-events', 'none');
     await expect(page.locator('.carton:visible, .dialogue-boite:visible')).toHaveCount(0);
-    await lisible(page, '.bandeau-texte', [NOIR]);
-    await lisible(page, '.bandeau-titre', [NOIR]);
+    await lisibleAA(page, '.bandeau-texte');
+    await lisibleAA(page, '.bandeau-titre');
     // Le bandeau ne cache ni l'objectif du HUD.
     const bb = (await bandeau.boundingBox())!;
     const ob = (await page.locator('.hud-objectif').boundingBox())!;
@@ -146,10 +105,11 @@ test('grille : un gros bouton, on joue dès le premier toucher, premier geste gu
   await mesure(async () => {
     await expect(main).toHaveAttribute('data-cible', 'croix');
     await expect(main).toHaveCSS('pointer-events', 'none');
-    await expect(page.locator('.btn-a')).toHaveCSS('filter', /brightness\(0\.5\)/);
+    await expect(page.locator('.btn-a')).toHaveCSS('opacity', '0.4');
+    await expect(page.locator('.btn-a')).toHaveCSS('filter', 'none');
     expect(mb.y).toBeGreaterThanOrEqual(0);
     expect(mb.y + mb.height).toBeLessThanOrEqual(h);
-    await lisible(page, '.hud-objectif', [NOIR, BLANC]);
+    await lisibleAA(page, '.hud-objectif-texte');
     await expect(page.locator('.hud-objectif')).toContainText('Odile');
     await cibles44(page, '.hud');
   });
@@ -181,14 +141,14 @@ test('grille : un gros bouton, on joue dès le premier toucher, premier geste gu
   }
   await expect.poll(async () => (await etat(page)).attente).toBe('dit');
   await expect(main).toHaveCount(0);
-  await lisible(page, '.dialogue-boite .texte', [BLANC]);
-  await lisible(page, '.dialogue-boite .nom', [BLANC]);
+  await lisibleAA(page, '.dialogue-boite .texte');
+  await lisibleAA(page, '.dialogue-boite .nom');
   await finirDialogues(page);
   const fin = await etat(page);
   expect(fin.flags).toContain('intro_vue');
   await page.waitForTimeout(300);
   await expect(main).toHaveCount(0);
-  await expect(page.locator('.btn-a')).not.toHaveCSS('filter', /brightness/);
+  await expect(page.locator('.btn-a')).toHaveCSS('opacity', '1');
 
   // La main ne revient jamais : ni en marchant, ni après rechargement de la partie.
   await page.keyboard.down('ArrowLeft');
@@ -199,10 +159,12 @@ test('grille : un gros bouton, on joue dès le premier toucher, premier geste gu
   await page.reload();
   const continuer = page.getByTestId('principal');
   await stable(continuer);
-  await expect(continuer).toHaveText('Reprendre le cap');
-  await expect(page.locator('.titre .btn-principal')).toHaveCount(1);
+  await expect(continuer).toHaveText('Suivre la lueur');
+  await expect(continuer).toHaveAttribute('data-mode', 'reprendre');
+  await expect(page.locator('.titre-sous')).toHaveText(/^Reprendre · Acte 1 · /);
+  await expect(page.locator('.titre .btn-flamme')).toHaveCount(1);
   await cibles44(page, '.titre');
-  await lisible(page, '.btn-discret');
+  await lisibleAA(page, '.btn-brume');
   await continuer.tap();
   await expect.poll(async () => (await etat(page)).mode).toBe('exploration');
   await page.waitForTimeout(500);
@@ -245,7 +207,7 @@ test('grille : la victoire arrive en file, nomme l’exploit et finit sur la pro
   await expect(derniere).toHaveAttribute('data-testid', 'suite');
   expect(parseFloat(await derniere.evaluate((e) => getComputedStyle(e).animationDelay))).toBeCloseTo((rangs.length - 1) * 0.3, 2);
   await stable(derniere);
-  for (const sel of ['[data-testid=titre-resultat]', '[data-testid=exploit]', '.res-carte .gains', '[data-testid=suite]']) await lisible(page, sel);
+  for (const sel of ['[data-testid=titre-resultat]', '[data-testid=exploit]', '.res-carte .gains', '[data-testid=suite]']) await lisibleAA(page, sel);
   await cibles44(page, '.res-carte');
   await expect(page.getByText('Revanche')).toHaveCount(0);
   // Le bouton répond tout de suite : la célébration ne bloque pas la main.
@@ -280,9 +242,9 @@ test('grille : la défaite est courte, dit pourquoi et se relance en un toucher'
   await expect(page.getByTestId('raison')).toHaveText(/^Scorpion d'ambre tient encore debout\. .*Brèche\.$/);
   expect((await page.getByTestId('raison').textContent())!.length).toBeLessThan(140);
   await expect(page.getByText('Revanche')).toHaveCount(0);
-  await lisible(page, '[data-testid=raison]');
-  await lisible(page, '.res-carte.defaite h2');
-  await lisible(page, '.res-carte .btn-discret');
+  await lisibleAA(page, '[data-testid=raison]');
+  await lisibleAA(page, '.res-carte.defaite h2');
+  await lisibleAA(page, '.res-carte .btn-discret');
   await cibles44(page, '.res-carte');
   // Un seul toucher relance le même combat.
   await page.getByRole('button', { name: 'Réessayer le combat' }).tap();
