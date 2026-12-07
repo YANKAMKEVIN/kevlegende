@@ -24,7 +24,6 @@ import { actionDevant, Marche } from './marche';
 import { ecrireOptions, lireOptions, StockageNavigateur, type Options } from './stockage';
 
 type Ecran = 'titre' | 'jeu';
-
 export class App {
   readonly racine: HTMLElement;
   readonly canvas: HTMLCanvasElement;
@@ -122,6 +121,7 @@ export class App {
     const plus = this.saves.plusRecente();
     return {
       continuer: plus ? () => this.chargerEmplacement(plus.emplacement) : null,
+      reprise: plus ? this.resume(plus.emplacement).detail : null,
       nouvelle: () => this.nouvellePartie(),
       emplacements: (): EmplacementResume[] => (['auto', '1', '2', '3'] as const).map((e) => this.resume(e)),
       charger: (id: string) => this.chargerEmplacement(id as Emplacement),
@@ -291,7 +291,7 @@ export class App {
     } else {
       this.scene.dessiner(j, this.marche.position(j), this.t, dt);
       const c = j.carte();
-      this.hud.maj(c.def.nom, j.objectif(), j.p.or, actionDevant(j));
+      this.hud.maj(c.def.nom, j.objectif(), j.p.or, actionDevant(j), j.p.acte);
       this.guidage.maj(j, this.hud, this.menuOuvert || this.cartons.visible());
       this.audio.musique(c.def.musique);
     }
