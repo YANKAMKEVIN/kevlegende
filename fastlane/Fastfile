@@ -14,6 +14,16 @@ default_platform(:android)
 METADATA = File.expand_path("metadata/android", __dir__)
 PISTES = %w[internal alpha beta production].freeze
 
+# L'API ne sait ni créer une appli ni recevoir son tout premier AAB : tant que l'appli
+# n'existe pas dans la Play Console, la CI le signale sans échouer.
+def appli_existe?
+  google_play_track_version_codes(track: "internal")
+  true
+rescue StandardError => e
+  # Seule l'appli absente compte ici ; une piste vide ou autre souci se verra à l'envoi.
+  e.message !~ /package not found|applicationNotFound/i
+end
+
 platform :android do
   desc "AAB signé -> piste interne (ignoré si le versionCode y est déjà)"
   lane :interne do |options|
@@ -21,6 +31,12 @@ platform :android do
     version_code = (options[:version_code] || ENV["PLAY_VERSION_CODE"]).to_i
     UI.user_error!("AAB introuvable : #{aab.inspect}") unless aab && File.exist?(aab)
     UI.user_error!("versionCode manquant") unless version_code.positive?
+
+    unless appli_existe?
+      UI.important("Appli #{CredentialsManager::AppfileConfig.try_fetch_value(:package_name)} pas encore créée sur Google Play : " \
+                   "créez-la dans la Play Console et envoyez ce premier AAB à la main (docs/google-play.md).")
+      next
+    end
 
     deja = PISTES.flat_map do |piste|
       google_play_track_version_codes(track: piste)
