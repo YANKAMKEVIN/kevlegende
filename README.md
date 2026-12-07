@@ -8,7 +8,7 @@ RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'ab
 
 - **Acte I, « Le Fanal qui vacille »** : Clairval, le Bois Murmurant, le Col des Vents, la Grotte des Échos, la Colline du Fanal.
 - **Acte II, « Le Port-Venteux »** : le port, la forge, les Récifs Coralliens, l'Épave, le Phare.
-- 13 cartes peintes à la main, 8 quêtes (dont 5 secondaires), 20 créatures, 5 boss, 3 héros jouables avec techniques, équipement et objets.
+- 13 cartes à explorer, 8 quêtes (dont 5 secondaires), 20 créatures, 5 boss, 3 héros jouables avec techniques, équipement et objets.
 - Combats au tour par tour selon la vitesse, avec la **Brèche** : frapper une faiblesse use le bouclier ennemi, qui finit Brisé (tour perdu, dégâts ×1,5).
 - Actes III à V : « Les Sables d'Ambre », « Les Cimes de Givre » et « Le Royaume Pâle », jusqu'aux cinq Fanaux rallumés.
 
