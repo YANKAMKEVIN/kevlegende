@@ -1,99 +1,82 @@
-/* ---------- HUD d'exploration : tout est statique au-dessus du canvas (ni animation au repos, ni filtre) ---------- */
+/* ---------- HUD d'exploration ---------- */
 .hud { position: absolute; inset: 0; pointer-events: none; }
 .hud * { pointer-events: auto; }
-/* La brume du haut : le lieu s'y écrit. */
-.hud::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(150px + var(--sa-haut)); pointer-events: none;
-  background: radial-gradient(70% 80% at 25% 0%, rgba(250, 244, 246, 0.95), rgba(250, 244, 246, 0)), linear-gradient(180deg, rgba(246, 238, 242, 0.92), rgba(246, 238, 242, 0.7) 45%, rgba(246, 238, 242, 0)); }
-.hud-haut { position: absolute; top: calc(8px + var(--sa-haut)); left: 16px; right: 6px; display: flex; justify-content: space-between; gap: 10px; pointer-events: none; }
-.hud-gauche { min-width: 0; pointer-events: none; }
-.hud-lieu { display: flex; flex-direction: column; line-height: 1; padding-top: 2px; pointer-events: none; }
-.hud-lieu-nom { font: 400 30px/1.05 var(--titre); color: var(--nuit); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100vw - 150px); }
-.hud-acte { font: italic 400 14px var(--texte); color: var(--nuit-douce); margin: 2px 0 0 3px; }
-/* La consigne : écrite dans une tache de lumière, sans cadre (la lampe éclaire le chemin). */
-.hud-objectif { position: absolute; left: -86px; top: 36px; width: min(470px, calc(100vw + 86px)); padding: 52px 72px 56px 112px; pointer-events: none;
-  background: radial-gradient(38% 55% at 84% 38%, rgba(255, 232, 176, 0.4), rgba(255, 232, 176, 0)),
-    radial-gradient(closest-side at 48% 50%, rgba(255, 241, 204, 0.97), rgba(255, 237, 194, 0.94) 50%, rgba(255, 231, 178, 0.66) 72%, rgba(255, 226, 166, 0.24) 89%, rgba(255, 224, 160, 0)); }
-.hud-objectif.vide-obj { display: none; }
-.hud-objectif small { display: block; font: 400 15px var(--titre); color: var(--braise-texte); }
-.hud-objectif-texte { margin: 1px 0 0; font: 400 17px/1.2 var(--texte); color: var(--encre); }
-.hud-droite { display: flex; gap: 6px; align-items: flex-start; }
-.hud-or { white-space: nowrap; font: 600 20px var(--texte); color: var(--nuit); height: 44px; display: flex; align-items: center; gap: 4px; margin-top: 6px; pointer-events: none; }
-.grain { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(closest-side, #fff6d6, #ffd06a 45%, rgba(255, 200, 90, 0.35) 75%, rgba(255, 190, 80, 0)); }
-/* La Halte (pause) : une petite lanterne et son mot. */
-.hud-menu { width: 54px; min-height: 60px; padding: 4px 0 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: none; border: 0; cursor: pointer; color: var(--nuit); }
-.halte-lanterne { width: 26px; height: 34px; background: var(--des-halte) center / 100% 100% no-repeat; pointer-events: none; }
-.halte-mot { font: italic 400 13px var(--texte); pointer-events: none; }
-.hud-menu:active .halte-lanterne { transform: translateY(1px); }
-.banniere { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); font: 400 clamp(32px, 9vw, 48px) var(--titre); color: var(--nuit); text-shadow: 0 1px 0 var(--lueur-claire), 0 -1px 0 var(--lueur-claire), 1px 0 0 var(--lueur-claire), -1px 0 0 var(--lueur-claire); opacity: 0; pointer-events: none; white-space: nowrap; }
-.banniere.anim { animation: banniere 2.6s ease forwards; }
+.hud-haut { position: absolute; top: calc(12px + var(--sa-haut)); left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; }
+.hud-gauche { display: flex; flex-direction: column; gap: 10px; max-width: min(66vw, 420px); pointer-events: none; }
+/* Lieu et bourse : plaques nuit, lettrage or. */
+.hud-lieu, .hud-or, .bandeau, .bourse, .titre-pied { background: var(--nuit); color: var(--or); box-shadow: var(--contour); }
+.hud-lieu { font: 700 15px var(--titre); padding: 4px 10px 5px; align-self: flex-start; letter-spacing: 0.02em; }
+/* Objectif : une fenêtre, le fanal en marque (plus de bulle crème). */
+.hud-objectif { font: 500 14px/1.3 var(--texte); padding: 7px 10px 7px 38px; position: relative; margin: 2px; min-height: 40px; }
+.hud-objectif::before { content: ''; position: absolute; left: 8px; top: 7px; width: 22px; height: 26px; background: var(--spr-fanal) center / 100% 100% no-repeat; image-rendering: pixelated; }
+.hud-objectif:empty { display: none; }
+.hud-droite { display: flex; gap: 10px; align-items: flex-start; }
+.hud-or { white-space: nowrap; font: 700 15px var(--texte); padding: 0 10px 2px; height: 44px; display: grid; place-items: center; }
+.hud-menu { width: 44px; height: 44px; padding: 0 0 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; cursor: pointer; }
+.hud-menu span { display: block; width: 20px; height: 4px; background: var(--nuit); }
+.banniere { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); font: 700 clamp(26px, 7vw, 44px) var(--titre); color: var(--or); text-shadow: 3px 3px 0 var(--nuit-profonde), -2px 0 0 var(--nuit-profonde), 0 -2px 0 var(--nuit-profonde), 2px 0 0 var(--nuit-profonde), 0 2px 0 var(--nuit-profonde); opacity: 0; pointer-events: none; white-space: nowrap; }
+.banniere.anim { animation: banniere 2.6s steps(13) forwards; }
 @keyframes banniere { 0% { opacity: 0; transform: translate(-50%, 8px); } 15%, 70% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
-.toasts { position: absolute; top: calc(196px + var(--sa-haut)); right: 12px; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; pointer-events: none; }
-.toast { font: 600 15px var(--texte); padding: 7px 14px; animation: toast 0.3s ease; max-width: 78vw; border-radius: 18px; }
-.toast-quete { color: var(--braise-texte); }
-.toast.sortie { opacity: 0; transform: translateX(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.toasts { position: absolute; top: calc(136px + var(--sa-haut)); right: 14px; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; pointer-events: none; }
+.toast { font: 600 14px var(--texte); padding: 7px 10px; animation: toast 0.3s steps(4); max-width: 78vw; }
+.toast-quete { color: var(--or); box-shadow: var(--cadre-or); }
+.toast.sortie { opacity: 0; transform: translateX(16px); transition: opacity 0.5s steps(5), transform 0.5s steps(5); }
 @keyframes toast { from { opacity: 0; transform: translateX(24px); } }
 
-/* Commandes tactiles : la croix est un anneau de lumière au sol, le bouton A la lanterne d'Aël. */
+/* Commandes tactiles : une croix de manette et sa touche A. */
 .tactile { position: absolute; left: 0; right: 0; bottom: calc(14px + var(--sa-bas)); height: 170px; pointer-events: none; }
-.croix { position: absolute; left: 14px; bottom: 0; width: 160px; height: 160px; border-radius: 50%; touch-action: none; pointer-events: auto; }
-.croix::before, .croix::after { content: ''; position: absolute; pointer-events: none; border-radius: 50%; }
-.croix::before { inset: 0; background: radial-gradient(closest-side, rgba(40, 30, 60, 0.26), rgba(40, 30, 60, 0.16) 55%, rgba(255, 226, 150, 0.88) 71%, rgba(255, 236, 180, 0.32) 84%, rgba(255, 236, 180, 0)); }
-.croix::after { left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; background: radial-gradient(closest-side, #fff8e0, #ffd98a 42%, rgba(255, 200, 100, 0)); }
-.croix i { position: absolute; width: 20px; height: 14px; background: var(--des-fleche) center / 100% 100% no-repeat; pointer-events: none; }
-.croix .c-haut { left: 70px; top: 14px; }
-.croix .c-bas { left: 70px; bottom: 14px; transform: rotate(180deg); }
-.croix .c-gauche { top: 73px; left: 11px; transform: rotate(-90deg); }
-.croix .c-droite { top: 73px; right: 11px; transform: rotate(90deg); }
-.croix[data-dir='haut'] .c-haut, .croix[data-dir='bas'] .c-bas, .croix[data-dir='gauche'] .c-gauche, .croix[data-dir='droite'] .c-droite { background-image: var(--des-fleche-vive); }
-.btn-a { position: absolute; right: 14px; bottom: 16px; width: 110px; height: 120px; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--encre); pointer-events: auto; touch-action: none; cursor: pointer; }
-.btn-a > * { position: absolute; pointer-events: none; }
-.a-halo { inset: 0; border-radius: 50%; opacity: 0.8; background: radial-gradient(closest-side, rgba(255, 246, 214, 1), rgba(255, 228, 156, 0.95) 45%, rgba(255, 216, 134, 0.75) 68%, rgba(255, 200, 110, 0)); }
-.a-lanterne { left: 50%; top: 10px; width: 44px; height: 64px; margin-left: -22px; background: var(--des-lanterne) center / 100% 100% no-repeat; }
-.btn-a b { left: 0; right: 0; bottom: 16px; text-align: center; font: 400 18px var(--titre); text-shadow: 0 1px 0 var(--lueur-claire), 0 -1px 0 var(--lueur-claire), 1px 0 0 var(--lueur-claire), -1px 0 0 var(--lueur-claire); }
-/* Action possible : la lanterne brille pleinement (aucune animation, un simple changement d'opacité). */
-.btn-a.actif .a-halo { opacity: 1; }
-.btn-a.presse .a-lanterne { transform: translateY(3px); }
+.croix { position: absolute; left: 18px; bottom: 0; width: 156px; height: 156px; touch-action: none; pointer-events: auto; }
+.croix::before { content: ''; position: absolute; inset: 0; background: var(--spr-croix) center / 100% 100% no-repeat; image-rendering: pixelated; opacity: 0.88; pointer-events: none; }
+.croix i { position: absolute; width: 24px; height: 12px; background: var(--spr-fleche) center / 100% 100% no-repeat; image-rendering: pixelated; pointer-events: none; }
+.croix .c-haut { left: 66px; top: 18px; }
+.croix .c-bas { left: 66px; bottom: 18px; transform: rotate(180deg); }
+.croix .c-gauche { top: 72px; left: 12px; transform: rotate(-90deg); }
+.croix .c-droite { top: 72px; right: 12px; transform: rotate(90deg); }
+.croix[data-dir='haut'] .c-haut, .croix[data-dir='bas'] .c-bas, .croix[data-dir='gauche'] .c-gauche, .croix[data-dir='droite'] .c-droite { background-image: var(--spr-fleche-or); }
+.btn-a { position: absolute; right: 26px; bottom: 30px; width: 84px; height: 84px; padding: 0 0 6px; font: 700 34px var(--titre); pointer-events: auto; touch-action: none; }
+/* Action possible : la touche passe à l'or et un liseré clignote (opacité seule). */
+.btn-a.actif::after { content: ''; position: absolute; inset: -8px; border: 2px solid var(--or); pointer-events: none; animation: touche-appel 1.2s steps(1) infinite; }
+@keyframes touche-appel { 0% { opacity: 1; } 50% { opacity: 0; } }
+.btn-a.presse { transform: translateY(3px); }
 
 /* Récit d'ouverture en bandeau (src/ui/bandeau.ts) : on joue pendant qu'il défile ; il ne prend aucun toucher. */
-.bandeau-recit { position: absolute; left: 50%; bottom: calc(194px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(560px, calc(100% - 28px)); pointer-events: none; text-align: left; padding: 10px 16px 12px; }
-.bandeau-titre { display: block; font: 400 16px var(--titre); color: var(--braise-texte); }
-.bandeau-texte { margin: 3px 0 0; font: 400 17px/1.3 var(--texte); color: var(--nuit); }
-.bandeau-texte.entre { animation: bandeau 0.5s ease; }
+.bandeau-recit { position: absolute; left: 50%; bottom: calc(194px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(560px, calc(100% - 28px)); pointer-events: none; text-align: left; padding: 10px 12px; }
+.bandeau-titre { display: block; font: 700 13px var(--titre); letter-spacing: 0.08em; text-transform: uppercase; color: var(--or); }
+.bandeau-texte { margin: 4px 0 0; font: 500 15px/1.35 var(--texte); color: var(--ecume); }
+.bandeau-texte.entre { animation: bandeau 0.5s steps(5); }
 @keyframes bandeau { from { opacity: 0; transform: translateY(-6px); } }
 
 /* ---------- Premier geste guidé (main fantôme) ---------- */
-/* Le reste du HUD s'efface à moitié (opacité seule, aucun filtre au-dessus du canvas). */
-.hud.guide-actif .hud-droite, .hud.guide-actif .hud-lieu, .hud.guide-actif .tactile > :not(.guide-cible) { opacity: 0.4; }
-.croix.guide-cible::before { background: radial-gradient(closest-side, rgba(40, 30, 60, 0.3), rgba(40, 30, 60, 0.2) 55%, rgba(255, 220, 130, 1) 71%, rgba(255, 230, 160, 0.5) 84%, rgba(255, 236, 180, 0)); }
-.croix[data-guide='haut'] .c-haut, .croix[data-guide='bas'] .c-bas, .croix[data-guide='gauche'] .c-gauche, .croix[data-guide='droite'] .c-droite { background-image: var(--des-fleche-vive); }
-.btn-a.guide-cible .a-halo { opacity: 1; }
-.btn-a.guide-cible { box-shadow: 0 0 0 3px rgba(255, 217, 138, 0.9); }
+/* Le reste du HUD s'assombrit (filter, jamais opacity : les animations d'entrée l'écraseraient). */
+.hud.guide-actif .hud-droite, .hud.guide-actif .hud-lieu, .hud.guide-actif .tactile > :not(.guide-cible) { filter: brightness(0.5) saturate(0.7); }
+.croix.guide-cible::before { background-image: var(--spr-croix-or); opacity: 1; }
+.croix[data-guide='haut'] .c-haut, .croix[data-guide='bas'] .c-bas, .croix[data-guide='gauche'] .c-gauche, .croix[data-guide='droite'] .c-droite { background-image: var(--spr-fleche-or); }
+.btn-a.guide-cible { background: var(--or); box-shadow: inset 0 2px 0 0 var(--ecume), inset 0 -4px 0 0 var(--or-ombre), var(--contour), 0 0 0 6px rgba(246, 211, 107, 0.4); }
 .hud .main-guide, .hud .main-guide * { pointer-events: none; }
 .main-guide { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; z-index: 2; transform: rotate(var(--r, 0deg)) translateY(var(--d, 0px)); }
-/* La main est posée, immobile : rien ne s'anime au-dessus du canvas pendant la partie. */
-.main-dessin { display: block; width: 100%; height: 100%; background: var(--des-main) center / 100% 100% no-repeat; }
+.main-dessin { display: block; width: 100%; height: 100%; background: var(--spr-main) center / 100% 100% no-repeat; image-rendering: pixelated; animation: tape 1.1s steps(2) infinite; }
 /* Sur la croix : la main part du centre et pointe la branche à toucher. */
 .main-guide[data-dir='haut'] { --r: 0deg; --d: -20px; }
 .main-guide[data-dir='droite'] { --r: 90deg; --d: -20px; }
 .main-guide[data-dir='bas'] { --r: 180deg; --d: -20px; }
 .main-guide[data-dir='gauche'] { --r: -90deg; --d: -20px; }
 .main-guide[data-cible='a'] { --d: 26px; }
+@keyframes tape { 50% { transform: translateY(-8px); } }
 
 @media (max-height: 520px) {
-  .hud::before { height: calc(110px + var(--sa-haut)); }
-  .hud-objectif { top: 34px; width: min(440px, calc(52vw + 86px)); padding: 30px 50px 34px 104px; }
-  .hud-objectif-texte { font-size: 16px; }
   .tactile { height: 134px; }
-  .croix { width: 132px; height: 132px; }
-  .croix .c-haut, .croix .c-bas { left: 56px; }
-  .croix .c-haut { top: 11px; }
-  .croix .c-bas { bottom: 11px; }
-  .croix .c-gauche, .croix .c-droite { top: 59px; }
-  .croix .c-gauche { left: 8px; }
-  .croix .c-droite { right: 8px; }
-  .btn-a { width: 92px; height: 100px; bottom: 6px; }
-  .a-lanterne { top: 10px; width: 36px; height: 52px; margin-left: -18px; }
-  .btn-a b { bottom: 6px; font-size: 16px; }
+  .croix { width: 130px; height: 130px; }
+  .croix i { width: 20px; height: 10px; }
+  .croix .c-haut, .croix .c-bas { left: 55px; }
+  .croix .c-haut { top: 15px; }
+  .croix .c-bas { bottom: 15px; }
+  .croix .c-gauche, .croix .c-droite { top: 60px; }
+  .croix .c-gauche { left: 10px; }
+  .croix .c-droite { right: 10px; }
+  .btn-a { width: 68px; height: 68px; font-size: 28px; }
   /* Téléphone couché : le bandeau descend entre la croix et le bouton A, sous l'objectif. */
   .bandeau-recit { bottom: calc(14px + env(safe-area-inset-bottom)); width: min(520px, calc(100% - 340px)); min-width: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-dessin, .btn-a.actif::after { animation: none; }
 }

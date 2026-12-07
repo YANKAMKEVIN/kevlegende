@@ -1,60 +1,61 @@
-/* ---------- Combat : la même brume, la lueur sur l'ordre visé ---------- */
+/* ---------- Combat ---------- */
 .combat { position: absolute; inset: 0; pointer-events: none; }
 .combat > * { pointer-events: auto; }
 .combat-haut { position: absolute; top: calc(10px + var(--sa-haut)); left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 10px; pointer-events: none; }
 .combat-haut > * { pointer-events: auto; }
-/* Frise des tours : un ruban de brume, des jetons. */
-.frise { display: flex; gap: 6px; background: rgba(248, 242, 244, 0.94); border-radius: 22px; padding: 6px 10px; align-items: center; overflow: hidden; min-height: 44px; }
-.frise::before { content: 'Tours'; font: italic 400 14px var(--texte); color: var(--nuit-douce); margin-right: 2px; }
-.jeton { width: 28px; height: 28px; display: grid; place-items: center; font: 600 13px var(--texte); color: var(--ecume); flex: 0 0 auto; }
-/* Camp porté par la forme autant que par la couleur : héros ronds, ennemis en carré bordé. */
-.jeton.heros { background: var(--camp-heros); border-radius: 50%; }
-.jeton.ennemis { background: var(--camp-ennemis); border-radius: 0; border: 2px solid var(--ecume); outline: 1px solid var(--camp-ennemis); }
-.jeton.actuel { transform: translateY(-2px); box-shadow: 0 0 0 3px var(--lueur); }
-.combat-opts { display: flex; gap: 8px; align-items: flex-start; padding: 2px; }
-.bandeau { position: absolute; top: calc(66px + var(--sa-haut)); left: 50%; transform: translateX(-50%); font: 400 19px var(--titre); color: var(--nuit); background: rgba(248, 242, 244, 0.95); border-radius: 22px; padding: 5px 18px 7px; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-.combat-bas { position: absolute; left: 0; right: 0; bottom: calc(12px + var(--sa-bas)); display: flex; flex-direction: column; gap: 18px; padding: 0 12px; pointer-events: none; }
+/* Frise des tours : une plaque nuit, des jetons en pixels. */
+.frise { display: flex; gap: 6px; background: var(--nuit); box-shadow: var(--contour); padding: 6px 8px; align-items: center; overflow: hidden; min-height: 44px; }
+.frise::before { content: 'Tours'; font: 700 12px var(--titre); color: var(--or); margin-right: 2px; }
+.jeton { width: 26px; height: 26px; display: grid; place-items: center; font: 700 12px var(--titre); color: var(--ecume); flex: 0 0 auto; }
+/* Camp porté par la forme autant que par la couleur : héros à coins crantés, ennemis en carré plein bordé. */
+.jeton.heros { background: var(--camp-heros); box-shadow: 0 -2px 0 0 var(--camp-heros), 0 2px 0 0 var(--camp-heros), -2px 0 0 0 var(--camp-heros), 2px 0 0 0 var(--camp-heros); margin: 2px; }
+.jeton.ennemis { background: var(--camp-ennemis); border-radius: 0; border: 2px solid var(--ecume); width: 30px; height: 30px; }
+.jeton.actuel { transform: translateY(-2px); }
+.jeton.heros.actuel { box-shadow: 0 -2px 0 0 var(--camp-heros), 0 2px 0 0 var(--camp-heros), -2px 0 0 0 var(--camp-heros), 2px 0 0 0 var(--camp-heros), 0 6px 0 -2px var(--or); }
+.jeton.ennemis.actuel { border-color: var(--or); }
+.combat-opts { display: flex; gap: 10px; align-items: flex-start; padding: 2px; }
+.bandeau { position: absolute; top: calc(66px + var(--sa-haut)); left: 50%; transform: translateX(-50%); font: 700 16px var(--titre); padding: 5px 14px 7px; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.combat-bas { position: absolute; left: 0; right: 0; bottom: calc(12px + var(--sa-bas)); display: flex; flex-direction: column; gap: 14px; padding: 0 12px; pointer-events: none; }
 .combat-bas > * { pointer-events: auto; }
-/* Commandes : la feuille d'ordres, deux colonnes de lignes. */
-.commandes { align-self: center; width: min(560px, 100%); max-height: 42dvh; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 8px; padding: 6px 8px 8px; animation: monte 0.15s ease; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--nuit-douce) transparent; }
-.commandes::before { display: none; }
+/* Commandes : la fenêtre d'ordres, deux colonnes de lignes. */
+.commandes { align-self: center; width: min(560px, 100%); max-height: 42dvh; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 8px; padding: 6px 8px 8px; animation: monte 0.15s steps(3); touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--bleu-fanal) var(--nuit-profonde); }
 .commandes .ligne-objet, .commandes > .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.cmd { font-size: 18px; }
+.cmd { font-size: 17px; }
 .cartes-combat { display: flex; gap: 12px; justify-content: center; }
-.carte-c { flex: 1; max-width: 220px; padding: 6px 10px 8px; display: flex; flex-direction: column; gap: 4px; border-radius: 16px; transition: transform 0.15s ease; }
-.carte-c.actuel { transform: translateY(-6px); background: radial-gradient(80% 70% at 50% 0%, rgba(255, 217, 138, 0.7), rgba(255, 217, 138, 0)), var(--voile-brume); }
+.carte-c { flex: 1; max-width: 220px; padding: 6px 8px 8px; display: flex; flex-direction: column; gap: 4px; transition: transform 0.15s steps(3); }
+.carte-c.actuel { transform: translateY(-6px); box-shadow: var(--cadre-or); }
 .carte-c.ko { opacity: 0.6; }
-.cc-nom { font: 400 17px var(--titre); color: var(--nuit); }
-.cc-nom small { font: 400 13px var(--texte); color: var(--nuit-douce); }
+.cc-nom { font: 700 15px var(--titre); color: var(--or); }
+.cc-nom small { font: 500 12px var(--texte); color: var(--ecume-douce); }
 /* Quatre héros : cartes plus compactes pour tenir sur un téléphone. */
-.cartes-combat:has(.carte-c:nth-child(4)) { gap: 8px; }
+.cartes-combat:has(.carte-c:nth-child(4)) { gap: 10px; }
 .carte-c:first-child:nth-last-child(n + 4),
-.carte-c:first-child:nth-last-child(n + 4) ~ .carte-c { padding: 5px 6px 7px; min-width: 0; }
+.carte-c:first-child:nth-last-child(n + 4) ~ .carte-c { padding: 5px 5px 7px; min-width: 0; }
 .carte-c:first-child:nth-last-child(n + 4) .cc-nom,
-.carte-c:first-child:nth-last-child(n + 4) ~ .carte-c .cc-nom { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carte-c:first-child:nth-last-child(n + 4) ~ .carte-c .cc-nom { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .carte-c:first-child:nth-last-child(n + 4) .cc-ligne,
 .carte-c:first-child:nth-last-child(n + 4) ~ .carte-c .cc-ligne { grid-template-columns: 16px 1fr 26px; gap: 3px; }
-.cc-ligne { display: grid; grid-template-columns: 20px 1fr 34px; gap: 6px; align-items: center; font: 600 12px var(--texte); color: var(--nuit-douce); }
-.cc-ligne b { text-align: right; font-size: 15px; color: var(--nuit); }
+.cc-ligne { display: grid; grid-template-columns: 20px 1fr 34px; gap: 6px; align-items: center; font: 700 12px var(--texte); color: var(--ecume-douce); }
+.cc-ligne b { text-align: right; font-size: 14px; color: var(--ecume); }
 .cc-statuts { display: flex; gap: 4px; flex-wrap: wrap; }
-.cc-statuts i { font: 600 12px var(--texte); font-style: normal; background: var(--nuage); color: var(--encre); padding: 0 6px 1px; border-radius: 8px; }
+.cc-statuts i { font: 600 12px var(--texte); font-style: normal; background: var(--peche); color: var(--nuit); padding: 0 5px 1px; }
 
-/* Fin de combat : la feuille de résultat, ses lignes arrivent en file, une toutes les 300 ms. */
-.resultat { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20, 31, 59, 0.45); animation: apparait2 0.3s ease; }
+/* Fin de combat : la fenêtre de résultat, ses lignes arrivent en file, une toutes les 300 ms. */
+.resultat { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(14, 18, 38, 0.55); animation: apparait2 0.3s steps(4); }
 @keyframes apparait2 { from { opacity: 0; } }
-.res-carte { padding: 14px 14px 10px; min-width: min(380px, 90vw); max-width: calc(100vw - 28px); text-align: left; display: flex; flex-direction: column; gap: 8px; }
-.res-carte h2 { margin: 0 4px 2px; font: 400 clamp(28px, 8vw, 34px) / 1.1 var(--titre); color: var(--nuit); }
-.res-carte.defaite h2 { color: var(--alerte); }
-.res-carte p { margin: 0 4px; font-size: 17px; line-height: 1.3; }
-.res-carte .niveau { color: var(--braise-texte); font: 400 19px var(--titre); }
-.res-carte .nouvelle { color: var(--braise-texte); }
-.res-carte .gains { color: var(--braise-texte); font-weight: 600; }
+.res-carte { padding: 14px 12px 10px; min-width: min(380px, 90vw); max-width: calc(100vw - 28px); text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.res-carte h2 { margin: 0 4px 2px; font: 700 clamp(24px, 7vw, 30px) / 1.1 var(--titre); color: var(--or); text-shadow: 3px 3px 0 var(--nuit-profonde); }
+.res-carte.defaite h2 { color: var(--peche); }
+.res-carte p { margin: 0 4px; font-weight: 600; line-height: 1.3; }
+.res-carte .niveau { color: var(--or); font: 700 17px var(--titre); }
+.res-carte .nouvelle { color: var(--peche); }
+.res-carte .gains { color: var(--or); }
 .res-carte .btn { margin-top: 4px; }
 .res-carte .btn + .btn { margin-top: 0; }
-.res-carte .file { animation: file-entre 0.35s ease both; animation-delay: calc(var(--i, 0) * 0.3s); }
+.res-carte .file { animation: file-entre 0.35s steps(4) both; animation-delay: calc(var(--i, 0) * 0.3s); }
 @keyframes file-entre { from { opacity: 0; transform: translateY(8px); } }
-.res-carte .exploit { color: var(--nuit-douce); font-style: italic; }
-.res-carte .prochaine { color: var(--nuit); font: 600 16px var(--texte); background: linear-gradient(90deg, rgba(30, 47, 85, 0.2), rgba(30, 47, 85, 0)) left top / 100% 1px no-repeat; padding-top: 10px; margin-top: 2px; }
+.res-carte .exploit { color: var(--ecume-douce); font-weight: 600; }
+.res-carte .prochaine { color: var(--ecume); font: 600 15px var(--texte); background: var(--pointille) left top / 8px 2px repeat-x; padding-top: 10px; margin-top: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .res-carte .file { animation-duration: 0.01s; animation-delay: 0s; }
