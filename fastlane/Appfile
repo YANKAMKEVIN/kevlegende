@@ -1,0 +1,6 @@
+# Identité de l'appli sur Google Play. La clé du compte de service n'est jamais versionnée :
+# elle arrive par la variable PLAY_SERVICE_ACCOUNT_JSON (secret GitHub du même nom).
+require "json"
+
+json_key_data(ENV["PLAY_SERVICE_ACCOUNT_JSON"]) if ENV["PLAY_SERVICE_ACCOUNT_JSON"].to_s.strip != ""
+package_name(ENV["PLAY_PACKAGE"] || JSON.parse(File.read(File.expand_path("../capacitor.config.json", __dir__)))["appId"])

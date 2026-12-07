@@ -63,7 +63,8 @@ L'interface s'écrit dans la peinture : Aël et son fanal occupent l'écran titr
 | `src/native/` | bouton retour et mise en arrière-plan dans l'appli |
 | `mobile/` | icônes, contrôle du jeu construit (rien chargé depuis Internet), clé de signature |
 | `e2e/android.mjs` | parcours complet sur un vrai Android (émulateur de la CI ou téléphone en USB) |
-| `.github/workflows/android.yml` | construit l'APK, le joue sur émulateur, le publie à chaque fusion dans `main` |
+| `.github/workflows/android.yml` | construit l'APK, le joue sur émulateur, le publie à chaque fusion dans `main` ; envoie l'AAB en piste interne Google Play |
+| `fastlane/`, `mobile/play-*` | fiche du Play Store versionnée et publication Google Play ([docs/google-play.md](docs/google-play.md)) |
 
 Signature : avec les secrets `ANDROID_KEYSTORE_BASE64` et `ANDROID_KEYSTORE_PASSWORD` (créés par `bash mobile/creer-cle.sh`, la même clé pour tous les jeux), chaque nouvel APK s'installe par-dessus le précédent ; sans eux, l'APK est signé avec une clé de debug jetable.
 
