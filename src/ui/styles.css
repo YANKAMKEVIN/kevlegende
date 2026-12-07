@@ -1,5 +1,7 @@
-/* Kevlegende : interface « 16 bits assumé ». Fenêtres bleu nuit à cadre en pixels, lettrage bitmap
-   (Pixelify Sans, embarquée), curseur en fanal. Chaque partie de l'interface a sa feuille. */
+/* Kevlegende : « La lumière du fanal ». La peinture d'abord ; l'interface s'écrit dans la brume
+   rose et lavande et dans la lueur chaude de la lampe d'Aël (Berkshire Swash + Crimson Pro,
+   embarquées). Chaque partie de l'interface a sa feuille. */
+@import './styles/polices.css';
 @import './styles/base.css';
 @import './styles/matiere.css';
 @import './styles/hud.css';
@@ -8,51 +10,38 @@
 @import './styles/combat.css';
 @import './styles/titre.css';
 
-@font-face {
-  font-family: 'Pixelify Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 700;
-  src: url('./polices/pixelify-sans-latin.woff2') format('woff2');
-}
-
 :root {
-  /* Planche : pêche, bleu, or, nuit. */
-  --peche: #f4b48a;
-  --bleu-fanal: #5b7fb5;
-  --or: #f6d36b;
-  --nuit: #1d2440;
-  /* Ombres et lumières tirées de ces quatre teintes. */
-  --nuit-profonde: #0e1226;
-  --nuit-claire: #2a3563;
-  --nuit-reflet: #3a4a7e;
-  --peche-claire: #ffd9bb;
-  --peche-ombre: #c4835a;
-  --or-ombre: #b98a2f;
-  /* Textes sur la nuit (contraste ≥ 4,5:1, vérifié par tests/unit/palette.test.ts). */
-  --ecume: #fff1dc;
-  --ecume-douce: #c3cdea;
-  --alerte: #ff9d8a;
+  /* Planche D : brume, nuit, lueur, nuage. */
+  --brume: #efe6ee;
+  --nuit: #1e2f55;
+  --lueur: #ffd98a;
+  --nuage: #f6be96;
+  /* Nuances tirées de ces quatre teintes. */
+  --brume-claire: #f8f2f4;
+  --lavande: #e4dbea;
+  --nuit-douce: #3d4a6e;
+  --nuit-profonde: #141f3b;
+  --lueur-claire: #fff3d2;
+  --braise: #b4590e;
+  /* Textes (contraste ≥ 4,5:1, vérifié par tests/unit/palette.test.ts). */
+  --encre: #2b1a0a;
+  --braise-texte: #7f3b0a;
+  --alerte: #a3271b;
+  --ecume: #fff8ec;
   /* Jauges et camps du combat. */
-  --vert: #6fbf73;
-  --bleu: #5fb3e8;
+  --vert: #4f9d58;
+  --bleu: #4a8fd0;
   --camp-heros: #3d5f99;
   --camp-ennemis: #8a3a4a;
-  --titre: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
-  --texte: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
-  /* Cadre en pixels : filet pêche puis contour nuit, coins crantés (ombres nettes, jamais floues). */
-  --cadre: 0 -2px 0 0 var(--peche), 0 2px 0 0 var(--peche), -2px 0 0 0 var(--peche), 2px 0 0 0 var(--peche), 0 0 0 2px var(--nuit-profonde),
-    0 -4px 0 0 var(--nuit-profonde), 0 4px 0 0 var(--nuit-profonde), -4px 0 0 0 var(--nuit-profonde), 4px 0 0 0 var(--nuit-profonde);
-  --cadre-or: 0 -2px 0 0 var(--or), 0 2px 0 0 var(--or), -2px 0 0 0 var(--or), 2px 0 0 0 var(--or), 0 0 0 2px var(--nuit-profonde),
-    0 -4px 0 0 var(--nuit-profonde), 0 4px 0 0 var(--nuit-profonde), -4px 0 0 0 var(--nuit-profonde), 4px 0 0 0 var(--nuit-profonde);
-  /* Contour simple à coins crantés (plaques et touches). */
-  --contour: 0 -2px 0 0 var(--nuit-profonde), 0 2px 0 0 var(--nuit-profonde), -2px 0 0 0 var(--nuit-profonde), 2px 0 0 0 var(--nuit-profonde);
-  /* Fond de fenêtre : nuit, avec trois bandes plus claires en tête (aplats nets, pas de fondu). */
-  --fenetre: linear-gradient(var(--nuit-claire) 0 4px, #232c52 4px 10px, transparent 10px) var(--nuit);
-  /* Trame de fond : damier de deux pixels. */
-  --trame: repeating-conic-gradient(var(--nuit) 0 25%, #212949 0 50%) 0 0 / 4px 4px;
-  /* Pointillé en pixels sous les lignes de menu. */
-  --pointille: linear-gradient(90deg, rgba(91, 127, 181, 0.55) 50%, transparent 0) left bottom / 8px 2px repeat-x;
+  --titre: 'Berkshire Swash', Georgia, serif;
+  --texte: 'Crimson Pro', Georgia, serif;
+  /* La brume : un voile clair, rose en haut, lavande en bas, la lueur posée sur un coin. */
+  --voile-brume: radial-gradient(70% 60% at 12% 0%, rgba(255, 228, 170, 0.45), rgba(255, 228, 170, 0)),
+    linear-gradient(180deg, rgba(251, 244, 246, 0.97), rgba(236, 228, 240, 0.97));
+  /* La lueur : la tache chaude que la lampe pose sous l'option visée. */
+  --tache-lueur: radial-gradient(farthest-side at 0% 50%, rgba(255, 217, 138, 0.85), rgba(255, 224, 160, 0.45) 60%, rgba(255, 230, 170, 0));
+  /* Filet de brume sous les lignes de menu. */
+  --filet: linear-gradient(90deg, rgba(30, 47, 85, 0.2), rgba(30, 47, 85, 0)) left bottom / 100% 1px no-repeat;
   --sa-haut: env(safe-area-inset-top, 0px);
   --sa-bas: env(safe-area-inset-bottom, 0px);
 }

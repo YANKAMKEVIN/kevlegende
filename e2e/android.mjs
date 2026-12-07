@@ -1,9 +1,9 @@
 /**
  * Parcours complet de l'appli Android de KEVLEGENDE sur un vrai Android (émulateur de la CI ou
  * téléphone branché en USB) : installation, démarrage, visuels et polices embarqués, pont natif,
- * « Appareiller » et dialogues au doigt, marche à la croix tactile, bouton retour (menu, sortie
+ * « Suivre la lueur » et dialogues au doigt, marche à la croix tactile, bouton retour (menu, sortie
  * du menu), arrière-plan (sauvegarde automatique), paysage, cadence d'images, retour au titre
- * (« Reprendre le cap » proposé) puis sortie de l'appli.
+ * (la lueur reprend la partie sauvegardée) puis sortie de l'appli.
  *
  * Lancer : npm run mobile:test -- [chemin/vers/app.apk]
  * (APK de debug par défaut : il autorise l'inspection de la WebView par adb)
@@ -35,27 +35,29 @@ let error = null;
 try {
   const t0 = Date.now();
   const page = await launch(APK);
-  await until(page, 'le jeu démarre', () => window.__kevlegende?.etat().ecran === 'titre' && [...document.querySelectorAll('.titre-actions button')].some((b) => b.textContent === 'Appareiller'), 30000);
+  await until(page, 'le jeu démarre', () => window.__kevlegende?.etat().ecran === 'titre' && document.querySelector('[data-testid=principal]')?.textContent === 'Suivre la lueur', 30000);
   check(true, `appli ouverte et écran titre affiché en ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   const artOk = await page
     .waitForFunction(() => performance.getEntriesByType('resource').some((e) => /\/art\/titre\.webp$/.test(e.name)), null, { timeout: 30000 })
     .then(() => true, () => false);
   check(artOk, 'affiche peinte du titre embarquée et chargée');
-  // Charge la police depuis les fichiers de l'appli (elle n'est téléchargée qu'à son premier usage).
-  await page.evaluate(() => document.fonts.load("20px 'Pixelify Sans'").then(() => document.fonts.ready)).catch(() => {});
-  check(await page.evaluate(() => document.fonts.check("20px 'Pixelify Sans'") && [...document.fonts].some((f) => f.family.includes('Pixelify Sans') && f.status === 'loaded')), 'police bitmap embarquée chargée (hors ligne)');
-  check(await page.evaluate(() => getComputedStyle(document.querySelector('.titre-actions .focus'), '::before').backgroundImage.startsWith('url("data:image/svg+xml')), 'curseur en fanal posé sur la première ligne du menu');
+  // Polices réellement chargées par l'écran titre, depuis les fichiers de l'appli : Berkshire Swash
+  // (titre, « Suivre la lueur ») et Crimson Pro (sous-titre, acte) ; aucune autre.
+  await page.evaluate(() => document.fonts.ready).catch(() => {});
+  const polices = await page.evaluate(() => [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')))].sort().join(', '));
+  check(polices === 'Berkshire Swash, Crimson Pro', `polices embarquées chargées hors ligne (${polices || 'aucune'})`);
+  check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=principal].focus'), '::after').opacity === '1'), 'halo de la lampe visé : traits de lumière allumés sous « Suivre la lueur »');
   check(await page.evaluate(() => window.Capacitor?.isNativePlatform() && document.documentElement.classList.contains('natif')), 'pont natif Capacitor actif');
   check((await sh('logcat -d -s Capacitor/Console:*')).includes(`KEVLEGENDE natif prêt v${VERSION}`), `plugin App branché (journal : « natif prêt v${VERSION} »)`);
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'portrait : aucun débordement horizontal');
   await shot('1-titre');
 
-  // « Appareiller » au doigt (nouvelle partie), intro et dialogues jusqu'à l'exploration
-  await tapOn(page, 'text=Appareiller');
-  await until(page, 'la partie commence au toucher de « Appareiller »', () => window.__kevlegende.etat().ecran === 'jeu', 20000);
+  // « Suivre la lueur » au doigt (nouvelle partie), intro et dialogues jusqu'à l'exploration
+  await tapOn(page, '[data-testid=principal]');
+  await until(page, 'la partie commence au toucher de « Suivre la lueur »', () => window.__kevlegende.etat().ecran === 'jeu', 20000);
   await shot('2-intro');
   if (!(await jusquExploration(page))) throw new Error('l’exploration ne commence pas après l’intro');
-  check(await page.evaluate(() => !!document.querySelector('.croix')?.offsetParent && !!document.querySelector('.hud-menu')?.offsetParent), 'croix tactile et bouton menu affichés');
+  check(await page.evaluate(() => !!document.querySelector('.croix')?.offsetParent && !!document.querySelector('.hud-menu')?.offsetParent), 'anneau de lumière (croix) et lanterne « Halte » affichés');
 
   // Marche à la croix tactile (doigt maintenu)
   const avant = await etat(page);
@@ -101,13 +103,13 @@ try {
   await shot('5-paysage');
   await rotate(page, 0);
 
-  // Retour au titre depuis le menu, « Reprendre le cap » proposé, puis sortie par le bouton retour
+  // Retour au titre depuis le menu, la lueur reprend la partie, puis sortie par le bouton retour
   if (!(await menuOuvert(page))) await tapOn(page, '.hud-menu');
   await until(page, 'menu ouvert', () => !!document.querySelector('.menu:not(.cache)'), 8000);
   await tapOn(page, '[data-o=options]');
   await tapOn(page, 'text=Retour au titre');
   await until(page, 'retour au titre depuis le menu', () => window.__kevlegende.etat().ecran === 'titre', 15000);
-  check(await page.evaluate(() => [...document.querySelectorAll('.titre-actions button')].some((b) => b.textContent === 'Reprendre le cap')), 'au titre : « Reprendre le cap » reprend la partie sauvegardée');
+  check(await page.evaluate(() => { const b = document.querySelector('[data-testid=principal]'); return b?.textContent === 'Suivre la lueur' && b.dataset.mode === 'reprendre' && document.querySelector('.titre-sous')?.textContent.startsWith('Reprendre'); }), 'au titre : « Suivre la lueur » reprend la partie sauvegardée');
   await sleep(800);
   await back();
   await sleep(2500);

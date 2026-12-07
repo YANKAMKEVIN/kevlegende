@@ -3,7 +3,7 @@ import './ui/styles.css';
 import { App } from './app/app';
 import { exposerCrochet } from './app/crochet';
 import { initNatif } from './native/natif';
-import { installerHabillage } from './ui/pixel/habillage';
+import { installerHabillage } from './ui/lueur/habillage';
 
 const racine = document.getElementById('app');
 if (!racine) throw new Error('#app introuvable');

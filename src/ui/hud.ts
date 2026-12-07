@@ -1,13 +1,19 @@
-// Interface d'exploration : lieu, objectif, or, bouton menu, croix et boutons tactiles, notifications.
+// Interface d'exploration « La lumière du fanal » : le lieu s'écrit dans la brume du haut, la
+// consigne dans une tache de lumière, la croix est un anneau de lumière, le bouton A la lanterne
+// d'Aël, la pause une petite lanterne « Halte ». Tout est statique au-dessus du canvas.
 import type { EtapeGuide } from '../core/guide';
 import type { Controles } from '../input/controles';
 import { h } from './dom';
 import { mainFantome } from './main-fantome';
 
+const ROMAINS = ['I', 'II', 'III', 'IV', 'V'];
+
 export class Hud {
   readonly el: HTMLElement;
   private lieu: HTMLElement;
+  private acte: HTMLElement;
   private objectif: HTMLElement;
+  private objectifTexte: HTMLElement;
   private or: HTMLElement;
   private toasts: HTMLElement;
   private banniere: HTMLElement;
@@ -20,22 +26,24 @@ export class Hud {
   private guideDir = '';
 
   constructor(ctl: Controles, ouvrirMenu: () => void) {
-    this.lieu = h('div', { class: 'hud-lieu' });
-    this.objectif = h('div', { class: 'hud-objectif' });
-    this.or = h('div', { class: 'hud-or' });
+    this.lieu = h('b', { class: 'hud-lieu-nom' });
+    this.acte = h('i', { class: 'hud-acte' });
+    this.objectifTexte = h('p', { class: 'hud-objectif-texte' });
+    this.objectif = h('div', { class: 'hud-objectif vide-obj' }, h('small', {}, 'La lueur te mène'), this.objectifTexte);
+    this.or = h('span', { class: 'hud-or-nombre' });
     this.toasts = h('div', { class: 'toasts', 'aria-live': 'polite' });
     this.banniere = h('div', { class: 'banniere cache' });
-    const menu = h('button', { class: 'hud-menu', type: 'button', 'aria-label': 'Menu', onclick: () => ouvrirMenu() }, h('span'), h('span'), h('span'));
+    const menu = h('button', { class: 'hud-menu', type: 'button', 'aria-label': 'Halte (menu)', onclick: () => ouvrirMenu() }, h('span', { class: 'halte-lanterne' }), h('span', { class: 'halte-mot' }, 'Halte'));
     const croix = (this.croix = h('div', { class: 'croix', 'aria-label': 'Croix directionnelle' }, h('i', { class: 'c-haut' }), h('i', { class: 'c-bas' }), h('i', { class: 'c-gauche' }), h('i', { class: 'c-droite' })));
-    this.boutonA = h('button', { class: 'btn-a', type: 'button', 'aria-label': 'Action' }, 'A');
+    this.boutonA = h('button', { class: 'btn-a', type: 'button', 'aria-label': 'Agir (A)' }, h('span', { class: 'a-halo' }), h('span', { class: 'a-lanterne' }), h('b', {}, 'agir'));
     this.main = mainFantome();
     this.tactile = h('div', { class: 'tactile' }, croix, this.boutonA);
     ctl.brancherCroix(croix);
     ctl.brancherBouton(this.boutonA, 'a');
-    this.el = h('div', { class: 'hud' }, h('div', { class: 'hud-haut' }, h('div', { class: 'hud-gauche' }, this.lieu, this.objectif), h('div', { class: 'hud-droite' }, this.or, menu)), this.banniere, this.toasts, this.tactile);
+    this.el = h('div', { class: 'hud' }, h('div', { class: 'hud-haut' }, h('div', { class: 'hud-gauche' }, h('div', { class: 'hud-lieu' }, this.lieu, this.acte), this.objectif), h('div', { class: 'hud-droite' }, h('div', { class: 'hud-or' }, h('span', { class: 'grain', 'aria-hidden': 'true' }), this.or), menu)), this.banniere, this.toasts, this.tactile);
   }
 
-  maj(lieu: string, objectif: string, or: number, actionPossible: boolean): void {
+  maj(lieu: string, objectif: string, or: number, actionPossible: boolean, acte = 1): void {
     if (lieu !== this.dernierLieu) {
       this.dernierLieu = lieu;
       this.lieu.textContent = lieu;
@@ -45,9 +53,17 @@ export class Hud {
       void this.banniere.offsetWidth;
       this.banniere.classList.add('anim');
     }
-    if (this.objectif.textContent !== objectif) this.objectif.textContent = objectif;
-    const o = `${or} ◈`;
-    if (this.or.textContent !== o) this.or.textContent = o;
+    const a = `Acte ${ROMAINS[acte - 1] ?? acte}`;
+    if (this.acte.textContent !== a) this.acte.textContent = a;
+    if (this.objectifTexte.textContent !== objectif) {
+      this.objectifTexte.textContent = objectif;
+      this.objectif.classList.toggle('vide-obj', objectif === '');
+    }
+    const o = String(or);
+    if (this.or.textContent !== o) {
+      this.or.textContent = o;
+      this.or.parentElement?.setAttribute('aria-label', `${or} pièces`);
+    }
     this.boutonA.classList.toggle('actif', actionPossible);
   }
 

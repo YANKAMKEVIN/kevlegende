@@ -6,8 +6,9 @@ import { etat, finirDialogues, nouvellePartie, surveillerErreurs } from './outil
 test('nouvelle partie : intro, dialogues, puis exploration avec le HUD', async ({ page }) => {
   const erreurs = await surveillerErreurs(page);
   await nouvellePartie(page);
-  await expect(page.locator('.hud-lieu')).toHaveText("Maison d'Odile");
-  await expect(page.locator('.hud-objectif')).not.toBeEmpty();
+  await expect(page.locator('.hud-lieu-nom')).toHaveText("Maison d'Odile");
+  await expect(page.locator('.hud-acte')).toHaveText('Acte I');
+  await expect(page.locator('.hud-objectif-texte')).not.toBeEmpty();
   await expect(page.locator('.croix')).toBeVisible();
   expect(erreurs).toEqual([]);
 });
@@ -46,7 +47,7 @@ test('menu, sauvegarde dans un carnet, rechargement et reprise', async ({ page }
   await expect(page.locator('.ligne-objet', { hasText: 'Carnet 1' })).toContainText('Acte 1');
   const avant = await etat(page);
   await page.reload();
-  await page.getByRole('button', { name: 'Reprendre le cap' }).click();
+  await page.getByRole('button', { name: 'Suivre la lueur' }).click();
   await expect.poll(async () => (await etat(page)).carte).toBe(avant.carte);
   const apres = await etat(page);
   expect([apres.x, apres.y]).toEqual([avant.x, avant.y]);

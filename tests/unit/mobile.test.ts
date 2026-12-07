@@ -67,10 +67,12 @@ describe('appli Android', () => {
     const feuilles = ['src/ui/styles.css', ...readdirSync(join(ROOT, 'src/ui/styles')).map((f) => `src/ui/styles/${f}`)].map(read).join('\n');
     expect(feuilles).not.toMatch(/@import\s+(url\(\s*)?['"]?(https?:)?\/\//);
     expect(feuilles).not.toMatch(/url\(\s*['"]?(https?:)?\/\//);
-    // La police bitmap est dans le dépôt, avec sa licence (OFL), et rien ne vient d'un paquet de polices.
-    expect(feuilles).toMatch(/src:\s*url\('\.\/polices\/pixelify-sans-latin\.woff2'\)/);
-    expect(existsSync(join(ROOT, 'src/ui/polices/pixelify-sans-latin.woff2'))).toBe(true);
-    expect(read('src/ui/polices/OFL.txt')).toMatch(/SIL Open Font License, Version 1\.1/);
+    // Berkshire Swash et Crimson Pro sont dans le dépôt, avec leurs licences (OFL), et rien ne vient d'un paquet de polices.
+    const fichiers = [...feuilles.matchAll(/src:\s*url\('\.\.\/polices\/([a-z0-9-]+\.woff2)'\)/g)].map((m) => m[1]!);
+    expect(fichiers).toEqual(expect.arrayContaining(['berkshire-swash-latin-400-normal.woff2', 'crimson-pro-latin-400-normal.woff2', 'crimson-pro-latin-400-italic.woff2', 'crimson-pro-latin-600-normal.woff2']));
+    for (const f of fichiers) expect(existsSync(join(ROOT, 'src/ui/polices', f)), f).toBe(true);
+    for (const l of ['OFL-berkshire-swash.txt', 'OFL-crimson-pro.txt']) expect(read(`src/ui/polices/${l}`)).toMatch(/SIL Open Font License, Version 1\.1/);
+    expect(feuilles).not.toMatch(/Pixelify/);
     expect(read('package.json')).not.toMatch(/@fontsource/);
   });
 

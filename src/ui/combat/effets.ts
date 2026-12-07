@@ -136,27 +136,25 @@ export class EffetsCombat {
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(x * w, cy);
-    // Bannière en aplats nets (or, filet écume, ombre pêche), sans inclinaison : les pixels restent droits.
-    const haut2 = Math.round(haut / 2);
-    ctx.fillStyle = rgba('#0e1226', 0.7);
-    ctx.fillRect(-w, -haut2 + 8, w * 3, haut);
-    ctx.fillStyle = '#0e1226';
-    ctx.fillRect(-w, -haut2 - 4, w * 3, haut + 8);
-    ctx.fillStyle = '#f6d36b';
-    ctx.fillRect(-w, -haut2, w * 3, haut);
-    ctx.fillStyle = '#fff1dc';
-    ctx.fillRect(-w, -haut2, w * 3, 4);
-    ctx.fillStyle = '#f4b48a';
-    ctx.fillRect(-w, haut2 - 8, w * 3, 8);
+    // Bannière de lueur : une bande chaude aux bords fondus (aplats superposés, aucun dégradé alloué à l'image).
+    const haut2 = haut / 2;
+    for (let k = 0; k < 4; k++) {
+      ctx.fillStyle = rgba('#ffd98a', 0.22);
+      ctx.fillRect(-w, -haut2 - 12 + k * 3, w * 3, haut + 24 - k * 6);
+    }
+    ctx.fillStyle = rgba('#fff3d2', 0.92);
+    ctx.fillRect(-w, -haut2 + 4, w * 3, haut - 8);
+    ctx.fillStyle = rgba('#ffd98a', 0.9);
+    ctx.fillRect(-w, -haut2 + 4, w * 3, 2);
+    ctx.fillRect(-w, haut2 - 6, w * 3, 2);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `700 ${Math.round(haut * 0.5)}px 'Pixelify Sans', monospace`;
-    ctx.fillStyle = '#b98a2f';
-    ctx.fillText('BRÈCHE !', w / 2 + 3, -haut * 0.1 + 3);
-    ctx.fillStyle = '#1d2440';
+    ctx.font = `400 ${Math.round(haut * 0.5)}px 'Berkshire Swash', Georgia, serif`;
+    ctx.fillStyle = '#2b1606';
     ctx.fillText('BRÈCHE !', w / 2, -haut * 0.1);
-    ctx.font = `600 ${Math.max(13, Math.round(haut * 0.2))}px 'Pixelify Sans', monospace`;
-    ctx.fillText(`${this.nomBreche} est sans défense`, w / 2, haut * 0.26);
+    ctx.font = `italic 400 ${Math.max(14, Math.round(haut * 0.22))}px 'Crimson Pro', Georgia, serif`;
+    ctx.fillStyle = '#1e2f55';
+    ctx.fillText(`${this.nomBreche} est sans défense`, w / 2, haut * 0.27);
     ctx.restore();
   }
 }
