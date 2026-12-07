@@ -2,7 +2,7 @@
 
 RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'abord). Aël, apprenti voilier de Clairval, part rallumer les Fanaux qui retiennent la Mer de Brume, avec Mira la cartographe et Brann le forgeron.
 
-**Jouer :** https://yankamkevin.github.io/kevlegende/ · version 0.3.0
+**Jouer :** https://yankamkevin.github.io/kevlegende/ · version 0.6.0
 
 ## Contenu actuel
 
@@ -14,7 +14,7 @@ RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'ab
 
 ## Prise en main (grille top 10 mobile)
 
-- **Accueil à un seul gros bouton** sous le pouce (centré à 75 % de la hauteur, 320 × 64 px) : « Nouvelle partie », ou « Continuer » quand une partie existe. Nouvelle partie et Charger passent alors en boutons discrets.
+- **Accueil à un seul gros bouton** sous le pouce (le halo de la lampe, vers 75 % de la hauteur, 300 × 76 px) : « Suivre la lueur » lance la partie, ou reprend la dernière quand elle existe. Nouvelle partie et Charger passent alors en choix discrets.
 - **On joue dès le premier toucher** : le titre de l'Acte I et son récit défilent en bandeau pendant qu'on marche, et se relisent dans le carnet (Quêtes).
 - **Premier geste guidé** : une main fantôme désigne la branche de la croix qui mène à Odile, puis le bouton A ; le reste du HUD s'assombrit. Odile raconte la suite, et la main ne revient jamais (drapeau `intro_vue` de la sauvegarde). Les anciennes parties ne voient rien changer.
 - **Fin de combat** : huit titres de victoire qui varient, une phrase qui nomme l'exploit (créatures, coups, Brèches), les gains, puis la prochaine récompense en dernier ; les lignes arrivent toutes les 300 ms (sans délai en mouvement réduit). La défaite dit qui tient encore debout et se relance en un toucher.
@@ -30,6 +30,10 @@ RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'ab
 - En mouvement réduit, il n'y a pas d'arrêt sur coup, et la bannière reste en place au lieu de traverser l'écran. La logique est dans `src/ui/combat/impact.ts`, avec ses tests.
 
 ![Avant / après](docs/captures/coups-avant-apres.webp)
+
+## La lumière du fanal (0.6.0)
+
+L'interface s'écrit dans la peinture : Aël et son fanal occupent l'écran titre, la lampe vers 75 % de la hauteur. On touche son halo pour **« Suivre la lueur »** (nouvelle partie, ou reprise de la dernière, indiquée sous la flamme) ; « Nouvelle partie » et « Charger » s'écrivent dans la brume. En jeu, la consigne est écrite dans une tache de lumière, la croix est un anneau de lumière, le bouton A la lanterne (« agir ») et la pause une petite lanterne « Halte ». Menus et dialogues sont des feuilles de brume ; une petite flamme marque l'option visée. Polices Berkshire Swash et Crimson Pro (OFL, dans `src/ui/polices/`), dessins dans `src/ui/lueur/`. Au repos, seul l'écran titre bouge (le halo respire, la brume dérive), et rien en mouvement réduit.
 
 ## Commandes
 
@@ -50,7 +54,7 @@ RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'ab
 
 - Plein écran (barres système masquées, un glissement depuis le bord les fait revenir), écran toujours allumé, portrait comme paysage.
 - Bouton retour du téléphone : ouvre le carnet de route en exploration, puis revient en arrière et le referme ; en combat, revient aux commandes ; ferme la boutique ; ne saute jamais un dialogue ; sortie depuis l'écran titre. Passer à une autre appli sauvegarde la partie.
-- Tout est embarqué (illustrations, police bitmap Pixelify Sans, sons) : l'appli marche hors ligne.
+- Tout est embarqué (illustrations, polices Berkshire Swash et Crimson Pro, sons) : l'appli marche hors ligne.
 - Icône et écran de démarrage tirés de l'affiche du titre (`npm run mobile:icones`).
 
 | Fichier | Rôle |
