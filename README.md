@@ -45,6 +45,8 @@ L'exploration est peinte à la main, dans la même direction que les illustratio
 
 Tant qu'une image n'est pas chargée, l'ancien dessin du code prend le relais, puis la carte se refait d'elle-même. Fabrication : `outils/monde/` (catalogue des 172 prompts, production Codex, traitement : détourage, raccord, alignement des poses), images du jeu dans `public/monde/`.
 
+![Avant / après : le monde peint](docs/captures/monde-avant-apres.webp)
+
 ## Commandes
 
 - **Mobile** : croix directionnelle à gauche, bouton **A** pour parler, ouvrir et valider, bouton ☰ pour le menu.
