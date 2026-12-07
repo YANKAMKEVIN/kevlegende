@@ -88,6 +88,8 @@ async function lueurPeinte(page: Page, sel: string, pseudo = '') {
 
 /** Les cibles visibles (boutons, croix) mesurent au moins `min` px de côté. */
 async function cibles(page: Page, sel: string, min: number) {
+  // Mesure au repos : pendant l'apparition d'une feuille (translation), les boîtes tombent sur des fractions de pixel.
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.then(() => undefined, () => undefined))).then(() => undefined));
   const petites = await page.locator(sel).evaluateAll((els, m) => els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => ({ t: (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 20), r: e.getBoundingClientRect() })).filter(({ r }) => r.width < m || r.height < m).map(({ t, r }) => `${t} ${Math.round(r.width)}×${Math.round(r.height)}`), min);
   expect(petites, `cibles de moins de ${min} px : ${sel}`).toEqual([]);
 }
