@@ -12,7 +12,7 @@
 /* La consigne : écrite dans une tache de lumière, sans cadre (la lampe éclaire le chemin). */
 .hud-objectif { position: absolute; left: -86px; top: 36px; width: min(470px, calc(100vw + 86px)); padding: 52px 72px 56px 112px; pointer-events: none;
   background: radial-gradient(38% 55% at 84% 38%, rgba(255, 232, 176, 0.4), rgba(255, 232, 176, 0)),
-    radial-gradient(closest-side at 48% 50%, rgba(255, 241, 204, 0.97), rgba(255, 237, 194, 0.94) 50%, rgba(255, 231, 178, 0.66) 72%, rgba(255, 226, 166, 0.24) 89%, rgba(255, 224, 160, 0)); }
+    radial-gradient(closest-side at 48% 50%, rgba(255, 241, 204, 0.97) 20%, rgba(255, 231, 178, 0.66) 72%, rgba(255, 226, 166, 0.24) 89%, rgba(255, 224, 160, 0)); }
 .hud-objectif.vide-obj { display: none; }
 .hud-objectif small { display: block; font: 400 15px var(--titre); color: var(--braise-texte); }
 .hud-objectif-texte { margin: 1px 0 0; font: 400 17px/1.2 var(--texte); color: var(--encre); }
@@ -37,7 +37,7 @@
 .tactile { position: absolute; left: 0; right: 0; bottom: calc(14px + var(--sa-bas)); height: 170px; pointer-events: none; }
 .croix { position: absolute; left: 14px; bottom: 0; width: 160px; height: 160px; border-radius: 50%; touch-action: none; pointer-events: auto; }
 .croix::before, .croix::after { content: ''; position: absolute; pointer-events: none; border-radius: 50%; }
-.croix::before { inset: 0; background: radial-gradient(closest-side, rgba(40, 30, 60, 0.26), rgba(40, 30, 60, 0.16) 55%, rgba(255, 226, 150, 0.88) 71%, rgba(255, 236, 180, 0.32) 84%, rgba(255, 236, 180, 0)); }
+.croix::before { inset: 0; background: radial-gradient(closest-side, rgba(40, 30, 60, 0.18) 50%, rgba(255, 226, 150, 0.88) 71%, rgba(255, 236, 180, 0.32) 84%, rgba(255, 236, 180, 0)); }
 .croix::after { left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; background: radial-gradient(closest-side, #fff8e0, #ffd98a 42%, rgba(255, 200, 100, 0)); }
 .croix i { position: absolute; width: 20px; height: 14px; background: var(--des-fleche) center / 100% 100% no-repeat; pointer-events: none; }
 .croix .c-haut { left: 70px; top: 14px; }
@@ -64,7 +64,7 @@
 /* ---------- Premier geste guidé (main fantôme) ---------- */
 /* Le reste du HUD s'efface à moitié (opacité seule, aucun filtre au-dessus du canvas). */
 .hud.guide-actif .hud-droite, .hud.guide-actif .hud-lieu, .hud.guide-actif .tactile > :not(.guide-cible) { opacity: 0.4; }
-.croix.guide-cible::before { background: radial-gradient(closest-side, rgba(40, 30, 60, 0.3), rgba(40, 30, 60, 0.2) 55%, rgba(255, 220, 130, 1) 71%, rgba(255, 230, 160, 0.5) 84%, rgba(255, 236, 180, 0)); }
+.croix.guide-cible::before { background: radial-gradient(closest-side, rgba(40, 30, 60, 0.22) 50%, rgba(255, 220, 130, 1) 71%, rgba(255, 230, 160, 0.5) 84%, rgba(255, 236, 180, 0)); }
 .croix[data-guide='haut'] .c-haut, .croix[data-guide='bas'] .c-bas, .croix[data-guide='gauche'] .c-gauche, .croix[data-guide='droite'] .c-droite { background-image: var(--des-fleche-vive); }
 .btn-a.guide-cible .a-halo { opacity: 1; }
 .btn-a.guide-cible { box-shadow: 0 0 0 3px rgba(255, 217, 138, 0.9); }
