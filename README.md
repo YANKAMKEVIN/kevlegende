@@ -35,6 +35,16 @@ RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'ab
 
 L'interface s'écrit dans la peinture : Aël et son fanal occupent l'écran titre, la lampe vers 75 % de la hauteur. On touche son halo pour **« Suivre la lueur »** (nouvelle partie, ou reprise de la dernière, indiquée sous la flamme) ; « Nouvelle partie » et « Charger » s'écrivent dans la brume. En jeu, la consigne est écrite dans une tache de lumière, la croix est un anneau de lumière, le bouton A la lanterne (« agir ») et la pause une petite lanterne « Halte ». Menus et dialogues sont des feuilles de brume ; une petite flamme marque l'option visée. Polices Berkshire Swash et Crimson Pro (OFL, dans `src/ui/polices/`), dessins dans `src/ui/lueur/`. Au repos, seul l'écran titre bouge (le halo respire, la brume dérive), et rien en mouvement réduit.
 
+## Le monde peint
+
+L'exploration est peinte à la main, dans la même direction que les illustrations de combat, au niveau de Kanto : 
+- **Sols** : 34 textures peintes et raccordables (herbe, pavés, sable, neige, glace, marbre…), posées sans grille. Entre deux sols naturels, la lisière est organique et la motte d'herbe garde une ombre douce ; les sols bâtis (quais, planches, dalles) gardent un bord net.
+- **Décors** : arbres par région, rochers, cristaux, coraux, cactus, maisons, fanaux, puits, statues… (plus de 80 éléments), avec leur version allumée ou ouverte quand l'histoire les change.
+- **Personnages** : Aël, Mira, Brann et Nour marchent sur des planches 4 × 4 ; les 52 habitants et animaux se tournent vers le joueur dans 4 directions.
+- **Îles** : la roche peinte de chaque région pend sous le bord des îles.
+
+Tant qu'une image n'est pas chargée, l'ancien dessin du code prend le relais, puis la carte se refait d'elle-même. Fabrication : `outils/monde/` (catalogue des 172 prompts, production Codex, traitement : détourage, raccord, alignement des poses), images du jeu dans `public/monde/`.
+
 ## Commandes
 
 - **Mobile** : croix directionnelle à gauche, bouton **A** pour parler, ouvrir et valider, bouton ☰ pour le menu.
@@ -97,4 +107,4 @@ Architecture :
 
 Aucun module ne dépasse 400 lignes. La CI bloque sur les types, les données, les tests, le bot et les parcours e2e avant de publier sur GitHub Pages.
 
-Les illustrations (titre, portraits, décors de combat, créatures) sont peintes pour le jeu ; le reste est dessiné par le code.
+Les illustrations (titre, portraits, décors de combat, créatures) et tout le monde d'exploration (sols, décors, personnages) sont peints pour le jeu ; l'interface et les effets sont dessinés par le code.

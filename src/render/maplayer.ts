@@ -3,7 +3,7 @@ import type { CarteCompilee } from '../core/world/map';
 import type { Ambiance } from '../core/world/mapdef';
 import { PAL } from './palette';
 import { TILES, type TileId } from '../core/world/tiles';
-import { charge, existe } from './peint/chargeur';
+import { charge, existe, monde } from './peint/chargeur';
 import { decoPeint, decosNecessaires, ombreSol, poser } from './peint/monde';
 import { peindreSols, solsCouverts, texturesCarte, type GrilleSols } from './peint/sols';
 import { peindreDecorBas, peindreTransitions, peindreTuile, solSous } from './tiles';
@@ -54,10 +54,15 @@ export function construireCouche(c: CarteCompilee, L: number): CoucheCarte {
   const cristaux: CoucheCarte['cristaux'] = [];
 
   // 1. Falaises sous l'île (dessinées d'abord : le sol les recouvre en haut).
+  const roc = ext ? monde(FALAISES[fond] ?? 'falaise_herbe') : null;
   if (ext) {
     for (let y = 0; y < H; y++)
       for (let x = 0; x < W; x++) {
         if (g(x, y) === 'o' || g(x, y + 1) !== 'o') continue;
+        if (roc) {
+          falaisePeinte(ctx, roc, x, y, L);
+          continue;
+        }
         falaise(ctx, x, y, L, hash(x, y, 21), g(x - 1, y + 1) !== 'o' || g(x - 1, y) === 'o', g(x + 1, y) === 'o');
       }
   }
@@ -75,7 +80,7 @@ export function construireCouche(c: CarteCompilee, L: number): CoucheCarte {
     }
   if (!peint) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) peindreTransitions(ctx, g(x, y), x, y, L, (dx, dy) => g(x + dx, y + dy));
   // 3. Bords de l'île : liseré clair en haut, ombre sur les flancs.
-  if (ext) {
+  if (ext && !peint) {
     for (let y = 0; y < H; y++)
       for (let x = 0; x < W; x++) {
         if (g(x, y) === 'o') continue;
@@ -116,8 +121,22 @@ export function construireCouche(c: CarteCompilee, L: number): CoucheCarte {
       }
     }
   const chars = new Set(c.grille.flatMap((l) => [...l]));
-  const attente = [...texturesCarte(sols), ...decosNecessaires(chars)].filter((id) => existe(id) && !charge(id));
+  const attente = [...texturesCarte(sols), ...decosNecessaires(chars), ...(ext ? [FALAISES[fond] ?? 'falaise_herbe'] : [])].filter((id) => existe(id) && !charge(id));
   return { id: c.def.id, canvas: cv, L, eau, arbres, cristaux, attente };
+}
+
+/** Roche peinte sous le bord de l'île selon le sol de la carte. */
+const FALAISES: Readonly<Record<string, string>> = { '.': 'falaise_herbe', s: 'falaise_sable', y: 'falaise_sable', n: 'falaise_neige', a: 'falaise_neige', j: 'falaise_pale', '+': 'falaise_pale' };
+
+/** Une case de falaise : tranche de la bande raccordable, haute de 1,8 case, alignée sur la carte. */
+function falaisePeinte(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, L: number): void {
+  const haut = L * 1.8;
+  const k = img.naturalHeight / haut;
+  const larg = (img.naturalWidth / k) | 0;
+  const sx = ((x * L) % larg) * k;
+  const sw = Math.min(L * k, img.naturalWidth - sx);
+  ctx.drawImage(img, sx, 0, sw, img.naturalHeight, x * L, (y + 1) * L - L * 0.15, sw / k, haut);
+  if (sw < L * k) ctx.drawImage(img, 0, 0, L * k - sw, img.naturalHeight, x * L + sw / k, (y + 1) * L - L * 0.15, L - sw / k, haut);
 }
 
 function falaise(ctx: CanvasRenderingContext2D, x: number, y: number, L: number, h: number, bordG: boolean, bordD: boolean): void {

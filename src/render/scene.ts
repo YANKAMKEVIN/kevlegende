@@ -57,7 +57,7 @@ export class Scene {
     this.dpr = Math.min(dpr, 2);
     this.canvas.width = Math.round(w * this.dpr);
     this.canvas.height = Math.round(h * this.dpr);
-    this.T = Math.round(Math.max(36, Math.min(64, Math.min(w, h) / 9)));
+    this.T = Math.round(Math.max(34, Math.min(64, Math.min(w, h) / 10)));
     this.couche = null;
   }
 

@@ -54,3 +54,11 @@ export const charge = (id: string) => !!images.get(id);
 
 /** Vrai si l'élément existe dans le jeu (même s'il n'est pas encore chargé). */
 export const existe = (id: string) => MONDE.has(id);
+
+/** Précharge tout le monde peint en tâche de fond : sols et falaises d'abord, puis décors et personnages. */
+export async function prechargerMonde(): Promise<void> {
+  const rang = (id: string) => (id.startsWith('sol_') || id.startsWith('falaise_') ? 0 : id.startsWith('perso_') ? 1 : 2);
+  const file = [...MONDE].sort((a, b) => rang(a) - rang(b));
+  const lot = 4;
+  for (let i = 0; i < file.length; i += lot) await Promise.all(file.slice(i, i + lot).map(chargerMonde));
+}

@@ -23,6 +23,8 @@ HEROS = {'perso_ael', 'perso_mira', 'perso_brann', 'perso_nour'}
 BATIS = {'prop_maison', 'prop_maison_bleue', 'prop_maison_ocre', 'prop_chalet', 'prop_moulin', 'prop_fanal',
          'prop_fanal_actif', 'prop_navire', 'prop_porte_grotte', 'prop_portail_pale', 'prop_grand_arbre'}
 CASE_W, CASE_H = 128, 192
+# Animaux : plus petits qu'un humain dans la même case.
+ECHELLE = {'perso_chat': 0.42, 'perso_poule': 0.4, 'perso_loup': 0.62, 'perso_serpent': 0.75}
 
 
 def alpha_magenta(rgb: np.ndarray) -> np.ndarray:
@@ -52,8 +54,9 @@ def alpha_fond_uni(rgb: np.ndarray) -> np.ndarray:
 
 def detourer(im: Image.Image) -> Image.Image:
     rgb = np.asarray(im.convert('RGB')).astype(np.float32)
-    coin = rgb[:6, :6].reshape(-1, 3).mean(axis=0)
-    a = alpha_magenta(rgb) if coin[0] > 180 and coin[2] > 180 and coin[1] < 90 else alpha_fond_uni(rgb)
+    coins = [rgb[:6, :6], rgb[:6, -6:], rgb[-6:, :6], rgb[-6:, -6:]]
+    magenta = any(c[..., 0].mean() > 180 and c[..., 2].mean() > 180 and c[..., 1].mean() < 90 for c in coins)
+    a = alpha_magenta(rgb) if magenta else alpha_fond_uni(rgb)
     # Débordement magenta sur les lisières : on retire la teinte rose des pixels à demi transparents.
     bord = (a < 0.999)[..., None]
     g = rgb[..., 1:2]
@@ -102,7 +105,7 @@ def raccorder_h(im: Image.Image, frac: float = 0.12) -> Image.Image:
     return Image.fromarray((a * t + dec * (1 - t)).clip(0, 255).astype(np.uint8), 'RGBA')
 
 
-def poses(im: Image.Image, lignes: int, colonnes: int) -> Image.Image:
+def poses(im: Image.Image, lignes: int, colonnes: int, echelle: float = 1.0) -> Image.Image:
     """Découpe une planche en cases égales, aligne chaque pose sur une grille régulière (pieds en bas, centrés)."""
     d = detourer(im)
     W, H = d.size
@@ -114,7 +117,7 @@ def poses(im: Image.Image, lignes: int, colonnes: int) -> Image.Image:
             cases.append(c.crop(bb) if bb else c)
     haut = max(c.height for c in cases)
     larg = max(c.width for c in cases)
-    k = min((CASE_H - 6) / haut, (CASE_W - 4) / larg)
+    k = min((CASE_H - 6) * echelle / haut, (CASE_W - 4) / larg)
     out = Image.new('RGBA', (CASE_W * colonnes, CASE_H * lignes), (0, 0, 0, 0))
     for n, c in enumerate(cases):
         c = c.resize((max(1, round(c.width * k)), max(1, round(c.height * k))), Image.LANCZOS)
@@ -131,7 +134,7 @@ def traiter(id_: str) -> Image.Image:
         d = detourer(im)
         return raccorder_h(reduire(d, 768))
     if id_.startswith('perso_'):
-        return poses(im, 4, 4) if id_ in HEROS else poses(im, 1, 4)
+        return poses(im, 4, 4) if id_ in HEROS else poses(im, 1, 4, ECHELLE.get(id_, 1.0))
     return reduire(recadrer(detourer(im)), 768 if id_ in BATIS else 512)
 
 

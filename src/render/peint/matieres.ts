@@ -37,7 +37,7 @@ export const MATIERES: Partial<Record<TileId, Matiere>> = {
   coque: M('sol_coque', 5, false, 3),
   dalle: M('sol_dalle', 5, false, 3),
   parvis: M('sol_parvis', 5, false, 3),
-  glace: M('sol_glace', 5, false, 4),
+  glace: M('sol_glace', 3.5, true, 4),
   dalle_pale: M('sol_dalle_pale', 5, false, 3),
   marbre: M('sol_marbre', 5, false, 3),
   tapis: M('sol_tapis', 5, false, 2),
