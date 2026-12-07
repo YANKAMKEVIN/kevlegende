@@ -2,7 +2,7 @@
 
 RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'abord). Aël, apprenti voilier de Clairval, part rallumer les Fanaux qui retiennent la Mer de Brume, avec Mira la cartographe et Brann le forgeron.
 
-**Jouer :** https://yankamkevin.github.io/kevlegende/ · version 0.6.0
+**Jouer :** https://yankamkevin.github.io/kevlegende/ · version 0.6.1
 
 ## Contenu actuel
 

@@ -3,6 +3,7 @@ import type { Jeu } from '../core/game';
 import { competencesConnues, xpPourNiveau } from '../core/progression';
 import { statsHeros } from '../core/state';
 import type { Dir, EquipSlot, HeroState } from '../core/types';
+import { URL_CONFIDENTIALITE } from '../app/liens';
 import { RECIT_OUVERTURE } from '../data/events/acte1_clairval';
 import { hero } from '../data/heroes';
 import { item } from '../data/items';
@@ -310,6 +311,8 @@ export class Menu {
         this.r.changerOptions({ vibrations: !o.vibrations });
         this.rendre();
       }, 'btn'),
+      // Dans l'appli Android, un lien hors de l'appli s'ouvre dans le navigateur du téléphone.
+      h('a', { class: 'btn lien-confidentialite', href: URL_CONFIDENTIALITE, target: '_blank', rel: 'noopener' }, 'Politique de confidentialité'),
       bouton('Retour au titre', () => this.r.retourTitre(), 'btn btn-danger'),
     );
   }

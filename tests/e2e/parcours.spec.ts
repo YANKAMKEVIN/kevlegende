@@ -42,6 +42,8 @@ test('menu, sauvegarde dans un carnet, rechargement et reprise', async ({ page }
   // Le récit d'ouverture, passé en bandeau, se relit dans le carnet.
   await expect(page.locator('.menu .prologue')).toContainText('le Fanal a vacillé');
   for (const o of ['Objets', 'Quêtes', 'Options']) await page.locator('.onglet', { hasText: o }).click();
+  // Google Play exige un lien vers la politique de confidentialité dans l'appli elle-même.
+  await expect(page.getByRole('link', { name: 'Politique de confidentialité' })).toHaveAttribute('href', 'https://yankamkevin.github.io/kevlegende/confidentialite.html');
   await page.locator('.onglet', { hasText: 'Sauver' }).click();
   await page.locator('.ligne-objet', { hasText: 'Carnet 1' }).click();
   await expect(page.locator('.ligne-objet', { hasText: 'Carnet 1' })).toContainText('Acte 1');
