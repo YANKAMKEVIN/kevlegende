@@ -12,14 +12,23 @@ opt_out_usage
 default_platform(:android)
 
 METADATA = File.expand_path("metadata/android", __dir__)
+RACINE = File.expand_path("..", __dir__)
+
+# Clé du compte de service (contenu JSON), jamais versionnée.
+def cle_play
+  cle = ENV["PLAY_SERVICE_ACCOUNT_JSON"].to_s
+  UI.user_error!("Variable PLAY_SERVICE_ACCOUNT_JSON vide (docs/google-play.md)") if cle.strip.empty?
+  cle
+end
 PISTES = %w[internal alpha beta production].freeze
 
 # L'API ne sait ni créer une appli ni recevoir son tout premier AAB : tant que l'appli
 # n'existe pas dans la Play Console, la CI le signale sans échouer.
 def appli_existe?
-  google_play_track_version_codes(track: "internal")
+  google_play_track_version_codes(track: "internal", json_key_data: cle_play)
   true
 rescue StandardError => e
+  raise if e.is_a?(FastlaneCore::Interface::FastlaneError) && e.message.include?("PLAY_SERVICE_ACCOUNT_JSON")
   # Seule l'appli absente compte ici ; une piste vide ou autre souci se verra à l'envoi.
   e.message !~ /package not found|applicationNotFound/i
 end
@@ -28,6 +37,7 @@ platform :android do
   desc "AAB signé -> piste interne (ignoré si le versionCode y est déjà)"
   lane :interne do |options|
     aab = options[:aab] || ENV["PLAY_AAB"]
+    aab = File.expand_path(aab, RACINE) if aab # les voies tournent depuis fastlane/ : chemins relatifs à la racine
     version_code = (options[:version_code] || ENV["PLAY_VERSION_CODE"]).to_i
     UI.user_error!("AAB introuvable : #{aab.inspect}") unless aab && File.exist?(aab)
     UI.user_error!("versionCode manquant") unless version_code.positive?
@@ -39,7 +49,7 @@ platform :android do
     end
 
     deja = PISTES.flat_map do |piste|
-      google_play_track_version_codes(track: piste)
+      google_play_track_version_codes(track: piste, json_key_data: cle_play)
     rescue StandardError
       [] # piste encore vide
     end
@@ -51,6 +61,7 @@ platform :android do
     envoyer = lambda do |statut|
       upload_to_play_store(
         track: "internal",
+        json_key_data: cle_play,
         aab: aab,
         release_status: statut,
         metadata_path: METADATA,
@@ -73,6 +84,7 @@ platform :android do
   desc "Fiche du Store seule (textes + images), sans nouvelle version"
   lane :fiche do
     upload_to_play_store(
+      json_key_data: cle_play,
       metadata_path: METADATA,
       skip_upload_aab: true,
       skip_upload_apk: true,
