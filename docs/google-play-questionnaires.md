@@ -1,0 +1,49 @@
+# Réponses aux questionnaires Google Play (Kevlegende)
+
+Play Console › Kevlegende › *Policy and programs › App content* (« Contenu de l'appli »).
+Réponses établies d'après le code : le jeu ne fait **aucune connexion réseau** (aucun `fetch`,
+aucune régie publicitaire, aucune mesure d'audience) et la sauvegarde reste sur le téléphone
+(`localStorage`, export par code texte à l'initiative du joueur). À revoir si cela change.
+
+## Privacy policy (Règles de confidentialité)
+URL : `https://yankamkevin.github.io/kevlegende/confidentialite.html`
+
+## App access (Accès à l'appli)
+**All functionality is available without special access** : pas de compte, pas de connexion.
+
+## Ads (Annonces)
+**No, my app does not contain ads.**
+
+## Content rating (Classification du contenu)
+- Adresse e-mail : l'adresse de contact publique.
+- Catégorie : **Game** (jeu).
+- Violence : **oui**, violence fantastique non réaliste (combats au tour par tour contre des
+  créatures imaginaires, aucun sang, aucune mutilation, aucune violence envers des humains réalistes).
+- Peur / horreur : non (ambiance de conte, quelques boss).
+- Sexualité, nudité : non. Langage grossier : non. Drogues, alcool, tabac : non.
+- Jeux d'argent (simulés ou réels) : non.
+- Interaction entre utilisateurs, partage de contenu, position : non.
+- Achats numériques : non.
+- Résultat attendu : PEGI 7 environ (violence fantastique légère).
+
+## Target audience (Public cible)
+Tranches : **13-15, 16-17 et 18 ans et plus**.
+« Votre appli peut-elle intéresser les enfants ? » : **non** (pas de personnage ni de
+publicité visant les enfants). Ouvrir aux moins de 13 ans engagerait le programme Familles
+(exigences supplémentaires) : à décider plus tard.
+
+## Data safety (Sécurité des données)
+- *Does your app collect or share any of the required user data types?* **No**.
+- Toutes les questions suivantes disparaissent avec ce « non ».
+- La suppression de données n'a pas lieu d'être : rien n'est collecté (désinstaller l'appli
+  efface la sauvegarde).
+
+## Government apps, Financial features, Health, News
+Non, non, non, non.
+
+## Fiche du Store (Main store listing)
+Textes et images versionnés dans `fastlane/metadata/android/fr-FR/`, envoyés par la CI
+(`Fiche Google Play`). Catégorie à choisir dans *Store settings* : **Jeux › Jeu de rôle**.
+Coordonnées : l'adresse e-mail de contact publique.
+Il manque **2 captures d'écran téléphone** au moins (format 9:16, 1080 × 1920 conseillé)
+avant le test fermé.
