@@ -7,6 +7,11 @@ aucune régie publicitaire, aucune mesure d'audience) et la sauvegarde reste sur
 
 ## Privacy policy (Règles de confidentialité)
 URL : `https://yankamkevin.github.io/kevlegende/confidentialite.html`
+(source : `public/confidentialite.html`, publiée par GitHub Pages à chaque fusion sur `main`).
+
+Adresse de contact publique (fiche Play, classification, page ci-dessus) :
+`kevin-creations-contact@googlegroups.com`, un groupe Google qui renvoie les messages
+vers la boîte de Kevin. Elle sert à tous les jeux Kevin Creations.
 
 ## App access (Accès à l'appli)
 **All functionality is available without special access** : pas de compte, pas de connexion.
@@ -15,7 +20,7 @@ URL : `https://yankamkevin.github.io/kevlegende/confidentialite.html`
 **No, my app does not contain ads.**
 
 ## Content rating (Classification du contenu)
-- Adresse e-mail : l'adresse de contact publique.
+- Adresse e-mail : `kevin-creations-contact@googlegroups.com`.
 - Catégorie : **Game** (jeu).
 - Violence : **oui**, violence fantastique non réaliste (combats au tour par tour contre des
   créatures imaginaires, aucun sang, aucune mutilation, aucune violence envers des humains réalistes).
