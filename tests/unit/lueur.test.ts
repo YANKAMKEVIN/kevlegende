@@ -1,4 +1,5 @@
 // Habillage « La lumière du fanal » : dessins vectoriels embarqués et vocabulaire du jeu.
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { installerHabillage } from '../../src/ui/lueur/habillage';
 import { DESSINS, uriDessin, type NomDessin } from '../../src/ui/lueur/dessins';
@@ -29,6 +30,24 @@ describe('dessins de la lueur', () => {
     installerHabillage({ style: { setProperty: (k: string, v: string) => poses.set(k, v) } } as unknown as HTMLElement);
     expect([...poses.keys()].sort()).toEqual(noms.map((n) => `--des-${n}`).sort());
     expect(poses.get('--des-lanterne')).toBe(uriDessin(DESSINS.lanterne));
+  });
+});
+
+describe('lueurs du HUD', () => {
+  // Peints au lancement de la partie, des dégradés CSS au-dessus du canvas faisaient planter
+  // l'émulateur Android de la CI : le HUD d'exploration n'en a aucun, ses lueurs sont des images.
+  const hud = readFileSync(new URL('../../src/ui/styles/hud.css', import.meta.url), 'utf8');
+  it("aucun dégradé CSS dans le HUD d'exploration", () => {
+    expect(hud).not.toMatch(/gradient\(/);
+  });
+  it('chaque lueur est une image WebP embarquée dans le dépôt', () => {
+    const images = [...hud.matchAll(/url\('\.\.\/lueur\/([a-z-]+\.webp)'\)/g)].map((m) => m[1]!);
+    expect(new Set(images).size).toBeGreaterThanOrEqual(7);
+    for (const f of images) {
+      expect(existsSync(new URL(`../../src/ui/lueur/${f}`, import.meta.url)), f).toBe(true);
+      const octets = readFileSync(new URL(`../../src/ui/lueur/${f}`, import.meta.url));
+      expect(octets.subarray(8, 12).toString('latin1'), f).toBe('WEBP');
+    }
   });
 });
 

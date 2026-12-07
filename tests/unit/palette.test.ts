@@ -79,7 +79,8 @@ describe('matière : rien de ce qui fait tomber l’émulateur Android', () => {
     expect(css).not.toMatch(/mix-blend-mode|backdrop-filter|clip-path|will-change|(?<![-\w])filter\s*:/);
   });
   it('des dégradés doux : jamais répétés, jamais d’arrêt franc', () => {
-    const tous = degrades(css);
+    // Ceux des feuilles et ceux que scripts/lueurs.mjs peint en images pour le HUD.
+    const tous = degrades(css + readFileSync(new URL('../../scripts/lueurs.mjs', import.meta.url), 'utf8'));
     expect(tous.length).toBeGreaterThan(25);
     for (const d of tous) {
       expect(d.texte, 'dégradé répété').not.toMatch(/^repeating-/);

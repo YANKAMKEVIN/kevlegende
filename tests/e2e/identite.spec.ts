@@ -66,6 +66,7 @@ async function interditsEnPartie(page: Page) {
         if (s.clipPath !== 'none') out.push(`clip-path : ${n}`);
         if (s.willChange !== 'auto') out.push(`will-change : ${n}`);
         if (/repeating-/.test(s.backgroundImage)) out.push(`dégradé répété : ${n}`);
+        if (e.closest('.hud') && /gradient\(/.test(s.backgroundImage)) out.push(`dégradé CSS dans le HUD : ${n}`);
         for (const ombre of [s.boxShadow, s.textShadow]) for (const m of ombre.matchAll(/(-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px/g)) if (Number(m[3]) > 0) out.push(`ombre floue de ${m[3]} px : ${n}`);
       }
     }
@@ -75,6 +76,14 @@ async function interditsEnPartie(page: Page) {
     }
     return [...new Set(out)];
   });
+}
+
+/** La lueur de `sel` est une image peinte d'avance (scripts/lueurs.mjs), chargée et décodée. */
+async function lueurPeinte(page: Page, sel: string, pseudo = '') {
+  const fond = await page.locator(sel).first().evaluate((e, p) => getComputedStyle(e, p || null).backgroundImage, pseudo);
+  const url = /^url\("(.+\.webp)"\)$/.exec(fond)?.[1];
+  expect(url, `lueur de ${sel}${pseudo} : ${fond}`).toBeTruthy();
+  expect(await page.evaluate((u) => new Promise<number>((ok) => { const i = new Image(); i.onload = () => ok(i.naturalWidth); i.onerror = () => ok(0); i.src = u; }), url!)).toBeGreaterThan(0);
 }
 
 /** Les cibles visibles (boutons, croix) mesurent au moins `min` px de côté. */
@@ -210,14 +219,14 @@ test.describe('identité : la lumière du fanal', () => {
     await page.getByTestId('principal').tap();
     await expect.poll(async () => (await etat(page)).mode).toBe('exploration');
     await page.evaluate(() => document.fonts.ready);
-    // La consigne s'écrit dans une tache de lumière : un dégradé radial, ni fond plein ni cadre.
+    // La consigne s'écrit dans une tache de lumière (image peinte d'avance), ni fond plein ni cadre.
     const obj = page.locator('.hud-objectif');
     await expect(obj).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(obj).toHaveCSS('border-top-width', '0px');
-    expect(await obj.evaluate((e) => getComputedStyle(e).backgroundImage)).toMatch(/^radial-gradient.*radial-gradient/);
+    await lueurPeinte(page, '.hud-objectif');
     await expect(obj).toHaveCSS('pointer-events', 'none');
     // La croix est un anneau de lumière, le bouton A la lanterne, la pause une petite lanterne « Halte ».
-    expect(await page.locator('.croix').evaluate((e) => getComputedStyle(e, '::before').backgroundImage)).toMatch(/^radial-gradient/);
+    for (const [sel, pseudo] of [['.hud', '::before'], ['.croix', '::before'], ['.croix', '::after'], ['.a-halo', ''], ['.grain', '']] as const) await lueurPeinte(page, sel, pseudo);
     await expect(page.locator('.croix')).toHaveCSS('border-radius', '50%');
     expect(await page.locator('.a-lanterne').evaluate((e) => getComputedStyle(e).backgroundImage)).toMatch(/^url\("data:image\/svg\+xml;base64,/);
     await expect(page.locator('.btn-a b')).toHaveText('agir');
