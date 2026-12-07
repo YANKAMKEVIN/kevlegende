@@ -72,6 +72,7 @@ for k, v in SOLS.items():
 
 # --- Arbres et obstacles naturels ---------------------------------------------
 NATURE = {
+    'arbre_feuillu': "un arbre feuillu rond et généreux (chêne), feuillage vert dense aux reflets dorés",
     'arbre_feuillu2': "un arbre feuillu rond et dense au feuillage vert tendre, tronc court",
     'arbre_sapin': "un grand sapin vert sombre, conique et touffu",
     'arbre_automne': "un arbre feuillu rond au feuillage d'automne roux et doré",

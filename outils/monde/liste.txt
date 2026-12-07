@@ -26,6 +26,7 @@ sol_mur_temple
 sol_mur_glace
 sol_mur_palais
 sol_brume
+arbre_feuillu
 arbre_feuillu2
 arbre_sapin
 arbre_automne

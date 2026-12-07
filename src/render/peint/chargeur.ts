@@ -49,5 +49,8 @@ export function prets(ids: Iterable<string>): boolean {
   return ok;
 }
 
+/** Vrai si l'image est chargée (sans lancer de chargement). */
+export const charge = (id: string) => !!images.get(id);
+
 /** Vrai si l'élément existe dans le jeu (même s'il n'est pas encore chargé). */
 export const existe = (id: string) => MONDE.has(id);

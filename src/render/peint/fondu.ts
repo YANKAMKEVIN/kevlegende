@@ -14,7 +14,7 @@ export function rampe(a: number, b: number, v: number): number {
  * @param bruit valeur du bruit (0..1)
  * @param force amplitude des dentelures (0 = bord net le long de la case)
  */
-export function alphaLisiere(doux: number, bruit: number, force = 0.38): number {
+export function alphaLisiere(doux: number, bruit: number, force = 0.62): number {
   return rampe(0.44, 0.56, doux + (bruit - 0.5) * force);
 }
 
@@ -40,11 +40,11 @@ export function bruitValeur(x: number, y: number, periode: number, graine = 0): 
 export function bruitLisiere(x: number, y: number, pxParCase: number, graine = 0): number {
   const u = x / pxParCase;
   const v = y / pxParCase;
-  return bruitValeur(u * 2.5, v * 2.5, 4096, graine) * 0.65 + bruitValeur(u * 8, v * 8, 4096, graine + 7) * 0.35;
+  return bruitValeur(u * 1.6, v * 1.6, 4096, graine) * 0.6 + bruitValeur(u * 6, v * 6, 4096, graine + 7) * 0.3 + bruitValeur(u * 18, v * 18, 4096, graine + 3) * 0.1;
 }
 
 /** Applique la lisière sur un tampon RGBA (le canal alpha porte le masque doux). */
-export function seuillerMasque(px: Uint8ClampedArray, w: number, h: number, pxParCase: number, graine = 0, force = 0.38): void {
+export function seuillerMasque(px: Uint8ClampedArray, w: number, h: number, pxParCase: number, graine = 0, force = 0.62): void {
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4 + 3;

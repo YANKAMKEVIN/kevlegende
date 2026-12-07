@@ -29,7 +29,7 @@ export const MATIERES: Partial<Record<TileId, Matiere>> = {
   neige: M('sol_neige', 3, true),
   sol_givre: M('sol_givre', 3, true),
   herbe_haute: M('sol_herbe_haute', 4, true, 3),
-  pave: M('sol_paves', 5, false, 3),
+  pave: M('sol_paves', 2.5, true, 2.6),
   quai: M('sol_quai', 5, false, 3),
   pont: M('sol_planches', 5, false, 2),
   pont_bois: M('sol_planches', 5, false, 2),
@@ -42,6 +42,12 @@ export const MATIERES: Partial<Record<TileId, Matiere>> = {
   marbre: M('sol_marbre', 5, false, 3),
   tapis: M('sol_tapis', 5, false, 2),
   marches: M('sol_marches', 5, false, 1),
+  mur: M('sol_mur', 6, false, 3),
+  paroi: M('sol_paroi', 6, false, 3),
+  mur_temple: M('sol_mur_temple', 6, false, 3),
+  mur_glace: M('sol_mur_glace', 6, false, 3),
+  mur_palais: M('sol_mur_palais', 6, false, 3),
+  brume_dense: M('sol_brume', 6, true, 4),
 };
 
 /** Matière d'une tuile de sol, si elle a une version peinte. */

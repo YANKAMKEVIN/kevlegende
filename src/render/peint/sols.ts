@@ -51,6 +51,8 @@ export function peindreSols(ctx: CanvasRenderingContext2D, g: GrilleSols, W: num
   const mc = ctx2d(moyen);
   const calque = toile(W * L, H * L);
   const cc = ctx2d(calque);
+  const ombre = toile(1, 1);
+  const oc = ctx2d(ombre);
   for (const [i, m] of ordre.entries()) {
     const p = motif(cc, m, L);
     if (!p) return false;
@@ -76,6 +78,17 @@ export function peindreSols(ctx: CanvasRenderingContext2D, g: GrilleSols, W: num
     cc.fillStyle = p;
     cc.fillRect(0, 0, calque.width, calque.height);
     if (!m.doux) bordsBatis(cc, m, mat, W, H, L);
+    else if (i > 0) {
+      // Bord en relief : une ombre douce sous la lisière, comme une motte d'herbe posée sur le chemin.
+      ombre.width = calque.width;
+      ombre.height = calque.height;
+      oc.globalCompositeOperation = 'source-over';
+      oc.drawImage(calque, 0, 0);
+      oc.globalCompositeOperation = 'source-in';
+      oc.fillStyle = 'rgba(46,34,52,0.32)';
+      oc.fillRect(0, 0, ombre.width, ombre.height);
+      ctx.drawImage(ombre, L * 0.02, L * 0.06);
+    }
     ctx.drawImage(calque, 0, 0);
   }
   // L'île s'arrête net au-dessus du vide.
