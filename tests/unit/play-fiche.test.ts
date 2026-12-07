@@ -1,6 +1,6 @@
 // Fiche Google Play versionnée : règles de la Play Console et fiche réelle du dépôt.
 import { describe, expect, it } from 'vitest';
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { dimensions, longueur, verifierFiche, verifierImage } from '../../mobile/play-fiche.mjs';
@@ -64,6 +64,9 @@ describe('fiche Google Play', () => {
     const d = copie();
     writeFileSync(join(d, 'fr-FR/title.txt'), 'Un titre beaucoup trop long pour Google Play');
     writeFileSync(join(d, 'fr-FR/changelogs/v1.txt'), 'note');
+    // Une seule capture : on vide le dossier des vraies captures avant d'en poser une.
+    rmSync(join(d, 'fr-FR/images/phoneScreenshots'), { recursive: true, force: true });
+    mkdirSync(join(d, 'fr-FR/images/phoneScreenshots'));
     cpSync(join(d, 'fr-FR/images/icon.png'), join(d, 'fr-FR/images/phoneScreenshots/1.png'));
     const { erreurs } = verifierFiche(d);
     expect(erreurs.join('\n')).toMatch(/title\.txt : \d+ caractères pour 30/);
