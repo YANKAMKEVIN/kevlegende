@@ -9,3 +9,11 @@ playwright-report
 *.keystore
 *.jks
 apk/
+
+# Google Play (fastlane) : rapports générés et clés du compte de service, jamais versionnées
+fastlane/report.xml
+fastlane/README.md
+.bundle/
+vendor/bundle/
+*play*service*.json
+google-play-*.json

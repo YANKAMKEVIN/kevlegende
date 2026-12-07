@@ -27,6 +27,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run check:size
       - run: npm run check:data
+      - run: npm run play:fiche
       - run: npm run test:cov
 
   bot:
@@ -74,3 +75,16 @@ jobs:
         with: { path: dist }
       - id: pages
         uses: actions/deploy-pages@v4
+
+  play-outils:
+    name: Outils Google Play (fastlane)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Les voies fastlane se chargent
+        env: { LC_ALL: C.UTF-8, LANG: C.UTF-8 }
+        run: bundle exec fastlane lanes | tee lanes.txt && grep -q 'android interne' lanes.txt && grep -q 'android fiche' lanes.txt
