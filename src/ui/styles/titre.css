@@ -1,0 +1,41 @@
+/* ---------- Écran titre : trois fenêtres sur la nuit (plaque du titre, peinture encadrée, menu) ---------- */
+.titre { position: absolute; inset: 0; isolation: isolate; background: var(--trame); }
+/* L'affiche peinte reste, dans le cadre en pixels des fenêtres. */
+.titre-fond { position: absolute; z-index: -1; left: 16px; right: 16px; top: calc(92px + var(--sa-haut)); bottom: calc(25% + 66px); background-color: var(--nuit-claire); background-size: cover; background-position: 50% 62%; border: 2px solid var(--bleu-fanal); box-shadow: var(--cadre); }
+/* Plaque du titre : posée à cheval sur le coin de la peinture, un grand fanal allumé à côté du nom. */
+.titre-logo { position: absolute; left: 28px; top: calc(18px + var(--sa-haut)); max-width: calc(100% - 44px); padding: 8px 64px 10px 14px; }
+.titre-logo h1 { margin: 0; font: 700 clamp(34px, 11vw, 46px) / 1 var(--titre); color: var(--or); letter-spacing: 0.01em; text-shadow: 3px 3px 0 var(--nuit-profonde); }
+.titre-logo p { margin: 6px 0 0; font: 600 clamp(14px, 4.2vw, 17px) var(--titre); color: var(--peche); background: var(--nuit); display: inline-block; }
+.titre-fanal, .titre-fanal::after { position: absolute; right: 14px; top: 50%; width: 33px; height: 39px; margin-top: -20px; background: var(--spr-fanal) center / 100% 100% no-repeat; image-rendering: pixelated; pointer-events: none; }
+.titre-fanal::after { content: ''; right: 0; top: 0; margin: 0; background-image: var(--spr-flamme); animation: fanal-vacille 0.9s steps(1) infinite; }
+.titre-fanal { animation: fanal-tangue 2.4s steps(1) infinite; }
+@keyframes fanal-tangue { 0% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+/* Le menu : une fenêtre de lignes. La première, sous le pouce, a son centre à 75 % de la hauteur. */
+.titre-actions { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: min(328px, calc(100% - 32px)); padding: 6px 8px 8px; position: absolute; left: 50%; transform: translateX(-50%); }
+.titre-actions:not(.sous-menu) { top: calc(75% - 32px - 8px); }
+.titre-actions.sous-menu { bottom: calc(40px + var(--sa-bas)); max-height: 60dvh; overflow-y: auto; }
+.titre-actions .btn { font-size: 17px; }
+.titre-actions .btn-geant { min-height: 64px; padding-left: 48px; font: 700 26px var(--titre); letter-spacing: 0.02em; text-shadow: 2px 2px 0 var(--nuit-profonde); }
+.titre-actions .btn-geant.focus::before, .titre-actions .btn-geant.focus::after { left: 13px; }
+.titre-discrets { display: flex; flex-direction: column; }
+.titre-note { margin: 0; padding: 9px 12px 7px 48px; font: 500 14px var(--texte); color: var(--ecume-douce); }
+.btn-discret { min-height: 48px; color: var(--ecume); }
+.titre-pied { position: absolute; left: 16px; bottom: calc(10px + var(--sa-bas)); margin: 0; font: 600 12px var(--texte); color: var(--ecume-douce); padding: 3px 8px 4px; }
+
+/* Téléphone couché : la peinture à gauche, le menu à droite. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .titre-fond { right: calc(50% + 12px); top: calc(64px + var(--sa-haut)); bottom: 40px; }
+  .titre-logo { top: calc(10px + var(--sa-haut)); padding: 5px 52px 7px 12px; }
+  .titre-logo h1 { font-size: 30px; }
+  .titre-logo p { margin-top: 2px; font-size: 14px; }
+  .titre-fanal { width: 22px; height: 26px; margin-top: -13px; }
+  .titre-fanal::after { width: 22px; height: 26px; }
+  .titre-actions { left: 75%; width: min(328px, calc(50% - 32px)); }
+  .titre-actions.sous-menu { bottom: 12px; max-height: 80dvh; }
+  .titre-discrets { flex-direction: row; }
+  .titre-discrets .btn { padding-right: 4px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .titre-fanal, .titre-fanal::after { animation: none; }
+  .titre-fanal::after { opacity: 0; }
+}

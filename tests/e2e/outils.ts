@@ -17,7 +17,7 @@ export async function nouvellePartie(p: Page): Promise<void> {
   await p.goto('/');
   await p.evaluate(() => localStorage.clear());
   await p.reload();
-  await p.getByRole('button', { name: 'Nouvelle partie' }).click();
+  await p.getByRole('button', { name: 'Appareiller' }).click();
   for (let i = 0; i < 80; i++) {
     const s = await etat(p);
     if (s.mode === 'exploration' && s.attente === null) break;
