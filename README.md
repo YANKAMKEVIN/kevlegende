@@ -50,7 +50,7 @@ RPG d'aventure sur des îles flottantes, jouable dans le navigateur (mobile d'ab
 
 - Plein écran (barres système masquées, un glissement depuis le bord les fait revenir), écran toujours allumé, portrait comme paysage.
 - Bouton retour du téléphone : ouvre le carnet de route en exploration, puis revient en arrière et le referme ; en combat, revient aux commandes ; ferme la boutique ; ne saute jamais un dialogue ; sortie depuis l'écran titre. Passer à une autre appli sauvegarde la partie.
-- Tout est embarqué (illustrations, police bitmap Pixelify Sans, sons) : l'appli marche hors ligne.
+- Tout est embarqué (illustrations, polices Fredoka et Nunito, sons) : l'appli marche hors ligne.
 - Icône et écran de démarrage tirés de l'affiche du titre (`npm run mobile:icones`).
 
 | Fichier | Rôle |

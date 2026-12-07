@@ -46,7 +46,7 @@ test('menu, sauvegarde dans un carnet, rechargement et reprise', async ({ page }
   await expect(page.locator('.ligne-objet', { hasText: 'Carnet 1' })).toContainText('Acte 1');
   const avant = await etat(page);
   await page.reload();
-  await page.getByRole('button', { name: 'Reprendre le cap' }).click();
+  await page.getByRole('button', { name: 'Continuer' }).click();
   await expect.poll(async () => (await etat(page)).carte).toBe(avant.carte);
   const apres = await etat(page);
   expect([apres.x, apres.y]).toEqual([avant.x, avant.y]);

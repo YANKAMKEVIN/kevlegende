@@ -190,12 +190,11 @@ export class VueCombat {
       const x = Math.max(36, Math.min(w - 36, pos.x + (nombre ? pn.dx : 0)));
       const y = pos.y - pos.s * (nombre ? 0.7 : 1.3) + (nombre ? pn.dy : -p.t * 40);
       ctx.globalAlpha = pn.alpha;
-      ctx.font = `700 ${Math.round((p.grand ? 42 : nombre ? 32 : 24) * pn.echelle)}px 'Pixelify Sans', monospace`;
+      ctx.font = `800 ${Math.round((p.grand ? 42 : nombre ? 32 : 24) * pn.echelle)}px Fredoka, Nunito, system-ui, sans-serif`;
       ctx.textAlign = 'center';
-      ctx.lineJoin = 'miter';
-      ctx.miterLimit = 2;
+      ctx.lineJoin = 'round';
       ctx.lineWidth = p.grand ? 7 : 6;
-      ctx.strokeStyle = '#0e1226';
+      ctx.strokeStyle = 'rgba(30,20,40,0.9)';
       ctx.strokeText(p.texte, x, y);
       ctx.fillStyle = p.couleur;
       ctx.fillText(p.texte, x, y);
@@ -291,21 +290,22 @@ export class VueCombat {
       const s = p.s * 0.95;
       ellipse(ctx, x, p.y, s * 0.42, s * 0.1, rgba('#000000', 0.3));
       if (img) {
-        // Médaillon peint : le héros fait face aux ennemis, cadré dans la matière des fenêtres.
+        // Médaillon peint : le héros fait face aux ennemis, cadré dans un blason crème.
         const y0 = p.y - s * 1.02 + (ko ? s * 0.25 : respire);
         ctx.save();
         if (ko) ctx.filter = 'grayscale(1) brightness(0.7)';
-        // Cadre en pixels : contour nuit à coins crantés, filet pêche (or quand c'est son tour).
-        const [gx, gy] = [Math.round(x - s / 2), Math.round(y0)];
-        ctx.fillStyle = '#0e1226';
-        ctx.fillRect(gx - 2, gy - 4, s + 4, s + 8);
-        ctx.fillRect(gx - 4, gy - 2, s + 8, s + 4);
-        ctx.fillStyle = c.uid === this.acteur ? '#f6d36b' : '#f4b48a';
-        ctx.fillRect(gx, gy, s, s);
+        ctx.fillStyle = '#2b2233';
         ctx.beginPath();
-        ctx.rect(gx + 3, gy + 3, s - 6, s - 6);
+        ctx.roundRect(x - s / 2 - 4, y0 - 4, s + 8, s + 8, s * 0.22);
+        ctx.fill();
+        ctx.fillStyle = c.uid === this.acteur ? '#f2b84b' : '#fff6e5';
+        ctx.beginPath();
+        ctx.roundRect(x - s / 2 - 1, y0 - 1, s + 2, s + 2, s * 0.2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(x - s / 2 + 3, y0 + 3, s - 6, s - 6, s * 0.17);
         ctx.clip();
-        ctx.drawImage(img, gx + 3, gy + 3, s - 6, s - 6);
+        ctx.drawImage(img, x - s / 2 + 3, y0 + 3, s - 6, s - 6);
         if (v.flash > 0) {
           ctx.fillStyle = rgba('#ff6a6a', v.flash * 0.45);
           ctx.fillRect(x - s / 2, y0, s, s);
@@ -343,29 +343,30 @@ export class VueCombat {
 
   private barreEnnemi(ctx: CanvasRenderingContext2D, c: Combattant, v: EtatVisuel, x: number, y: number, s: number): void {
     const w = Math.max(54, Math.min(s * 0.6, 76));
-    // Plaque nuit à coins crantés (deux rectangles en croix), barre de vie en aplat.
-    const [px, py] = [Math.round(x - w / 2), Math.round(y)];
-    ctx.fillStyle = 'rgba(14,18,38,0.88)';
-    ctx.fillRect(px - 4, py - 6, w + 8, 32);
-    ctx.fillRect(px - 6, py - 4, w + 12, 28);
-    ctx.fillStyle = '#2a3563';
-    ctx.fillRect(px, py, w, 6);
-    ctx.fillStyle = v.pv / c.stats.pvMax < 0.3 ? '#ff9d8a' : '#f6d36b';
-    ctx.fillRect(px, py, Math.round((w * Math.max(0, v.pv)) / c.stats.pvMax), 6);
+    ctx.fillStyle = 'rgba(20,14,30,0.75)';
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2 - 3, y - 3, w + 6, 26, 8);
+    ctx.fill();
+    ctx.fillStyle = '#3a2a3e';
+    ctx.fillRect(x - w / 2, y, w, 6);
+    ctx.fillStyle = v.pv / c.stats.pvMax < 0.3 ? '#f08a7e' : '#f2b84b';
+    ctx.fillRect(x - w / 2, y, (w * Math.max(0, v.pv)) / c.stats.pvMax, 6);
     // Bouclier (Brèche) et faiblesses découvertes.
-    ctx.font = "700 13px 'Pixelify Sans', monospace";
+    ctx.font = '700 12px Nunito, system-ui, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillStyle = v.brise ? '#f6d36b' : '#fff1dc';
+    ctx.fillStyle = v.brise ? '#ffe58a' : '#cfe9f5';
     ctx.fillText(v.brise ? 'BRISÉ' : `◆ ${v.bouclier}`, x - w / 2, y + 20);
     let fx = x + w / 2;
     for (const el of [...c.faiblesses].reverse()) {
       const connue = c.revelees.includes(el);
       ctx.fillStyle = connue ? COULEUR_ELEMENT[el] : 'rgba(255,255,255,0.25)';
-      ctx.fillRect(Math.round(fx - 13), py + 9, 13, 13);
-      ctx.fillStyle = connue ? '#0e1226' : '#ffffff';
-      ctx.font = "700 11px 'Pixelify Sans', monospace";
+      ctx.beginPath();
+      ctx.arc(fx - 7, y + 15, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = connue ? '#2b2233' : '#ffffff';
+      ctx.font = '800 9px Nunito, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(connue ? SIGLE_ELEMENT[el] : '?', Math.round(fx - 6.5), py + 19);
+      ctx.fillText(connue ? SIGLE_ELEMENT[el] : '?', fx - 7, y + 18);
       fx -= 15;
     }
   }

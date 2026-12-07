@@ -42,7 +42,7 @@ export class App {
   private boutique: Boutique;
   private menu: Menu;
   private combat: EcranCombat;
-  readonly titre: EcranTitre;
+  private titre: EcranTitre;
   private cartons: Cartons;
   private readonly bandeau = new BandeauRecit();
   private attenteAffichee: Attente | null = null;
