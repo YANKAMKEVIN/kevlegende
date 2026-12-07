@@ -16,7 +16,7 @@
 
 /* ---------- Cartons d'acte et de fin : la nuit, la brume qui monte et la lueur au loin ---------- */
 .carton { position: absolute; inset: 0; display: grid; place-items: center; text-align: left; padding: 28px 24px; cursor: pointer; color: var(--ecume);
-  background: radial-gradient(60% 30% at 50% 100%, rgba(255, 217, 138, 0.28), rgba(255, 217, 138, 0)), linear-gradient(180deg, #141f3b, var(--nuit) 55%, #3a3f66); }
+  background: none, none; }
 .carton.anim .carton-contenu { animation: carton 1.2s ease; }
 @keyframes carton { from { opacity: 0; transform: translateY(8px); } }
 .carton-contenu { max-width: 640px; padding-left: 4px; }
