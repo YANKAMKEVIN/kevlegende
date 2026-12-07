@@ -57,6 +57,9 @@ const MAIN = svg(
   `<path d="M24 30V12a5 5 0 0110 0v14l12.6 3.2A6 6 0 0151 35.6L49 50a8 8 0 01-8 7H30.5a8 8 0 01-6.4-3.2L13.6 39.7a4.4 4.4 0 016.8-5.5L24 38z" fill="${T.lueurClaire}" stroke="${T.nuit}" stroke-width="2.5" stroke-linejoin="round"/>`,
 );
 
+/** Feston de brume : quatre bosses de nuage posées sur le bord haut des feuilles (à plat, sans dégradé). */
+const FESTON = svg(200, 26, `<path d="M0 26C0 14 12 7 26 9C36 1 58 0 68 10C80 3 98 5 106 13C118 1 146 2 152 12C166 6 194 9 200 26Z" fill="#FBF4F6" fill-opacity=".97"/>`);
+
 export const DESSINS = {
   lanterne: LANTERNE,
   halte: LANTERNE_HALTE,
@@ -64,6 +67,7 @@ export const DESSINS = {
   fleche: fleche(T.lueurClaire, '#7A4A12'),
   'fleche-vive': fleche(T.lueur, T.braise),
   main: MAIN,
+  feston: FESTON,
 } as const satisfies Record<string, string>;
 
 export type NomDessin = keyof typeof DESSINS;

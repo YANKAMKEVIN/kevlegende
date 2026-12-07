@@ -5,14 +5,10 @@
   position: relative; background: var(--voile-brume); color: var(--nuit); border: 0; border-radius: 6px 6px 18px 18px;
   box-shadow: 0 2px 0 rgba(30, 47, 85, 0.22), 0 5px 0 rgba(20, 31, 59, 0.12);
 }
-/* Le feston : quatre bosses de nuage posées sur le bord haut (dégradés doux, rien d'opaque à bord franc). */
+/* Le feston : des bosses de nuage posées sur le bord haut (un dessin à plat, aucun dégradé). */
 .panneau::before, .dialogue-boite::before, .commandes::before, .res-carte::before, .bandeau-recit::before {
-  content: ''; position: absolute; left: 10px; right: 10px; top: -13px; height: 26px; pointer-events: none;
-  background:
-    radial-gradient(closest-side, rgba(251, 244, 246, 0.97), rgba(251, 244, 246, 0.97) 70%, rgba(251, 244, 246, 0)) 0% 0 / 30% 100% no-repeat,
-    radial-gradient(closest-side, rgba(251, 244, 246, 0.97), rgba(251, 244, 246, 0.97) 70%, rgba(251, 244, 246, 0)) 38% 40% / 26% 80% no-repeat,
-    radial-gradient(closest-side, rgba(251, 244, 246, 0.97), rgba(251, 244, 246, 0.97) 70%, rgba(251, 244, 246, 0)) 68% 0 / 32% 100% no-repeat,
-    radial-gradient(closest-side, rgba(251, 244, 246, 0.97), rgba(251, 244, 246, 0.97) 70%, rgba(251, 244, 246, 0)) 100% 50% / 22% 70% no-repeat;
+  content: ''; position: absolute; left: 10px; right: 10px; top: -13px; height: 14px; pointer-events: none;
+  background: var(--des-feston) 0 0 / 100% 100% no-repeat;
 }
 
 /* Ligne de menu : un mot écrit dans la brume ; la lueur de la lampe vient se poser sous l'option visée. */

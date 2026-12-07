@@ -47,7 +47,7 @@ async function defauts(page: Page, racine: string) {
 
 /**
  * Au-dessus du canvas pendant la partie : ni filtre, ni flou d'arrière-plan, ni mélange de calques,
- * ni découpe, ni will-change, ni ombre floue de grand rayon, ni dégradé répété ; aucune animation
+ * ni découpe, ni will-change, ni ombre floue, ni dégradé répété ; aucune animation
  * sans fin (la main du premier geste est posée, immobile).
  */
 async function interditsEnPartie(page: Page) {
@@ -66,7 +66,7 @@ async function interditsEnPartie(page: Page) {
         if (s.clipPath !== 'none') out.push(`clip-path : ${n}`);
         if (s.willChange !== 'auto') out.push(`will-change : ${n}`);
         if (/repeating-/.test(s.backgroundImage)) out.push(`dégradé répété : ${n}`);
-        for (const ombre of [s.boxShadow, s.textShadow]) for (const m of ombre.matchAll(/(-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px/g)) if (Number(m[3]) > 8) out.push(`ombre floue de ${m[3]} px : ${n}`);
+        for (const ombre of [s.boxShadow, s.textShadow]) for (const m of ombre.matchAll(/(-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px/g)) if (Number(m[3]) > 0) out.push(`ombre floue de ${m[3]} px : ${n}`);
       }
     }
     for (const a of document.getAnimations()) {
