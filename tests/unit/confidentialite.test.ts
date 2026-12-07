@@ -22,3 +22,11 @@ describe('page de confidentialité (Google Play)', () => {
     expect(page).not.toMatch(/<script/i);
   });
 });
+
+describe('liens publics du jeu', () => {
+  it('pointent vers la page publiée et la même adresse de contact', async () => {
+    const { URL_CONFIDENTIALITE, CONTACT } = await import('../../src/app/liens');
+    expect(URL_CONFIDENTIALITE).toBe('https://yankamkevin.github.io/kevlegende/confidentialite.html');
+    expect(page).toContain(`mailto:${CONTACT}`);
+  });
+});

@@ -21,7 +21,8 @@
     "mobile:apk": "npm run mobile:sync && cd android && ./gradlew --no-daemon assembleRelease",
     "mobile:test": "node e2e/android.mjs",
     "play:images": "node mobile/play-images.mjs",
-    "play:fiche": "node mobile/play-fiche.mjs"
+    "play:fiche": "node mobile/play-fiche.mjs",
+    "play:captures": "node mobile/play-captures.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.3",

@@ -50,5 +50,11 @@ Non, non, non, non.
 Textes et images versionnés dans `fastlane/metadata/android/fr-FR/`, envoyés par la CI
 (`Fiche Google Play`). Catégorie à choisir dans *Store settings* : **Jeux › Jeu de rôle**.
 Coordonnées : l'adresse e-mail de contact publique.
-Il manque **2 captures d'écran téléphone** au moins (format 9:16, 1080 × 1920 conseillé)
-avant le test fermé.
+Langue par défaut de la fiche : **français (fr-FR)**, la seule langue de la fiche.
+Captures téléphone (1080 × 1920) : `fastlane/metadata/android/fr-FR/images/phoneScreenshots/`,
+prises dans le vrai jeu par `npm run build && npm run play:captures` (titre, deux décors, combat).
+
+## État dans la Play Console (7 décembre 2026)
+Toutes les déclarations sont faites. Classification obtenue : PEGI 7 (Europe), ESRB 10+,
+USK 12 (Allemagne), IARC 7+ ailleurs. Le jeu affiche un lien vers la page de confidentialité
+dans *Carnet de route › Options*, comme Google l'exige.

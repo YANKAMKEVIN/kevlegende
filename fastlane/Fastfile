@@ -83,6 +83,8 @@ platform :android do
 
   desc "Fiche du Store seule (textes + images), sans nouvelle version"
   lane :fiche do
+    next UI.important("Appli pas encore créée sur Google Play : fiche non envoyée.") unless appli_existe?
+
     upload_to_play_store(
       json_key_data: cle_play,
       metadata_path: METADATA,
