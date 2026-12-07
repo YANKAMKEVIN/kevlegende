@@ -1,0 +1,172 @@
+sol_herbe_haute
+sol_eau
+sol_gouffre
+sol_sable
+sol_corail
+sol_dune
+sol_grotte
+sol_neige_tassee
+sol_cendre
+sol_neige
+sol_givre
+sol_quai
+sol_planches
+sol_plancher
+sol_coque
+sol_dalle
+sol_parvis
+sol_glace
+sol_dalle_pale
+sol_marbre
+sol_tapis
+sol_marches
+sol_mur
+sol_paroi
+sol_mur_temple
+sol_mur_glace
+sol_mur_palais
+sol_brume
+arbre_feuillu
+arbre_feuillu2
+arbre_sapin
+arbre_automne
+arbre_brume
+arbre_palmier
+arbre_givre
+arbre_pale
+deco_buisson
+deco_rocher
+deco_cristal
+deco_corail
+deco_gres
+deco_cactus
+deco_congere
+deco_ruine
+prop_maison
+prop_maison_bleue
+prop_maison_ocre
+prop_chalet
+prop_moulin
+prop_tente
+prop_fanal
+prop_fanal_actif
+prop_puits
+prop_puits_actif
+prop_panneau
+prop_barriere
+prop_rocher
+prop_caisse
+prop_lit
+prop_table
+prop_etagere
+prop_cheminee
+prop_comptoir
+prop_tonneau
+prop_barque
+prop_statue
+prop_autel
+prop_autel_actif
+prop_levier
+prop_levier_actif
+prop_grille
+prop_lanterne
+prop_grand_arbre
+prop_etal
+prop_enclume
+prop_navire
+prop_porte_grotte
+prop_cristaux
+prop_herbe_lune
+prop_mat
+prop_filet
+prop_souche
+prop_obelisque
+prop_jarre
+prop_miroir
+prop_miroir_actif
+prop_colonne
+prop_ossements
+prop_tourbillon
+prop_sarcophage
+prop_bonhomme
+prop_brasero
+prop_brasero_actif
+prop_statue_glace
+prop_yak
+prop_traineau
+prop_bloc_glace
+prop_blizzard
+prop_coeur_glace
+prop_coeur_glace_actif
+prop_dormeur
+prop_dormeur_actif
+prop_portail_pale
+prop_cloche
+prop_cloche_actif
+prop_trone
+prop_trone_actif
+prop_arbre_lune
+prop_arbre_lune_actif
+prop_coffre
+prop_coffre_actif
+prop_porte_bois
+perso_ael -i public/art/portrait_ael.webp -i outils/monde/pilote/planche_clairval.webp
+perso_mira -i public/art/portrait_mira.webp -i outils/monde/pilote/planche_clairval.webp
+perso_brann -i public/art/portrait_brann.webp -i outils/monde/pilote/planche_clairval.webp
+perso_nour -i public/art/portrait_nour.webp -i outils/monde/pilote/planche_clairval.webp
+perso_agathe -i public/art/portrait_agathe.webp -i outils/monde/pilote/planche_clairval.webp
+perso_amastan -i public/art/portrait_amastan.webp -i outils/monde/pilote/planche_clairval.webp
+perso_ambroise -i public/art/portrait_ambroise.webp -i outils/monde/pilote/planche_clairval.webp
+perso_assia -i public/art/portrait_assia.webp -i outils/monde/pilote/planche_clairval.webp
+perso_aubin -i public/art/portrait_aubin.webp -i outils/monde/pilote/planche_clairval.webp
+perso_aurele -i public/art/portrait_aurele.webp -i outils/monde/pilote/planche_clairval.webp
+perso_azrou -i public/art/portrait_azrou.webp -i outils/monde/pilote/planche_clairval.webp
+perso_basile -i public/art/portrait_basile.webp -i outils/monde/pilote/planche_clairval.webp
+perso_bertille -i public/art/portrait_bertille.webp -i outils/monde/pilote/planche_clairval.webp
+perso_corin -i public/art/portrait_corin.webp -i outils/monde/pilote/planche_clairval.webp
+perso_fendril -i public/art/portrait_fendril.webp -i outils/monde/pilote/planche_clairval.webp
+perso_fenouil -i public/art/portrait_fenouil.webp -i outils/monde/pilote/planche_clairval.webp
+perso_gaspard -i public/art/portrait_gaspard.webp -i outils/monde/pilote/planche_clairval.webp
+perso_gus -i public/art/portrait_gus.webp -i outils/monde/pilote/planche_clairval.webp
+perso_helene -i public/art/portrait_helene.webp -i outils/monde/pilote/planche_clairval.webp
+perso_ilyes -i public/art/portrait_ilyes.webp -i outils/monde/pilote/planche_clairval.webp
+perso_ines -i public/art/portrait_ines.webp -i outils/monde/pilote/planche_clairval.webp
+perso_joris -i public/art/portrait_joris.webp -i outils/monde/pilote/planche_clairval.webp
+perso_kahina -i public/art/portrait_kahina.webp -i outils/monde/pilote/planche_clairval.webp
+perso_lalla -i public/art/portrait_lalla.webp -i outils/monde/pilote/planche_clairval.webp
+perso_leon -i public/art/portrait_leon.webp -i outils/monde/pilote/planche_clairval.webp
+perso_lio -i public/art/portrait_lio.webp -i outils/monde/pilote/planche_clairval.webp
+perso_lune -i public/art/portrait_lune.webp -i outils/monde/pilote/planche_clairval.webp
+perso_marin -i public/art/portrait_marin.webp -i outils/monde/pilote/planche_clairval.webp
+perso_mathis -i public/art/portrait_mathis.webp -i outils/monde/pilote/planche_clairval.webp
+perso_morvane -i public/art/portrait_morvane.webp -i outils/monde/pilote/planche_clairval.webp
+perso_odile -i public/art/portrait_odile.webp -i outils/monde/pilote/planche_clairval.webp
+perso_omar -i public/art/portrait_omar.webp -i outils/monde/pilote/planche_clairval.webp
+perso_oswin -i public/art/portrait_oswin.webp -i outils/monde/pilote/planche_clairval.webp
+perso_pia -i public/art/portrait_pia.webp -i outils/monde/pilote/planche_clairval.webp
+perso_pim -i public/art/portrait_pim.webp -i outils/monde/pilote/planche_clairval.webp
+perso_pip -i public/art/portrait_pip.webp -i outils/monde/pilote/planche_clairval.webp
+perso_rosa -i public/art/portrait_rosa.webp -i outils/monde/pilote/planche_clairval.webp
+perso_sadia -i public/art/portrait_sadia.webp -i outils/monde/pilote/planche_clairval.webp
+perso_selene -i public/art/portrait_selene.webp -i outils/monde/pilote/planche_clairval.webp
+perso_solene -i public/art/portrait_solene.webp -i outils/monde/pilote/planche_clairval.webp
+perso_tafat -i public/art/portrait_tafat.webp -i outils/monde/pilote/planche_clairval.webp
+perso_tilda -i public/art/portrait_tilda.webp -i outils/monde/pilote/planche_clairval.webp
+perso_tobias -i public/art/portrait_tobias.webp -i outils/monde/pilote/planche_clairval.webp
+perso_tristan -i public/art/portrait_tristan.webp -i outils/monde/pilote/planche_clairval.webp
+perso_veilleur -i public/art/portrait_veilleur.webp -i outils/monde/pilote/planche_clairval.webp
+perso_villageois -i public/art/portrait_villageois.webp -i outils/monde/pilote/planche_clairval.webp
+perso_villageoise -i public/art/portrait_villageoise.webp -i outils/monde/pilote/planche_clairval.webp
+perso_yanis -i public/art/portrait_yanis.webp -i outils/monde/pilote/planche_clairval.webp
+perso_yse -i public/art/portrait_yse.webp -i outils/monde/pilote/planche_clairval.webp
+perso_zahra -i public/art/portrait_zahra.webp -i outils/monde/pilote/planche_clairval.webp
+perso_capitaine -i outils/monde/pilote/planche_clairval.webp
+perso_poule -i outils/monde/pilote/planche_clairval.webp
+perso_chat -i outils/monde/pilote/planche_clairval.webp
+perso_loup -i outils/monde/pilote/planche_clairval.webp
+perso_ombre -i outils/monde/pilote/planche_clairval.webp
+perso_serpent -i outils/monde/pilote/planche_clairval.webp
+falaise_herbe
+falaise_sable
+falaise_neige
+falaise_pale

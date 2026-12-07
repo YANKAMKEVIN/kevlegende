@@ -1,5 +1,6 @@
 // Illustrations peintes (titre, portraits, décors et ennemis de combat), chargées à la demande.
 // Le jeu reste jouable sans elles : chaque usage a un repli procédural.
+import { prechargerMonde } from './peint/chargeur';
 
 /** Illustrations présentes dans public/art (vérifié par un test) : on ne demande jamais un fichier absent. */
 export const ILLUSTRATIONS: ReadonlySet<string> = new Set([
@@ -233,6 +234,7 @@ export const ARTS: readonly string[] = [
 
 /** Précharge les portraits puis les décors, quelques images à la fois, sans gêner le jeu. */
 export async function prechargerTout(ennemis: readonly string[]): Promise<void> {
+  await prechargerMonde();
   const file = [...ARTS, ...ennemis.map((e) => `ennemi_${e}`)].filter((id) => ILLUSTRATIONS.has(id));
   const lot = 4;
   for (let i = 0; i < file.length; i += lot) await Promise.all(file.slice(i, i + lot).map(chargerArt));

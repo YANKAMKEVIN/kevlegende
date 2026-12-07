@@ -1,0 +1,1 @@
+Texture carrée parfaitement raccordable sur ses quatre bords (tileable, seamless), vue strictement de dessus, à plat comme sur un plan, densité régulière sur toute l'image, aucun motif qui se répète de façon visible, aucun objet isolé, aucune ombre portée, aucun bord ni cadre : neige tassée d'un sentier de montagne, traces de pas estompées, ombres bleutées.

@@ -7,9 +7,12 @@ import { construireCouche, type CoucheCarte } from './maplayer';
 import { spriteArbre, type Essence } from './nature';
 import { PAL } from './palette';
 import { spriteCoffre, spriteProp } from './props';
+import { arbrePeint, ombreSol, persoPeint, poser, propPeint, type Decoupe } from './peint/monde';
+import { peindreLumiere } from './lumiere';
+import { monde } from './peint/chargeur';
 import { Ciel } from './sky';
 import { APP_HEROS, spritePerso } from './sprites';
-import { ctx2d, disque, rgba, toile } from './util';
+import { ctx2d, rgba } from './util';
 
 export interface PosVisuelle {
   x: number;
@@ -54,7 +57,7 @@ export class Scene {
     this.dpr = Math.min(dpr, 2);
     this.canvas.width = Math.round(w * this.dpr);
     this.canvas.height = Math.round(h * this.dpr);
-    this.T = Math.round(Math.max(36, Math.min(64, Math.min(w, h) / 9)));
+    this.T = Math.round(Math.max(34, Math.min(64, Math.min(w, h) / 10)));
     this.couche = null;
   }
 
@@ -72,7 +75,8 @@ export class Scene {
     // Résolution de la couche : nette sur l'écran, dans un budget mémoire raisonnable pour mobile (~9 Mpx).
     const budget = Math.floor(Math.sqrt(9_000_000 / (c.largeur * (c.hauteur + 2))));
     const L = Math.max(24, Math.min(Math.round(this.T * this.dpr), budget, 96));
-    if (!this.couche || this.couche.id !== c.def.id || this.couche.L !== L) this.couche = construireCouche(c, L);
+    const perime = !!this.couche && this.couche.attente.length > 0 && this.couche.attente.every((id) => !!monde(id));
+    if (!this.couche || this.couche.id !== c.def.id || this.couche.L !== L || perime) this.couche = construireCouche(c, L);
     return this.couche;
   }
 
@@ -158,6 +162,12 @@ export class Scene {
     const ess = ESSENCES[c.def.id] ?? 'feuillu';
     for (const a of couche.arbres) {
       if (!visible(a.x, a.y)) continue;
+      const pa = arbrePeint(ess, a.v);
+      if (pa) {
+        const larg = T * (1.55 + a.v * 0.3);
+        objets.push({ y: a.y + 0.6, dessin: () => poser(ctx, pa, a.x * T + T / 2 + (a.v - 0.5) * T * 0.16, (a.y + 1) * T + T * 0.12, larg) });
+        continue;
+      }
       const sp = spriteArbre(R, ess === 'feuillu' && a.v > 0.85 ? 'sapin' : ess, Math.round(a.v * 3) / 3);
       objets.push({ y: a.y + 0.6, dessin: () => img(sp, a.x * T + T / 2 - (sp.width * k1) / 2, (a.y + 1) * T - sp.height * k1 + T * 0.15) });
     }
@@ -169,6 +179,11 @@ export class Scene {
       if (!visible(o.x, o.y, 5 + w)) continue;
       const cols = portes.filter((p) => p.y === o.y + h - 1 && p.x >= o.x && p.x < o.x + w).map((p) => p.x - o.x);
       const actif = !!pr.etat && condVraie(pr.etat, j.p.flags);
+      const pp = propPeint(pr.type, actif);
+      if (pp) {
+        objets.push({ y: o.y + h - 1 + 0.5, dessin: () => this.propPeinte(pp, pr.type, o.x, o.y, w, h, cols, actif, t) });
+        continue;
+      }
       const sp = spriteProp(pr.type, w, h, actif, R, cols);
       objets.push({
         y: o.y + h - 1 + 0.5,
@@ -183,13 +198,24 @@ export class Scene {
     for (const co of c.def.coffres ?? []) {
       const o = ancre(c, co.ancre);
       if (!visible(o.x, o.y)) continue;
-      const sp = spriteCoffre(R, j.p.coffres.includes(`${c.def.id}:${co.id}`));
+      const ouvert = j.p.coffres.includes(`${c.def.id}:${co.id}`);
+      const pc = propPeint('coffre', ouvert);
+      if (pc) {
+        objets.push({ y: o.y + 0.4, dessin: () => (ombreSol(ctx, (o.x + 0.5) * T, (o.y + 0.9) * T, T * 0.45, T * 0.14), poser(ctx, pc, (o.x + 0.5) * T, (o.y + 0.95) * T, T * 0.82)) });
+        continue;
+      }
+      const sp = spriteCoffre(R, ouvert);
       objets.push({ y: o.y + 0.4, dessin: () => img(sp.canvas, o.x * T + sp.ox * k1, o.y * T + sp.oy * k1) });
     }
     for (const n of pnjVisibles(j)) {
       if (!visible(n.x, n.y)) continue;
       const dir = j.regards[n.def.id] ?? (n.def.flane ? (['bas', 'gauche', 'bas', 'droite'] as const)[Math.floor((t * 0.4 + n.x) % 4)]! : (n.def.dir ?? 'bas'));
       const bob = n.def.flane ? Math.abs(Math.sin(t * 3 + n.x)) * T * 0.04 : 0;
+      const pp = persoPeint(n.def.apparence, dir, 0);
+      if (pp) {
+        objets.push({ y: n.y + 0.5, dessin: () => this.perso(pp, n.x, n.y, bob) });
+        continue;
+      }
       const sp = spritePerso(n.def.apparence, dir, 0, R);
       objets.push({ y: n.y + 0.5, dessin: () => img(sp, n.x * T, (n.y + 1) * T - sp.height * k1 - bob) });
     }
@@ -203,17 +229,28 @@ export class Scene {
       const dir: Dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'droite' : 'gauche') : Math.abs(dy) > 0.01 ? (dy > 0 ? 'bas' : 'haut') : v.dir;
       const app = APP_HEROS[h.id];
       if (!app) return;
-      const sp = spritePerso(app, dir, v.marche > 0 ? 1 + ((v.pas + i) % 2) : 0, R);
+      const pasH = v.marche > 0 ? 1 + ((v.pas + i) % 2) : 0;
+      const ph = persoPeint(app, dir, pasH, h.id);
+      if (ph) {
+        objets.push({ y: p.y + 0.5 - 0.01 * (i + 1), dessin: () => this.perso(ph, p.x, p.y, 0) });
+        return;
+      }
+      const sp = spritePerso(app, dir, pasH, R);
       objets.push({ y: p.y + 0.5 - 0.01 * (i + 1), dessin: () => img(sp, p.x * T, (p.y + 1) * T - sp.height * k1) });
     });
     const chef = j.p.equipe[0];
     const appChef = (chef && APP_HEROS[chef.id]) ?? APP_HEROS['ael']!;
-    const spJ = spritePerso(appChef, v.dir, v.marche > 0 && v.marche < 0.85 ? 1 + (v.pas % 2) : 0, R);
-    objets.push({ y: v.y + 0.5, dessin: () => img(spJ, v.x * T, (v.y + 1) * T - spJ.height * k1) });
+    const pasJ = v.marche > 0 && v.marche < 0.85 ? 1 + (v.pas % 2) : 0;
+    const pJ = persoPeint(appChef, v.dir, pasJ, chef?.id ?? 'ael');
+    if (pJ) objets.push({ y: v.y + 0.5, dessin: () => this.perso(pJ, v.x, v.y, 0) });
+    else {
+      const spJ = spritePerso(appChef, v.dir, pasJ, R);
+      objets.push({ y: v.y + 0.5, dessin: () => img(spJ, v.x * T, (v.y + 1) * T - spJ.height * k1) });
+    }
     objets.sort((a, b) => a.y - b.y);
     for (const o of objets) o.dessin();
     ctx.restore();
-    this.lumiere(j, v, couche, t);
+    this.nuit = peindreLumiere(this.ctx, { w: this.w, h: this.h, T: this.T, camX: this.camX, camY: this.camY }, this.nuit, j, v, couche, t);
     if (this.flash) {
       this.flash.t -= dt;
       if (this.flash.t <= 0) this.flash = null;
@@ -222,6 +259,28 @@ export class Scene {
         ctx.fillRect(0, 0, this.w, this.h);
       }
     }
+  }
+
+  /** Personnage peint : une case de large, pieds au bas de sa case, ombre douce. */
+  private perso(d: Decoupe, x: number, y: number, bob: number): void {
+    const T = this.T;
+    ombreSol(this.ctx, (x + 0.5) * T, (y + 0.94) * T, T * 0.32, T * 0.1, 0.3);
+    poser(this.ctx, d, (x + 0.5) * T, (y + 1) * T - bob, T * 1.05);
+  }
+
+  /** Décor peint : largeur de son emprise, posé au bas de l'emprise ; portes et animations par-dessus. */
+  private propPeinte(d: Decoupe, type: string, x: number, y: number, w: number, h: number, cols: readonly number[], actif: boolean, t: number): void {
+    const ctx = this.ctx;
+    const T = this.T;
+    const cx = (x + w / 2) * T;
+    const bas = (y + h) * T;
+    ombreSol(ctx, cx, bas - T * 0.12, (w * T) / 2 + T * 0.15, T * 0.22);
+    poser(ctx, d, cx, bas, w * T * (w === 1 ? 0.92 : 1));
+    const porte = cols.length ? propPeint('porte_bois', false) : null;
+    if (porte) for (const c of cols) poser(ctx, porte, (x + c + 0.5) * T, bas, T * 0.9);
+    if (type === 'moulin') this.ailes(cx, y * T + T * 0.9, T, t);
+    if (type === 'fanal' && actif) this.halo(cx, y * T - T * 0.4, T * (2.2 + 0.2 * Math.sin(t * 3)), PAL.ambre);
+    if (type === 'herbe_lune') this.halo(cx, y * T + T * 0.3, T * (0.6 + 0.15 * Math.sin(t * 2 + x)), '#d9f6ff');
   }
 
   private ailes(cx: number, cy: number, T: number, t: number): void {
@@ -250,110 +309,5 @@ export class Scene {
     g.addColorStop(1, rgba(couleur, 0));
     ctx.fillStyle = g;
     ctx.fillRect(x - r, y - r, r * 2, r * 2);
-  }
-
-  /** Ambiance lumineuse : obscurité des grottes, chaleur des intérieurs, crépuscule, brume. */
-  private lumiere(j: Jeu, v: PosVisuelle, couche: CoucheCarte, t: number): void {
-    const ctx = this.ctx;
-    const amb = j.carte().def.ambiance;
-    const T = this.T;
-    const px = (v.x + 0.5) * T - this.camX;
-    const py = (v.y + 0.3) * T - this.camY;
-    if (amb === 'grotte') {
-      if (!this.nuit || this.nuit.width !== Math.ceil(this.w) || this.nuit.height !== Math.ceil(this.h)) this.nuit = toile(this.w, this.h);
-      const n = ctx2d(this.nuit);
-      n.globalCompositeOperation = 'source-over';
-      n.clearRect(0, 0, this.w, this.h);
-      // La glace renvoie la lumière : grotte de givre bleutée et bien moins sombre.
-      n.fillStyle = j.carte().def.solDefaut === 'a' ? 'rgba(14,30,62,0.5)' : 'rgba(6,7,18,0.82)';
-      n.fillRect(0, 0, this.w, this.h);
-      n.globalCompositeOperation = 'destination-out';
-      const trou = (x: number, y: number, r: number) => {
-        const g = n.createRadialGradient(x, y, r * 0.1, x, y, r);
-        g.addColorStop(0, 'rgba(0,0,0,1)');
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        n.fillStyle = g;
-        n.fillRect(x - r, y - r, r * 2, r * 2);
-      };
-      trou(px, py, T * (3.6 + 0.1 * Math.sin(t * 5)));
-      for (const cr of couche.cristaux) trou((cr.x + 0.5) * T - this.camX, (cr.y + 0.5) * T - this.camY, T * 1.8);
-      for (const pr of propsVisibles(j)) if (pr.type === 'autel' || pr.type === 'cristaux' || pr.type === 'lanterne') {
-        const o = ancre(j.carte(), pr.ancre);
-        trou((o.x + (pr.w ?? 1) / 2) * T - this.camX, o.y * T - this.camY, T * 3);
-      }
-      ctx.drawImage(this.nuit, 0, 0, this.w, this.h);
-      const g = ctx.createRadialGradient(px, py, 0, px, py, T * 3);
-      g.addColorStop(0, rgba('#ffd98a', 0.12));
-      g.addColorStop(1, rgba('#ffd98a', 0));
-      ctx.fillStyle = g;
-      ctx.fillRect(px - T * 3, py - T * 3, T * 6, T * 6);
-    } else if (amb === 'interieur') {
-      const g = ctx.createRadialGradient(this.w / 2, this.h / 2, Math.min(this.w, this.h) * 0.3, this.w / 2, this.h / 2, Math.max(this.w, this.h) * 0.75);
-      g.addColorStop(0, rgba('#ffcf8a', 0.06));
-      g.addColorStop(1, rgba('#1a0f14', 0.55));
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, this.w, this.h);
-    } else if (amb === 'crepuscule') {
-      ctx.fillStyle = rgba('#f08a5a', 0.14);
-      ctx.fillRect(0, 0, this.w, this.h);
-      const g = ctx.createLinearGradient(0, 0, 0, this.h);
-      g.addColorStop(0, rgba('#3d3f7a', 0.25));
-      g.addColorStop(1, rgba('#3d3f7a', 0));
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, this.w, this.h);
-    } else if (amb === 'desert') {
-      // Chaleur dorée et sable porté par le vent.
-      const g = ctx.createLinearGradient(0, 0, 0, this.h);
-      g.addColorStop(0, rgba('#ffd27a', 0.12));
-      g.addColorStop(1, rgba('#f08a3a', 0.08));
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, this.w, this.h);
-      ctx.fillStyle = rgba('#f7e2b0', 0.55);
-      for (let i = 0; i < 40; i++) {
-        const sx = ((i * 97 + t * (60 + (i % 5) * 18)) % (this.w + 40)) - 20;
-        const sy = ((i * 211) % this.h) + Math.sin(t * 1.3 + i) * 12;
-        ctx.fillRect(sx, sy, 2 + (i % 3), 1.2);
-      }
-    } else if (amb === 'neige') {
-      // Lumière froide et flocons qui tombent en dérivant.
-      ctx.fillStyle = rgba('#cfe2ff', 0.1);
-      ctx.fillRect(0, 0, this.w, this.h);
-      for (let i = 0; i < 70; i++) {
-        const prof = 0.5 + (i % 4) * 0.25;
-        const fy = ((i * 137 + t * 38 * prof) % (this.h + 20)) - 10;
-        const fx = ((i * 223 + Math.sin(t * 0.8 + i) * 22 + t * 12 * prof) % (this.w + 20)) - 10;
-        disque(ctx, fx, fy, 1 + prof * 1.4, rgba('#ffffff', 0.5 + prof * 0.3));
-      }
-    } else if (amb === 'pale') {
-      // Lumière de lune voilée, brume qui dérive et lucioles pâles qui montent.
-      ctx.fillStyle = rgba('#3b2f66', 0.16);
-      ctx.fillRect(0, 0, this.w, this.h);
-      for (let i = 0; i < 4; i++) {
-        const bx = ((i * 331 + t * 14) % (this.w + 500)) - 250;
-        const by = (i * 197 + Math.sin(t * 0.3 + i) * 30) % this.h;
-        const g = ctx.createRadialGradient(bx, by, 10, bx, by, 240);
-        g.addColorStop(0, rgba('#d8cff0', 0.2));
-        g.addColorStop(1, rgba('#d8cff0', 0));
-        ctx.fillStyle = g;
-        ctx.fillRect(bx - 240, by - 240, 480, 480);
-      }
-      for (let i = 0; i < 26; i++) {
-        const fy = this.h - (((i * 151 + t * (14 + (i % 4) * 6)) % (this.h + 30)) - 15);
-        const fx = (i * 239 + Math.sin(t * 0.9 + i * 1.7) * 18) % this.w;
-        disque(ctx, fx, fy, 1.6 + (i % 3) * 0.6, rgba('#e6dcff', 0.35 + 0.35 * Math.sin(t * 2 + i) ** 2));
-      }
-    } else if (amb === 'brume' || amb === 'nuit') {
-      ctx.fillStyle = rgba(amb === 'nuit' ? '#1c2547' : PAL.brume, 0.28);
-      ctx.fillRect(0, 0, this.w, this.h);
-      for (let i = 0; i < 5; i++) {
-        const bx = ((i * 263 + t * 18) % (this.w + 400)) - 200;
-        const by = (i * 173) % this.h;
-        const g = ctx.createRadialGradient(bx, by, 10, bx, by, 200);
-        g.addColorStop(0, rgba('#c9bedb', 0.22));
-        g.addColorStop(1, rgba('#c9bedb', 0));
-        ctx.fillStyle = g;
-        ctx.fillRect(bx - 200, by - 200, 400, 400);
-      }
-    }
   }
 }
