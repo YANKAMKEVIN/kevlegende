@@ -70,14 +70,14 @@
 .btn-a.guide-cible { box-shadow: 0 0 0 3px rgba(255, 217, 138, 0.9); }
 .hud .main-guide, .hud .main-guide * { pointer-events: none; }
 .main-guide { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; z-index: 2; transform: rotate(var(--r, 0deg)) translateY(var(--d, 0px)); }
-.main-dessin { display: block; width: 100%; height: 100%; background: var(--des-main) center / 100% 100% no-repeat; animation: tape 1.1s ease-in-out infinite; }
+/* La main est posée, immobile : rien ne s'anime au-dessus du canvas pendant la partie. */
+.main-dessin { display: block; width: 100%; height: 100%; background: var(--des-main) center / 100% 100% no-repeat; }
 /* Sur la croix : la main part du centre et pointe la branche à toucher. */
 .main-guide[data-dir='haut'] { --r: 0deg; --d: -20px; }
 .main-guide[data-dir='droite'] { --r: 90deg; --d: -20px; }
 .main-guide[data-dir='bas'] { --r: 180deg; --d: -20px; }
 .main-guide[data-dir='gauche'] { --r: -90deg; --d: -20px; }
 .main-guide[data-cible='a'] { --d: 26px; }
-@keyframes tape { 50% { transform: translateY(-8px); } }
 
 @media (max-height: 520px) {
   .hud::before { height: calc(110px + var(--sa-haut)); }
@@ -96,7 +96,4 @@
   .btn-a b { bottom: 6px; font-size: 16px; }
   /* Téléphone couché : le bandeau descend entre la croix et le bouton A, sous l'objectif. */
   .bandeau-recit { bottom: calc(14px + env(safe-area-inset-bottom)); width: min(520px, calc(100% - 340px)); min-width: 300px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .main-dessin { animation: none; }
 }

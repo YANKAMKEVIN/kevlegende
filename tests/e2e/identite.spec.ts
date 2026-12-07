@@ -48,7 +48,7 @@ async function defauts(page: Page, racine: string) {
 /**
  * Au-dessus du canvas pendant la partie : ni filtre, ni flou d'arrière-plan, ni mélange de calques,
  * ni découpe, ni will-change, ni ombre floue de grand rayon, ni dégradé répété ; aucune animation
- * sans fin, sauf la main du premier geste tant qu'elle guide.
+ * sans fin (la main du premier geste est posée, immobile).
  */
 async function interditsEnPartie(page: Page) {
   return page.evaluate(() => {
@@ -71,7 +71,7 @@ async function interditsEnPartie(page: Page) {
     }
     for (const a of document.getAnimations()) {
       const cible = (a.effect as KeyframeEffect | null)?.target;
-      if (a.effect?.getTiming().iterations === Infinity && a.playState === 'running' && !(cible instanceof Element && (cible.closest('.titre') || cible.classList.contains('main-dessin')))) out.push(`animation sans fin : ${a instanceof CSSAnimation ? a.animationName : '?'} sur ${cible instanceof Element ? nom(cible, '') : '?'}`);
+      if (a.effect?.getTiming().iterations === Infinity && a.playState === 'running' && !(cible instanceof Element && cible.closest('.titre'))) out.push(`animation sans fin : ${a instanceof CSSAnimation ? a.animationName : '?'} sur ${cible instanceof Element ? nom(cible, '') : '?'}`);
     }
     return [...new Set(out)];
   });
@@ -229,7 +229,7 @@ test.describe('identité : la lumière du fanal', () => {
     expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.classList.contains('croix'), [croix.x + croix.width / 2, croix.y + croix.height * 0.12])).toBe(true);
     await cibles(page, '.hud button, .hud .croix', 48);
     expect(await interditsEnPartie(page)).toEqual([]);
-    // Après le premier geste (main fantôme partie), plus rien ne s'anime au repos au-dessus du canvas.
+    // Après le premier geste, toujours rien d'animé au repos au-dessus du canvas.
     await page.evaluate(() => window.__kevlegende!.evenement('odile'));
     await finirDialogues(page);
     await page.waitForTimeout(3000);
