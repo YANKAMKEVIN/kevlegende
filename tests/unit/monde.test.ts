@@ -8,7 +8,7 @@ import { CARTES } from '../../src/data/maps';
 import { MONDE } from '../../src/render/peint/catalogue';
 import { alphaLisiere, bruitLisiere, bruitValeur, rampe, seuillerMasque } from '../../src/render/peint/fondu';
 import { couvre, MATIERES, texturesPour } from '../../src/render/peint/matieres';
-import { casePose, nomPerso } from '../../src/render/peint/monde';
+import { casePose, nomPerso, poseMarche } from '../../src/render/peint/monde';
 import { solSous } from '../../src/render/tiles';
 
 const racine = new URL('../../', import.meta.url);
@@ -99,8 +99,14 @@ describe('catalogue des images', () => {
 describe('planches de personnages', () => {
   it('héros en marche sur 4 × 4, habitants immobiles sur 1 × 4', () => {
     expect(casePose('ael', 'gauche', 0)).toEqual({ col: 0, ligne: 1 });
-    expect(casePose('ael', 'haut', 2)).toEqual({ col: 3, ligne: 3 });
+    expect(casePose('ael', 'haut', 3)).toEqual({ col: 3, ligne: 3 });
     expect(casePose('odile', 'droite', 2)).toEqual({ col: 2, ligne: 0 });
+  });
+  it('la marche parcourt les 4 poses peintes sur deux cases, immobile en pose 0', () => {
+    expect(poseMarche(5, 0)).toBe(0);
+    const vues = new Set<number>();
+    for (const pas of [0, 1]) for (const m of [0.1, 0.4, 0.6, 0.9]) vues.add(poseMarche(pas, m));
+    expect([...vues].sort()).toEqual([0, 1, 2, 3]);
   });
   it('chaque apparence retrouve son nom de planche', () => {
     for (const [k, a] of Object.entries(APP)) expect(nomPerso(a)).toBe(k);

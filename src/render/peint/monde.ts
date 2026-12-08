@@ -51,18 +51,27 @@ export function nomPerso(a: Apparence, heros?: string): string | undefined {
   return heros ?? NOMS.get(a);
 }
 
-/** Case de la planche à afficher : héros en marche (4 × 4), habitants immobiles (1 × 4). */
-export function casePose(nom: string, dir: Dir, pas: number): { col: number; ligne: number } {
-  if (HEROS.has(nom)) return { col: pas === 0 ? 0 : pas === 1 ? 1 : 3, ligne: ORDRE[dir] };
+/**
+ * Pose du cycle de marche peint (0 à 3) : un cycle complet couvre deux cases,
+ * chaque case montre deux poses (pied d'appui puis enjambée). Immobile : pose 0.
+ */
+export function poseMarche(pas: number, marche: number): number {
+  if (marche <= 0) return 0;
+  return (pas % 2) * 2 + (marche < 0.5 ? 0 : 1);
+}
+
+/** Case de la planche à afficher : héros sur 4 × 4 (pose 0 à 3), habitants immobiles sur 1 × 4. */
+export function casePose(nom: string, dir: Dir, pose: number): { col: number; ligne: number } {
+  if (HEROS.has(nom)) return { col: ((pose % 4) + 4) % 4, ligne: ORDRE[dir] };
   return { col: ORDRE[dir], ligne: 0 };
 }
 
-export function persoPeint(a: Apparence, dir: Dir, pas: number, heros?: string): Decoupe | null {
+export function persoPeint(a: Apparence, dir: Dir, pose: number, heros?: string): Decoupe | null {
   const nom = nomPerso(a, heros);
   if (!nom) return null;
   const img = monde(`perso_${nom}`);
   if (!img) return null;
-  const { col, ligne } = casePose(nom, dir, pas);
+  const { col, ligne } = casePose(nom, dir, pose);
   return { img, sx: col * POSE_W, sy: ligne * POSE_H, sw: POSE_W, sh: POSE_H };
 }
 
