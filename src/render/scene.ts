@@ -7,7 +7,7 @@ import { construireCouche, type CoucheCarte } from './maplayer';
 import { spriteArbre, type Essence } from './nature';
 import { PAL } from './palette';
 import { spriteCoffre, spriteProp } from './props';
-import { arbrePeint, ombreSol, persoPeint, poser, propPeint, type Decoupe } from './peint/monde';
+import { arbrePeint, ombreSol, persoPeint, poseMarche, poser, propPeint, type Decoupe } from './peint/monde';
 import { peindreLumiere } from './lumiere';
 import { monde } from './peint/chargeur';
 import { Ciel } from './sky';
@@ -230,7 +230,7 @@ export class Scene {
       const app = APP_HEROS[h.id];
       if (!app) return;
       const pasH = v.marche > 0 ? 1 + ((v.pas + i) % 2) : 0;
-      const ph = persoPeint(app, dir, pasH, h.id);
+      const ph = persoPeint(app, dir, poseMarche(v.pas + i, v.marche), h.id);
       if (ph) {
         objets.push({ y: p.y + 0.5 - 0.01 * (i + 1), dessin: () => this.perso(ph, p.x, p.y, 0) });
         return;
@@ -241,7 +241,7 @@ export class Scene {
     const chef = j.p.equipe[0];
     const appChef = (chef && APP_HEROS[chef.id]) ?? APP_HEROS['ael']!;
     const pasJ = v.marche > 0 && v.marche < 0.85 ? 1 + (v.pas % 2) : 0;
-    const pJ = persoPeint(appChef, v.dir, pasJ, chef?.id ?? 'ael');
+    const pJ = persoPeint(appChef, v.dir, poseMarche(v.pas, v.marche), chef?.id ?? 'ael');
     if (pJ) objets.push({ y: v.y + 0.5, dessin: () => this.perso(pJ, v.x, v.y, 0) });
     else {
       const spJ = spritePerso(appChef, v.dir, pasJ, R);
