@@ -8,13 +8,13 @@ Mis à jour : 2026-12-09.
 
 - **Version 0.6.1**, cinq actes jouables de bout en bout (31 cartes), monde peint (sols, décors, personnages), interface « lumière du fanal », APK Android et piste interne Google Play.
 - **Recette Pokemake appliquée (2026-12-09)** : `CLAUDE.md`, `docs/design/vision.md` v0, audit `docs/audit-recette-pokemake.md`. Fondu d'arrivée : l'écran reste noir jusqu'à ce que la carte soit peinte (au plus 1,2 s [D]). Budget de performance en CI [D] : image ≤ 400 Ko et ≤ 2048 px, jeu ≤ 40 Mo, code ≤ 700 Ko. Planche de validation : `npm run planche`.
-- **Décor peint par carte (2026-12-09, accord de Kevin pour les 30 cartes)** : une image composée par carte remplace sol, falaises et arbres ; maisons, décors, coffres et personnages restent posés par-dessus. **Fait : Acte I (8 cartes, Clairval compris).** En cours : Actes II à V. Chaîne : `outils/monde/carte/guide.ts` et `prompt.ts` (tirés des données) → `outils/monde/carte/lot.sh 2 <ids>` sur le Mac (Codex, 2 candidats) → choix sur superposition au guide → `poser.ts` (WebP dans le budget). Guide en portrait pour les cartes hautes. Bords fondus dans le ciel sur 1,5 case [D]. Avant / après : `docs/captures/acte1-decors-avant-apres.webp`. À valider par Kevin sur téléphone.
+- **Décor peint par carte (2026-12-09, accord de Kevin pour les 30 cartes)** : une image composée par carte remplace sol, falaises et arbres ; maisons, décors, coffres et personnages restent posés par-dessus. **Fait : Actes I à III (19 cartes).** En cours : Actes IV et V. Chaîne : `outils/monde/carte/guide.ts` et `prompt.ts` (tirés des données) → `outils/monde/carte/lot.sh 2 <ids>` sur le Mac (Codex, 2 candidats) → choix sur superposition au guide → `poser.ts` (WebP dans le budget). Guide en portrait pour les cartes hautes. Bords fondus dans le ciel sur 1,5 case [D]. Avant / après : `docs/captures/acte1-decors-avant-apres.webp`, `docs/captures/actes2-3-decors-avant-apres.webp`. À valider par Kevin sur téléphone.
 - **En parallèle** : PR #8, appli iOS (autre fil).
 
 ## Prochaine étape
 
 1. Kevin relit `docs/design/vision.md` et répond à ses questions.
-2. Décors des Actes II à V (candidats en génération sur le Mac), puis validation de Kevin sur téléphone.
+2. Décors des Actes IV et V (candidats en génération sur le Mac), puis validation de Kevin sur téléphone.
 
 ## Questions ouvertes (à Kevin)
 
@@ -22,7 +22,7 @@ Les 5 questions de `docs/design/vision.md` : décor par carte, constitution, sui
 
 ## Reportés (rendu)
 
-- Cartes en grille (Actes II à V, en cours) : textures répétées, bords en escalier, grands vides (audit, écart n° 6).
+- Cartes en grille (Actes IV et V, en cours) : textures répétées, bords en escalier, grands vides (audit, écart n° 6).
 - Clairval : le coffre de l'ouest (3, 20) est posé dans la lisière d'arbres ; les décors sont agrandis ×1,5 à ×2,5 à l'écran (source de 23 à 102 px par case selon la taille de la carte), un peu doux de près sur les grandes cartes. Mairie : un carré de plancher nu au milieu du tapis (case laissée par le plan).
 - README en retard sur le contenu (13 cartes et 20 créatures annoncées ; 31 et 63 en réalité).
 
