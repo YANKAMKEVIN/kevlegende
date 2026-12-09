@@ -4,6 +4,13 @@ import type { Dir } from '../core/types';
 import { devant, pnjVisibles, propsVisibles, type ResultatPas } from '../core/world/explore';
 import { ancre, casesProp } from '../core/world/map';
 import type { PosVisuelle } from '../render/scene';
+import { attendreImages, imagesCarte } from '../render/peint/carte';
+
+/** Attente maximale des images peintes d'une carte avant de la dévoiler malgré tout (millisecondes). */
+export const ARRIVEE_MAX_MS = 1200;
+
+/** Résolue quand la carte courante et l'équipe sont peintes (ou après ARRIVEE_MAX_MS) : on ne montre jamais l'ancien dessin. */
+export const carteprete = (j: Jeu): Promise<boolean> => attendreImages(imagesCarte(j.carte(), j.p.equipe.map((h) => h.id)), ARRIVEE_MAX_MS);
 
 /** Durée d'un pas (secondes). */
 export const DUREE_PAS = 0.17;

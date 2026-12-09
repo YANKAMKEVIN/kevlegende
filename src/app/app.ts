@@ -20,7 +20,7 @@ import { formatTemps, h } from '../ui/dom';
 import { Hud } from '../ui/hud';
 import { Menu } from '../ui/menu';
 import { EcranTitre, type EmplacementResume } from '../ui/titre';
-import { actionDevant, Marche } from './marche';
+import { actionDevant, carteprete, Marche } from './marche';
 import { ecrireOptions, lireOptions, StockageNavigateur, type Options } from './stockage';
 
 type Ecran = 'titre' | 'jeu';
@@ -156,6 +156,7 @@ export class App {
     this.titre.masquer();
     this.hud.afficher(true);
     this.dernierAuto = this.t;
+    void this.cartons.noirJusqua(carteprete(j));
   }
 
   private nouvellePartie(): void {
@@ -337,8 +338,7 @@ export class App {
         case 'teleporte':
           this.marche.arreter();
           this.scene.reinitialiserTrace();
-          this.cartons.fondu.classList.add('noir', 'instant');
-          requestAnimationFrame(() => requestAnimationFrame(() => this.cartons.fondu.classList.remove('noir', 'instant')));
+          void this.cartons.noirJusqua(carteprete(this.jeu()), true);
           this.audio.son('porte');
           this.dernierAuto = -Infinity;
           break;

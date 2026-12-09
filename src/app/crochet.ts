@@ -12,7 +12,10 @@ export interface Crochet {
   /** Joue la suite de l'aventure avec le bot (directement dans le moteur), puis rend la main à l'interface. */
   /** Lance un événement scripté (comme si le joueur parlait à quelqu'un). */
   evenement: (id: string) => void;
-  bot: (etapes?: number) => { etapes: number; combats: number; fini: boolean };
+  /** Étapes `depuis` (incluse) à `etapes` (exclue) de l'aventure ; par défaut, tout depuis le début. */
+  bot: (etapes?: number, depuis?: number) => { etapes: number; combats: number; fini: boolean };
+  /** Nombre d'étapes de l'aventure du bot. */
+  etapesBot: number;
   /** Ce que ferait le bouton retour du téléphone ici (l'appli Android suit la même décision). */
   retour: () => BackAction;
 }
@@ -42,9 +45,10 @@ export function exposerCrochet(app: App): void {
     },
     evenement: (id) => lancerEvenement(app.jeu(), id),
     retour: () => actionRetour(app),
-    bot: (etapes = AVENTURE.length) => {
+    etapesBot: AVENTURE.length,
+    bot: (etapes = AVENTURE.length, depuis = 0) => {
       const j = app.jeu();
-      const journal = new Bot(j).jouer(AVENTURE.slice(0, etapes));
+      const journal = new Bot(j).jouer(AVENTURE.slice(depuis, etapes));
       return { etapes: journal.etapes, combats: journal.combats, fini: journal.fini };
     },
   };

@@ -9,5 +9,5 @@ body { font-family: var(--texte); font-weight: 400; color: var(--nuit); user-sel
 .ui > * { pointer-events: auto; }
 .cache { display: none !important; }
 .fondu { position: absolute; inset: 0; background: var(--nuit); opacity: 0; pointer-events: none; transition: opacity 0.28s ease; }
-.fondu.noir { opacity: 1; }
+.fondu.noir, .fondu.attente { opacity: 1; }
 .fondu.instant { transition: none; }

@@ -27,6 +27,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run check:size
       - run: npm run check:data
+      - run: npm run check:budget
       - run: npm run play:fiche
       - run: npm run test:cov
 
@@ -50,6 +51,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+      - run: node scripts/check-budget.mjs --dist
       - run: npm run test:e2e
         env: { CI: '1' }
       - uses: actions/upload-artifact@v4

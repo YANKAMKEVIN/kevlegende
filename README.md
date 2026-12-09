@@ -88,6 +88,8 @@ npm run mobile:test   # parcours sur un téléphone branché en USB ou un émula
 
 ## Développement
 
+Méthode de travail (pour Kevin et Claude) : [`CLAUDE.md`](CLAUDE.md), [`docs/etat-projet.md`](docs/etat-projet.md), la constitution [`docs/design/vision.md`](docs/design/vision.md) et la [recette Pokemake](docs/recette-pokemake.md) avec son [audit](docs/audit-recette-pokemake.md).
+
 ```bash
 npm ci
 npm run dev        # serveur local

@@ -38,6 +38,22 @@ function grilleSols(g: (x: number, y: number) => string, W: number, H: number, f
 
 export const exterieur = (a: Ambiance) => a !== 'interieur' && a !== 'grotte';
 
+/** Caractère du sol par défaut d'une carte (sous les arbres, buissons et décors). */
+export function fondCarte(c: CarteCompilee): string {
+  const a = c.def.ambiance;
+  if (c.def.solDefaut === 'a') return 'a';
+  if (a === 'grotte') return 'c';
+  if (a === 'desert') return 's';
+  if (a === 'neige') return 'n';
+  if (a === 'pale') return c.def.solDefaut === '+' ? '+' : 'j';
+  return '.';
+}
+
+/** Sol peint de chaque case d'une carte (null : vide sous l'île). */
+export function solsCarte(c: CarteCompilee): GrilleSols {
+  return grilleSols((x, y) => c.grille[y]?.[x] ?? 'o', c.largeur, c.hauteur, fondCarte(c));
+}
+
 /** Marge sous la carte pour laisser pendre les falaises de l'île. */
 export const MARGE_BAS = 2;
 
@@ -47,7 +63,7 @@ export function construireCouche(c: CarteCompilee, L: number): CoucheCarte {
   const cv = toile(W * L, (H + MARGE_BAS) * L);
   const ctx = ctx2d(cv);
   const g = (x: number, y: number) => c.grille[y]?.[x] ?? 'o';
-  const fond = c.def.solDefaut === 'a' ? 'a' : c.def.ambiance === 'grotte' ? 'c' : c.def.ambiance === 'desert' ? 's' : c.def.ambiance === 'neige' ? 'n' : c.def.ambiance === 'pale' ? (c.def.solDefaut === '+' ? '+' : 'j') : '.';
+  const fond = fondCarte(c);
   const ext = exterieur(c.def.ambiance);
   const eau: CoucheCarte['eau'] = [];
   const arbres: CoucheCarte['arbres'] = [];
@@ -126,7 +142,7 @@ export function construireCouche(c: CarteCompilee, L: number): CoucheCarte {
 }
 
 /** Roche peinte sous le bord de l'île selon le sol de la carte. */
-const FALAISES: Readonly<Record<string, string>> = { '.': 'falaise_herbe', s: 'falaise_sable', y: 'falaise_sable', n: 'falaise_neige', a: 'falaise_neige', j: 'falaise_pale', '+': 'falaise_pale' };
+export const FALAISES: Readonly<Record<string, string>> = { '.': 'falaise_herbe', s: 'falaise_sable', y: 'falaise_sable', n: 'falaise_neige', a: 'falaise_neige', j: 'falaise_pale', '+': 'falaise_pale' };
 
 /** Une case de falaise : tranche de la bande raccordable, haute de 1,8 case, alignée sur la carte. */
 function falaisePeinte(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, L: number): void {
