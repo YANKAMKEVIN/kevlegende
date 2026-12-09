@@ -4,19 +4,8 @@
 import { readdirSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import sharp from 'sharp';
+import { BUDGET } from './budget.mjs';
 
-export const BUDGET = {
-  /** Poids maximal d'une image (octets). */
-  image: 400 * 1024,
-  /** Plus grand côté d'une image (pixels). */
-  cote: 2048,
-  /** Formats d'image admis dans le jeu : WebP (et SVG pour les icônes). Le PNG reste pour les icônes Android. */
-  formats: ['.webp', '.svg'],
-  /** Poids total du jeu construit (octets). */
-  dist: 40 * 1024 * 1024,
-  /** Poids du code JavaScript construit (octets, non compressé). */
-  js: 700 * 1024,
-};
 
 const IMAGES = ['.webp', '.png', '.jpg', '.jpeg', '.gif', '.avif', '.svg'];
 const fichiers = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? fichiers(join(dir, e.name)) : [join(dir, e.name)]));

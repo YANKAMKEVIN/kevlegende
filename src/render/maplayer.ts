@@ -74,6 +74,8 @@ export function construireCouche(c: CarteCompilee, L: number): CoucheCarte {
   if (decor) {
     ctx.drawImage(decor, 0, 0, W * L, (H + MARGE_BAS) * L);
     fondreBords(ctx, W * L, (H + MARGE_BAS) * L, L * 1.5);
+    // Les cristaux peints gardent leur halo dans l'obscurité (src/render/lumiere.ts).
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g(x, y) === '*') cristaux.push({ x, y });
     return { id: c.def.id, canvas: cv, L, eau, arbres, cristaux, attente: [] };
   }
 
