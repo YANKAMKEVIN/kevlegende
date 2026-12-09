@@ -5,6 +5,7 @@ import { PAL } from './palette';
 import { TILES, type TileId } from '../core/world/tiles';
 import { charge, existe, monde } from './peint/chargeur';
 import { decoPeint, decosNecessaires, ombreSol, poser } from './peint/monde';
+import { idDecor } from './peint/decor';
 import { peindreSols, solsCouverts, texturesCarte, type GrilleSols } from './peint/sols';
 import { peindreDecorBas, peindreTransitions, peindreTuile, solSous } from './tiles';
 import { ctx2d, hash, mix, rgba, shade, toile } from './util';
@@ -68,6 +69,12 @@ export function construireCouche(c: CarteCompilee, L: number): CoucheCarte {
   const eau: CoucheCarte['eau'] = [];
   const arbres: CoucheCarte['arbres'] = [];
   const cristaux: CoucheCarte['cristaux'] = [];
+  // 0. Décor peint composé pour toute la carte : il remplace sol, falaises, arbres et décor bas.
+  const decor = existe(idDecor(c.def.id)) ? monde(idDecor(c.def.id)) : null;
+  if (decor) {
+    ctx.drawImage(decor, 0, 0, W * L, (H + MARGE_BAS) * L);
+    return { id: c.def.id, canvas: cv, L, eau, arbres, cristaux, attente: [] };
+  }
 
   // 1. Falaises sous l'île (dessinées d'abord : le sol les recouvre en haut).
   const roc = ext ? monde(FALAISES[fond] ?? 'falaise_herbe') : null;
@@ -137,7 +144,7 @@ export function construireCouche(c: CarteCompilee, L: number): CoucheCarte {
       }
     }
   const chars = new Set(c.grille.flatMap((l) => [...l]));
-  const attente = [...texturesCarte(sols), ...decosNecessaires(chars), ...(ext ? [FALAISES[fond] ?? 'falaise_herbe'] : [])].filter((id) => existe(id) && !charge(id));
+  const attente = [...(existe(idDecor(c.def.id)) ? [idDecor(c.def.id)] : []), ...texturesCarte(sols), ...decosNecessaires(chars), ...(ext ? [FALAISES[fond] ?? 'falaise_herbe'] : [])].filter((id) => existe(id) && !charge(id));
   return { id: c.def.id, canvas: cv, L, eau, arbres, cristaux, attente };
 }
 

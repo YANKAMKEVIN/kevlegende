@@ -1,0 +1,16 @@
+DÉCOR DE CARTE ENTIÈRE : Clairval, le village natal du héros, une île flottante au-dessus d'une mer de nuages, au printemps, en fin de matinée. Image au format 1536 × 1024, vue de dessus de trois quarts (projection oblique frontale, sans point de fuite), comme le décor peint d'une carte de RPG 2D HD moderne.
+
+L'image jointe est le PLAN EXACT de la carte, en aplats de couleur sur une grille de cases de 32 px. Respecte la position et la forme de chaque zone au pixel près, mais peins-les de façon organique : aucune case, aucun bord en escalier, aucune grille visible.
+- Bleu très pâle : ciel et mer de nuages sous l'île (nuages doux, lumineux, presque blancs, sans rien d'autre).
+- Vert moyen : prairie d'herbe courte, variée (nuances, petites touffes, quelques trèfles), jamais un motif répété.
+- Vert-jaune : petits massifs de fleurs sauvages (blanc, jaune, corail) posés dans l'herbe.
+- Vert très foncé : lisière de grands arbres feuillus serrés (chênes, frênes) qui ferment l'île ; on voit le dessus des feuillages et l'ombre qu'ils portent vers le bas-droite.
+- Ocre : chemins de terre battue, bords irréguliers avec un peu d'herbe qui déborde.
+- Gris : place pavée du village, pavés irréguliers ronds et clairs, joints d'herbe.
+- Bleu franc : petit étang aux bords de pierres et de roseaux.
+- Brun-rouge (sur l'étang) : petit ponton de planches.
+- Brun (sous l'île) : la roche de l'île qui pend sous le bord, strates ocre et brunes, racines et lierre qui pendent, qui se fond dans les nuages en bas.
+- Brun foncé (en bas au centre) : petit embarcadère de planches au bout du chemin du sud.
+- La bande ocre qui sort à gauche au-dessus du vide : un chemin de terre sur une langue de roche étroite.
+
+N'ajoute AUCUN bâtiment, aucune maison, aucun puits, aucun moulin, aucun personnage, aucun animal, aucun objet, aucun panneau : ils seront posés par-dessus. Les zones d'herbe et de pavés doivent rester dégagées et praticables. Ombres teintées bleu-violet, lumière dorée venant d'en haut à gauche, même main que les illustrations du jeu (gouache et aquarelle, pinceau net, aucun trait noir).
