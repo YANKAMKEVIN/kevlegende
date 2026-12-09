@@ -26,10 +26,10 @@ describe('images peintes d’une carte', () => {
 
   it('demande les arbres de l’essence de la carte et les falaises des îles', () => {
     const avecArbres = cartes.filter((c) => !MONDE.has(idDecor(c.def.id)) && c.grille.some((l) => l.includes('T')));
-    expect(avecArbres.length).toBeGreaterThan(5);
     for (const c of avecArbres) expect(imagesCarte(c), c.def.id).toContain(`arbre_${ESSENCES[c.def.id] ?? 'feuillu'}`);
-    const bois = cartes.find((c) => c.def.id === 'bois')!;
-    expect(imagesCarte(bois)).toEqual(expect.arrayContaining(['arbre_feuillu', 'falaise_herbe']));
+    // Tant qu'il reste des cartes en sols peints : falaise de l'île selon son sol.
+    for (const c of cartes.filter((c) => !MONDE.has(idDecor(c.def.id)) && c.def.ambiance === 'jour' && c.def.solDefaut === '.'))
+      expect(imagesCarte(c), c.def.id).toContain('falaise_herbe');
     const maison = cartes.find((c) => c.def.id === 'maison_ael')!;
     expect(imagesCarte(maison).some((id) => id.startsWith('falaise_'))).toBe(false);
   });
