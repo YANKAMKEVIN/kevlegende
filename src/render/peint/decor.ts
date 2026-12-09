@@ -17,11 +17,17 @@ export interface CadreGuide {
   y0: number;
 }
 
-/** Où tombe une carte de `largeur` × `hauteur` cases (plus `margeBas` rangées) dans le guide : centrée, cases entières. */
+/** Où tombe une carte de `largeur` × `hauteur` cases (plus `margeBas` rangées) dans le guide : centrée, cases entières.
+ * Le guide est en paysage (1536 × 1024) ou en portrait (1024 × 1536), selon ce qui donne les plus grandes cases. */
 export function cadreGuide(largeur: number, hauteur: number, margeBas = 2): CadreGuide {
   const lignes = hauteur + margeBas;
-  const px = Math.floor(Math.min(GUIDE_W / largeur, GUIDE_H / lignes));
-  return { W: GUIDE_W, H: GUIDE_H, px, x0: Math.floor((GUIDE_W - largeur * px) / 2), y0: Math.floor((GUIDE_H - lignes * px) / 2) };
+  const cadre = (W: number, H: number): CadreGuide => {
+    const px = Math.floor(Math.min(W / largeur, H / lignes));
+    return { W, H, px, x0: Math.floor((W - largeur * px) / 2), y0: Math.floor((H - lignes * px) / 2) };
+  };
+  const paysage = cadre(GUIDE_W, GUIDE_H);
+  const portrait = cadre(GUIDE_H, GUIDE_W);
+  return portrait.px > paysage.px ? portrait : paysage;
 }
 
 /** Identifiant de l'image de décor d'une carte dans public/monde. */

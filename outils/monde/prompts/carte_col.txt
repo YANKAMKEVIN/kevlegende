@@ -1,0 +1,14 @@
+DÉCOR DE CARTE ENTIÈRE : Col du Vent. Le Col du Vent, qui grimpe vers la Grotte des Échos. C'est une île flottante au-dessus de la mer de nuages, en plein jour, lumière dorée de fin de matinée. Image au format 1024 × 1536, vue de dessus de trois quarts (projection oblique frontale, sans point de fuite), comme le décor peint d'une carte de RPG 2D HD moderne.
+
+L'image jointe est le PLAN EXACT de la carte, en aplats de couleur sur une grille de cases de 33 px. Respecte la position et la forme de chaque zone au pixel près, mais peins-les de façon organique : aucune case, aucun bord en escalier, aucune grille visible.
+- Gris moyen : gros rochers et blocs de pierre, infranchissables.
+- Ocre : chemin de terre battue, bords irréguliers où l'herbe déborde.
+- Vert moyen : prairie d'herbe courte, variée (nuances, petites touffes, trèfles), jamais un motif répété.
+- Vert-jaune : petits massifs de fleurs sauvages posés dans l'herbe.
+- Vert soutenu : hautes herbes denses et ondulantes où se cachent des créatures.
+- Brun-rouge : pont ou ponton de planches.
+- Vert olive : buissons ronds et touffus, infranchissables.
+- Bleu très pâle : ciel et mer de nuages sous l'île : nuages doux et lumineux, rien d'autre.
+- Brun (sous l’île) : la roche de l'île qui pend sous le bord, strates, racines et lierre qui pendent, qui se fond dans les nuages en bas.
+
+N'ajoute AUCUN bâtiment, aucun meuble, aucun personnage, aucun animal, aucun objet, aucun coffre, aucun panneau : ils seront posés par-dessus. Les zones praticables doivent rester dégagées. Ombres teintées bleu-violet, lumière venant d'en haut à gauche, même main que les illustrations du jeu (gouache et aquarelle, pinceau net, aucun trait noir).

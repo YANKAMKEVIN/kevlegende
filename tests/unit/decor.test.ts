@@ -14,11 +14,17 @@ describe('cadre du guide de disposition', () => {
       const c = compilerCarte(def);
       const k = cadreGuide(c.largeur, c.hauteur);
       expect(k.px, def.id).toBeGreaterThanOrEqual(8);
-      expect(k.x0 + c.largeur * k.px).toBeLessThanOrEqual(GUIDE_W);
-      expect(k.y0 + (c.hauteur + 2) * k.px).toBeLessThanOrEqual(GUIDE_H);
+      expect(k.x0 + c.largeur * k.px).toBeLessThanOrEqual(k.W);
+      expect(k.y0 + (c.hauteur + 2) * k.px).toBeLessThanOrEqual(k.H);
+      expect([k.W, k.H].sort()).toEqual([GUIDE_H, GUIDE_W].sort());
       expect(k.x0).toBeGreaterThanOrEqual(0);
       expect(k.y0).toBeGreaterThanOrEqual(0);
     }
+  });
+  it('passe en portrait quand la carte est haute (Col du Vent)', () => {
+    const c = compilerCarte(CARTES.col!);
+    const k = cadreGuide(c.largeur, c.hauteur);
+    expect([k.W, k.H, k.px]).toEqual([1024, 1536, 33]);
   });
   it('nomme l’image de décor d’une carte', () => {
     expect(idDecor('clairval')).toBe('carte_clairval');

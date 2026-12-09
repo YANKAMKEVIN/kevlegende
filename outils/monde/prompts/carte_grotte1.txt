@@ -1,0 +1,11 @@
+DÉCOR DE CARTE ENTIÈRE : Grotte des Échos. Grotte des Échos, premier niveau : la grille et ses deux leviers. C'est un lieu souterrain, sous terre, dans la pénombre, éclairé par la lueur froide des cristaux et des torches. Image au format 1536 × 1024, vue de dessus de trois quarts (projection oblique frontale, sans point de fuite), comme le décor peint d'une carte de RPG 2D HD moderne.
+
+L'image jointe est le PLAN EXACT de la carte, en aplats de couleur sur une grille de cases de 32 px. Respecte la position et la forme de chaque zone au pixel près, mais peins-les de façon organique : aucune case, aucun bord en escalier, aucune grille visible.
+- Gris anthracite : parois rocheuses de la grotte, infranchissables.
+- Gris beige : sol de grotte, terre et cailloux.
+- Cyan : grands cristaux lumineux qui éclairent la grotte, infranchissables.
+- Bleu nuit : gouffre sans fond, vide noir.
+- Bleu franc : eau claire (étang, ruisseau ou lac) aux bords de pierres et de roseaux.
+- Noir : hors du lieu : laisser entièrement noir.
+
+N'ajoute AUCUN bâtiment, aucun meuble, aucun personnage, aucun animal, aucun objet, aucun coffre, aucun panneau : ils seront posés par-dessus. Les zones praticables doivent rester dégagées. Ombres teintées bleu-violet, lumière venant d'en haut à gauche, même main que les illustrations du jeu (gouache et aquarelle, pinceau net, aucun trait noir).

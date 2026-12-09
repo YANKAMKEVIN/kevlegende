@@ -1,0 +1,12 @@
+DÉCOR DE CARTE ENTIÈRE : Colline du Fanal. La Colline du Fanal, où veille la grande lanterne de Clairval. C'est une île flottante au-dessus de la mer de nuages, au crépuscule, ciel orangé et rose, longues ombres violettes. Image au format 1536 × 1024, vue de dessus de trois quarts (projection oblique frontale, sans point de fuite), comme le décor peint d'une carte de RPG 2D HD moderne.
+
+L'image jointe est le PLAN EXACT de la carte, en aplats de couleur sur une grille de cases de 36 px. Respecte la position et la forme de chaque zone au pixel près, mais peins-les de façon organique : aucune case, aucun bord en escalier, aucune grille visible.
+- Vert olive : buissons ronds et touffus, infranchissables.
+- Gris clair : pavés irréguliers, ronds et clairs, joints d'herbe.
+- Vert moyen : prairie d'herbe courte, variée (nuances, petites touffes, trèfles), jamais un motif répété.
+- Vert-jaune : petits massifs de fleurs sauvages posés dans l'herbe.
+- Ocre : chemin de terre battue, bords irréguliers où l'herbe déborde.
+- Bleu très pâle : ciel et mer de nuages sous l'île : nuages doux et lumineux, rien d'autre.
+- Brun (sous l’île) : la roche de l'île qui pend sous le bord, strates, racines et lierre qui pendent, qui se fond dans les nuages en bas.
+
+N'ajoute AUCUN bâtiment, aucun meuble, aucun personnage, aucun animal, aucun objet, aucun coffre, aucun panneau : ils seront posés par-dessus. Les zones praticables doivent rester dégagées. Ombres teintées bleu-violet, lumière venant d'en haut à gauche, même main que les illustrations du jeu (gouache et aquarelle, pinceau net, aucun trait noir).
