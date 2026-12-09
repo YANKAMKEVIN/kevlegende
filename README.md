@@ -37,7 +37,7 @@ L'interface s'écrit dans la peinture : Aël et son fanal occupent l'écran titr
 
 ## Le monde peint
 
-L'exploration est peinte à la main, dans la même direction que les illustrations de combat, au niveau de Kanto : 
+L'exploration est peinte à la main, dans la même direction que les illustrations de combat, au niveau de Kanto. **Chaque carte a son décor composé** : une seule image peinte d'après le plan de la carte (`outils/monde/carte/`), sans grille visible ; maisons, décors, coffres et personnages sont posés par-dessus. Les éléments ci-dessous servent à ces éléments posés et de secours : 
 - **Sols** : 34 textures peintes et raccordables (herbe, pavés, sable, neige, glace, marbre…), posées sans grille. Entre deux sols naturels, la lisière est organique et la motte d'herbe garde une ombre douce ; les sols bâtis (quais, planches, dalles) gardent un bord net.
 - **Décors** : arbres par région, rochers, cristaux, coraux, cactus, maisons, fanaux, puits, statues… (plus de 80 éléments), avec leur version allumée ou ouverte quand l'histoire les change.
 - **Personnages** : Aël, Mira, Brann et Nour marchent sur des planches 4 × 4 ; les 52 habitants et animaux se tournent vers le joueur dans 4 directions.
