@@ -8,6 +8,7 @@ export const MONDE: ReadonlySet<string> = new Set<string>([
   'arbre_pale',
   'arbre_palmier',
   'arbre_sapin',
+  'carte_clairval',
   'deco_buisson',
   'deco_cactus',
   'deco_congere',

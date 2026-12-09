@@ -4,12 +4,13 @@ import { pnjVisibles, propsVisibles } from '../core/world/explore';
 import { ancre, condVraie } from '../core/world/map';
 import type { Dir } from '../core/types';
 import { construireCouche, type CoucheCarte } from './maplayer';
-import { spriteArbre, type Essence } from './nature';
+import { spriteArbre } from './nature';
 import { PAL } from './palette';
 import { spriteCoffre, spriteProp } from './props';
 import { arbrePeint, ombreSol, persoPeint, poseMarche, poser, propPeint, type Decoupe } from './peint/monde';
 import { peindreLumiere } from './lumiere';
 import { monde } from './peint/chargeur';
+import { ESSENCES } from './peint/carte';
 import { Ciel } from './sky';
 import { APP_HEROS, spritePerso } from './sprites';
 import { ctx2d, rgba } from './util';
@@ -28,7 +29,6 @@ interface Objet {
   dessin: () => void;
 }
 
-const ESSENCES: Record<string, Essence> = { col: 'sapin', colline: 'automne', epave: 'brume', phare: 'automne', ambrelune: 'palmier', dunes: 'palmier', ruines: 'palmier', canyon: 'palmier', fanal_sables: 'palmier', givrebourg: 'givre', pentes: 'givre', lac_givre: 'givre', col_blizzard: 'givre', fanal_cimes: 'givre', bordebrume: 'brume', rivage_pale: 'pale', aubefonde: 'pale', jardins_lune: 'pale', palais_pale: 'pale', fanal_premier: 'pale' };
 
 export class Scene {
   readonly ctx: CanvasRenderingContext2D;

@@ -8,6 +8,7 @@ export class Cartons {
   private contenu: HTMLElement;
   private suite: (() => void) | null = null;
   private delai = 0;
+  private jeton = 0;
 
   constructor() {
     this.contenu = h('div', { class: 'carton-contenu' });
@@ -74,5 +75,16 @@ export class Cartons {
     milieu();
     await new Promise((r) => requestAnimationFrame(() => r(null)));
     this.fondu.classList.remove('noir');
+  }
+
+  /** Garde l'écran noir jusqu'à ce que `pret` soit résolue (carte peinte chargée), puis le dévoile en fondu. */
+  async noirJusqua(pret: Promise<unknown>, instant = false): Promise<void> {
+    const n = ++this.jeton;
+    if (instant) this.fondu.classList.add('instant');
+    this.fondu.classList.add('attente');
+    await pret;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null))));
+    if (n !== this.jeton) return;
+    this.fondu.classList.remove('instant', 'attente');
   }
 }
