@@ -4,6 +4,7 @@ import { compilerCarte } from '../../src/core/world/map';
 import { CARTES } from '../../src/data/maps';
 import { MONDE } from '../../src/render/peint/catalogue';
 import { attendreImages, ESSENCES, imagesCarte } from '../../src/render/peint/carte';
+import { idDecor } from '../../src/render/peint/decor';
 import { nomPerso } from '../../src/render/peint/monde';
 import { solsCarte } from '../../src/render/maplayer';
 import { texturesCarte } from '../../src/render/peint/sols';
@@ -15,7 +16,8 @@ describe('images peintes d’une carte', () => {
     for (const c of cartes) {
       const ids = imagesCarte(c, ['ael', 'mira']);
       for (const id of ids) expect(MONDE.has(id), `${c.def.id} : ${id}`).toBe(true);
-      for (const t of texturesCarte(solsCarte(c))) expect(ids, `${c.def.id} : sol ${t}`).toContain(t);
+      if (MONDE.has(idDecor(c.def.id))) expect(ids, c.def.id).toContain(idDecor(c.def.id));
+      else for (const t of texturesCarte(solsCarte(c))) expect(ids, `${c.def.id} : sol ${t}`).toContain(t);
       for (const n of c.def.pnj ?? []) expect(ids, `${c.def.id} : ${n.id}`).toContain(`perso_${nomPerso(n.apparence)}`);
       expect(ids).toContain('perso_ael');
       expect(ids).toContain('perso_mira');
@@ -23,13 +25,21 @@ describe('images peintes d’une carte', () => {
   });
 
   it('demande les arbres de l’essence de la carte et les falaises des îles', () => {
-    const avecArbres = cartes.filter((c) => c.grille.some((l) => l.includes('T')));
+    const avecArbres = cartes.filter((c) => !MONDE.has(idDecor(c.def.id)) && c.grille.some((l) => l.includes('T')));
     expect(avecArbres.length).toBeGreaterThan(5);
     for (const c of avecArbres) expect(imagesCarte(c), c.def.id).toContain(`arbre_${ESSENCES[c.def.id] ?? 'feuillu'}`);
-    const clairval = cartes.find((c) => c.def.id === 'clairval')!;
-    expect(imagesCarte(clairval)).toEqual(expect.arrayContaining(['arbre_feuillu', 'falaise_herbe']));
+    const bois = cartes.find((c) => c.def.id === 'bois')!;
+    expect(imagesCarte(bois)).toEqual(expect.arrayContaining(['arbre_feuillu', 'falaise_herbe']));
     const maison = cartes.find((c) => c.def.id === 'maison_ael')!;
     expect(imagesCarte(maison).some((id) => id.startsWith('falaise_'))).toBe(false);
+  });
+
+  it('une carte au décor peint n’attend que son décor et ce qui est posé dessus', () => {
+    const clairval = cartes.find((c) => c.def.id === 'clairval')!;
+    const ids = imagesCarte(clairval, ['ael']);
+    expect(ids).toContain('carte_clairval');
+    expect(ids.some((id) => id.startsWith('sol_') || id.startsWith('falaise_') || id.startsWith('arbre_'))).toBe(false);
+    expect(ids).toEqual(expect.arrayContaining(['prop_maison', 'prop_puits', 'perso_ael', 'prop_coffre']));
   });
 });
 

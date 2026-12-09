@@ -73,6 +73,7 @@ export function construireCouche(c: CarteCompilee, L: number): CoucheCarte {
   const decor = existe(idDecor(c.def.id)) ? monde(idDecor(c.def.id)) : null;
   if (decor) {
     ctx.drawImage(decor, 0, 0, W * L, (H + MARGE_BAS) * L);
+    fondreBords(ctx, W * L, (H + MARGE_BAS) * L, L * 1.5);
     return { id: c.def.id, canvas: cv, L, eau, arbres, cristaux, attente: [] };
   }
 
@@ -150,6 +151,24 @@ export function construireCouche(c: CarteCompilee, L: number): CoucheCarte {
 
 /** Roche peinte sous le bord de l'île selon le sol de la carte. */
 export const FALAISES: Readonly<Record<string, string>> = { '.': 'falaise_herbe', s: 'falaise_sable', y: 'falaise_sable', n: 'falaise_neige', a: 'falaise_neige', j: 'falaise_pale', '+': 'falaise_pale' };
+
+/** Fond les bords du décor peint (ses nuages) dans le ciel du jeu, sur `m` pixels [D 1,5 case]. */
+function fondreBords(ctx: CanvasRenderingContext2D, w: number, h: number, m: number): void {
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-out';
+  const bande = (x0: number, y0: number, x1: number, y1: number, rx: number, ry: number, rw: number, rh: number) => {
+    const g = ctx.createLinearGradient(x0, y0, x1, y1);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(rx, ry, rw, rh);
+  };
+  bande(0, 0, m, 0, 0, 0, m, h);
+  bande(w, 0, w - m, 0, w - m, 0, m, h);
+  bande(0, 0, 0, m, 0, 0, w, m);
+  bande(0, h, 0, h - m, 0, h - m, w, m);
+  ctx.restore();
+}
 
 /** Une case de falaise : tranche de la bande raccordable, haute de 1,8 case, alignée sur la carte. */
 function falaisePeinte(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, L: number): void {
