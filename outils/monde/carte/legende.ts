@@ -68,7 +68,7 @@ export const AMBIANCES: Record<Ambiance, string> = {
   aube: "à l'aube, lumière rose et dorée, brume légère au ras du sol",
   nuit: 'la nuit, clair de lune bleuté, fenêtres et lanternes allumées',
   crepuscule: 'au crépuscule, ciel orangé et rose, longues ombres violettes',
-  brume: 'noyé dans une brume violet-gris, lumière diffuse et inquiétante',
+  brume: 'dans une brume violet-gris qui noie tout, lumière diffuse et inquiétante',
   desert: 'sous un soleil de plomb, chaleur ambrée, ombres courtes',
   neige: "sous un ciel d'hiver clair, neige fraîche qui scintille",
   pale: 'dans la lumière pâle et lunaire du Royaume Pâle, cendres et brume',
