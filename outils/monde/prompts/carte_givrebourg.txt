@@ -1,0 +1,13 @@
+DÉCOR DE CARTE ENTIÈRE : Givrebourg. Givrebourg, le village perché des Cimes de Givre. C'est une île flottante au-dessus de la mer de nuages, sous un ciel d'hiver clair, neige fraîche qui scintille. Image au format 1536 × 1024, vue de dessus de trois quarts (projection oblique frontale, sans point de fuite), comme le décor peint d'une carte de RPG 2D HD moderne.
+
+L'image jointe est le PLAN EXACT de la carte, en aplats de couleur sur une grille de cases de 32 px. Respecte la position et la forme de chaque zone au pixel près, mais peins-les de façon organique : aucune case, aucun bord en escalier, aucune grille visible.
+- Gris bleuté clair : neige tassée, chemin piétiné.
+- Bleu gris : congères et amas de neige, infranchissables.
+- Blanc : neige fraîche et poudreuse.
+- Vert très foncé : lisière de grands arbres serrés de l'essence du lieu ; on voit le dessus des feuillages et leur ombre portée.
+- Bleu glace : glace lisse et brillante, praticable (on glisse).
+- Brun foncé : quai ou embarcadère de planches.
+- Bleu très pâle : ciel et mer de nuages sous l'île : nuages doux et lumineux, rien d'autre.
+- Brun (sous l’île) : la roche de l'île qui pend sous le bord, strates, racines et lierre qui pendent, qui se fond dans les nuages en bas.
+
+N'ajoute AUCUN bâtiment, aucun meuble, aucun personnage, aucun animal, aucun objet, aucun coffre, aucun panneau : ils seront posés par-dessus. Les zones praticables doivent rester dégagées. Ombres teintées bleu-violet, lumière venant d'en haut à gauche, même main que les illustrations du jeu (gouache et aquarelle, pinceau net, aucun trait noir).

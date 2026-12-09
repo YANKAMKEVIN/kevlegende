@@ -1,0 +1,10 @@
+DÉCOR DE CARTE ENTIÈRE : Tombeau du Soleil. Le Tombeau du Soleil, sous les ruines : là dort le Colosse d'Ambre. C'est un lieu souterrain, sous terre, dans la pénombre, éclairé par la lueur froide des cristaux et des torches. Image au format 1536 × 1024, vue de dessus de trois quarts (projection oblique frontale, sans point de fuite), comme le décor peint d'une carte de RPG 2D HD moderne.
+
+L'image jointe est le PLAN EXACT de la carte, en aplats de couleur sur une grille de cases de 30 px. Respecte la position et la forme de chaque zone au pixel près, mais peins-les de façon organique : aucune case, aucun bord en escalier, aucune grille visible.
+- Brun doré : murs et colonnes de temple ensablé, infranchissables.
+- Or pâle : parvis de grandes dalles dorées d'un temple.
+- Beige : dallage ancien de pierre claire.
+- Bleu nuit : gouffre sans fond, vide noir.
+- Noir : hors du lieu : laisser entièrement noir.
+
+N'ajoute AUCUN bâtiment, aucun meuble, aucun personnage, aucun animal, aucun objet, aucun coffre, aucun panneau : ils seront posés par-dessus. Les zones praticables doivent rester dégagées. Ombres teintées bleu-violet, lumière venant d'en haut à gauche, même main que les illustrations du jeu (gouache et aquarelle, pinceau net, aucun trait noir).
