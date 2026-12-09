@@ -6,7 +6,7 @@ import sharp from 'sharp';
 import { CARTES } from '../../../src/data/maps';
 import { compilerCarte } from '../../../src/core/world/map';
 import { MARGE_BAS } from '../../../src/render/maplayer';
-import { cadreGuide, GUIDE_H, GUIDE_W, idDecor } from '../../../src/render/peint/decor';
+import { cadreGuide, idDecor } from '../../../src/render/peint/decor';
 
 
 const [id, source] = process.argv.slice(2);
@@ -17,7 +17,7 @@ const k = cadreGuide(c.largeur, c.hauteur, MARGE_BAS);
 const img = sharp(source);
 const { width = 0, height = 0 } = await img.metadata();
 // L'outil d'image peut rendre un autre format que le guide : on ramène l'image au format du guide.
-const base = await img.resize(GUIDE_W, GUIDE_H, { fit: 'fill' }).toBuffer();
+const base = await img.resize(k.W, k.H, { fit: 'fill' }).toBuffer();
 const sortie = `public/monde/${idDecor(id!)}.webp`;
 await sharp(base)
   .extract({ left: k.x0, top: k.y0, width: c.largeur * k.px, height: (c.hauteur + MARGE_BAS) * k.px })
